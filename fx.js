@@ -27,7 +27,7 @@ const Fx = {
   slide(V, render, dir) {
     document.querySelectorAll('.ghost').forEach((x) => x.remove()); if (this.still || !dir || !V.firstChild) return render();
     const r = V.getBoundingClientRect(), g = document.createElement('div'), i = document.createElement('div'), y = V.scrollTop; g.className = 'ghost'; g.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; i.style.cssText = `height:100%;transform:translateY(${-y}px)`; i.append(...V.childNodes); g.append(i); g.inert = true; document.body.append(g); V.scrollTop = 0; render();
-    const o = { easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' }; this.a(g, [{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dir * 100}%)`, opacity: .4 }], 340, o).then(() => g.remove()); this.a(V.firstElementChild, [{ transform: `translateX(${dir * 100}%)` }, { transform: 'none' }], 340, { easing: o.easing });
+    const o = { easing: 'cubic-bezier(.3,.7,.3,1)', fill: 'forwards' }; this.a(g, [{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dir * 100}%)`, opacity: .4 }], 340, o).then(() => g.remove()); [...V.children].forEach((x) => this.a(x, [{ transform: `translateX(${dir * 100}%)` }, { transform: 'none' }], 340, { easing: o.easing }));
   },
 
   // Нова картка з колоди: стара відлітає, під нею вже нова. get() знаходить картку, render() міняє вміст.
