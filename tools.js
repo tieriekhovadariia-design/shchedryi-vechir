@@ -8,7 +8,7 @@ const Sound = {
   noise(brown) { const c = this.ctx, b = c.createBuffer(1, c.sampleRate * 6, c.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; l = (l + .02 * w) / 1.02; d[i] = brown ? l * 3.5 : w; } const f = 4000; for (let i = 0; i < f; i++) d[i] = d[i] * i / f + d[d.length - f + i] * (1 - i / f); const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = 6 - f / c.sampleRate; return s; },
   filt(type, f, q = .7) { const x = this.ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; return x; },
   start(k, vol) {
-    this.ctx ??= new (window.AudioContext || window.webkitAudioContext)(); const c = this.ctx; c.resume(); this.stop(k);
+    this.ctx ??= new (window.AudioContext || window.webkitAudioContext)(); const c = this.ctx; if (navigator.audioSession) navigator.audioSession.type = 'playback'; /* iPhone: грати й у беззвучному режимі */ c.resume(); this.stop(k);
     const out = c.createGain(); out.gain.value = 0; out.gain.linearRampToValueAtTime(vol, c.currentTime + 1.2); out.connect(c.destination); const src = [], o = { out, src, live: true };
     const lfo = (f, amt, param) => { const w = c.createOscillator(), g = c.createGain(); w.frequency.value = f; g.gain.value = amt; w.connect(g).connect(param); w.start(); src.push(w); };
     const later = (fn, a, b) => { const go = () => { if (!o.live) return; fn(); setTimeout(go, a + Math.random() * b); }; setTimeout(go, 60); };
@@ -26,15 +26,18 @@ const Sound = {
 
 // Лампа: яскравий екран, що не гасне, і ліхтарик, де телефон дозволяє
 const Lamp = {
-  lock: null, track: null,
-  async awake() { try { this.lock = await navigator.wakeLock.request('screen'); return true; } catch { return false; } },
-  sleep() { this.lock?.release?.(); this.lock = null; },
+  lock: null, track: null, want: false,
+  // Телефон знімає блокування щоразу, коли сайт згортають, тому після повернення просимо знову. Тримаємо лише одне.
+  async awake() { this.want = true; if (this.lock && !this.lock.released) return true; try { const l = await navigator.wakeLock.request('screen'); if (!this.want || (this.lock && !this.lock.released)) { l.release(); return this.want; } this.lock = l; return true; } catch { return false; } },
+  sleep() { this.want = false; this.lock?.release?.(); this.lock = null; },
   async torch() {
     if (this.track) { this.track.stop(); this.track = null; return 'off'; }
     let s; try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { return 'no'; }
     const t = s.getVideoTracks()[0]; try { await t.applyConstraints({ advanced: [{ torch: true }] }); if (t.getCapabilities && !t.getCapabilities().torch) throw 0; this.track = t; return 'on'; } catch { t.stop(); return 'no'; }
   }
 };
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Lamp.want) Lamp.awake(); if (Object.keys(Sound.on).length && Sound.ctx.state !== 'running') Sound.ctx.resume().catch(() => {}); });
 
 // Листівка 1080 x 1350
 const Post = {

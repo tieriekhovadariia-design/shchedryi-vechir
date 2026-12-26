@@ -1,4 +1,6 @@
 // Оболонка: меню, перемикання рівнів, збереження прогресу
+// Без 'use strict' функція open() звідси затирає браузерний window.open, і YouTube у файлі для Telegram не відкривається.
+'use strict';
 {
 const $ = (i) => document.getElementById(i), IDS = LEVELS.map((l) => l.id), cv = $('c'), c = cv.getContext('2d'), W = 390, H = 620;
 let cur = -1, set = 'levels', L = null, game = null, scale = 1, last = 0, over = false, joked = false; const D = {};
@@ -10,14 +12,16 @@ const uri = (n) => 'data:image/svg+xml,' + encodeURIComponent(SPRITES[n]);
 for (const n in SPRITES) { const i = new Image(); i.onload = () => { const h = 380, v = document.createElement('canvas'); v.height = h; v.width = Math.round(h * i.naturalWidth / i.naturalHeight); v.getContext('2d').drawImage(i, 0, 0, v.width, h); v.complete = true; v.naturalWidth = v.width; v.naturalHeight = h; IMG[n] = v; }; i.src = uri(n); }
 const clear = () => { $('box').querySelectorAll('.fin').forEach((e) => e.remove()); };
 
-function menu() { cur = -1; Tut.stop(); $('end').hidden = true; window.showLevels?.(set); Fx.a($('game'), [{ opacity: 1 }, { opacity: 0 }], 220).then(() => { if (cur < 0) { game = null; clear(); $('game').hidden = true; } }); }
+// Поки гра відкрита, сторінка під нею недоступна для клавіатури й читача екрана
+const cover = (on) => { $('view').inert = $('nav').inert = on; };
+function menu() { cur = -1; Tut.stop(); cover(false); $('end').hidden = true; window.showLevels?.(set); Fx.a($('game'), [{ opacity: 1 }, { opacity: 0 }], 220).then(() => { if (cur < 0) { game = null; clear(); $('game').hidden = true; } }); }
 // Новий рівень заходить під сніговою завісою, повтор просто проявляється
 function open(i, k = set) { Fx.curtain(() => start(i, k)); }
 function retry() { start(cur); Fx.a(cv, [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], 240); }
 function start(i, k = set) {
   clear(); Tut.stop();
   set = k; cur = i; over = false; const l = L = SETS[k].get(i); if (l.seed) seedRNG(l.seed);
-  $('end').hidden = true; $('game').hidden = false;
+  const was = $('game').hidden; $('end').hidden = true; $('game').hidden = false; cover(true); if (was) $('name').focus({ preventScroll: true });
   $('name').textContent = `${i + 1}. ${l.name}`; $('goal').textContent = l.goal;
   game = l.make({ win: (w) => finish(true, null, w), lose: (t, w) => finish(false, t, w), goal: (t) => { if (!over && $('goal').textContent !== t) $('goal').textContent = t; } });
   fit(); if (!i && !Tut.seen(k)) { const g = game; setTimeout(() => { if (game === g && !over) Tut.level(k); }, Fx.still ? 60 : 480); }

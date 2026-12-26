@@ -20,9 +20,9 @@
 <nav id="nav" aria-label="Розділи"></nav>
 <main id="view"></main>
 <div id="game" hidden>
-<header><button id="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="name"></h2><button id="again" aria-label="Почати рівень спочатку"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.500 10A8 8 0 1 1 4 14"/></svg></button></header>
-<p id="goal"></p>
-<div id="box"><canvas id="c"></canvas></div>
+<header><button id="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="name" tabindex="-1"></h2><button id="again" aria-label="Почати рівень спочатку"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.500 10A8 8 0 1 1 4 14"/></svg></button></header>
+<p id="goal" aria-live="polite"></p>
+<div id="box"><canvas id="c" role="img" aria-labelledby="name goal"></canvas></div>
 <div id="end" hidden role="dialog" aria-modal="true" aria-labelledby="endT"><div id="card"><img id="endI" alt=""><h2 id="endT"></h2><p id="endP"></p><button id="endA"></button><button id="endB"></button></div></div>
 </div>
 <div id="bub" role="status" hidden></div>

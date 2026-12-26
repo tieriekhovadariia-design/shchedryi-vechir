@@ -64,7 +64,7 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 canvas#post,#shot{width:min(100%,360px);height:auto;margin:0 auto;border-radius:14px;display:block}
 #levels.five{grid-template-columns:repeat(5,minmax(0,1fr))}#levels.five button{min-height:62px}
 button:disabled{opacity:.5;cursor:default}
-#bingo{position:relative}#bingo .gold{background:#a9741a;color:#fff}.run{position:absolute;object-fit:contain;pointer-events:none;z-index:2}
+#bingo{position:relative}#bingo .gold{background:#94630f;color:#fff}.run{position:absolute;object-fit:contain;pointer-events:none;z-index:2}
 #lot{display:grid;justify-items:center;padding-top:4px}#lot .paper{width:100%;z-index:2;padding:14px;gap:2px}#lot .paper p{text-align:center}#lot blockquote{min-height:62px}#hat{position:relative;width:200px;height:112px;margin-top:14px}#hat svg{position:absolute;inset:0;width:200px;height:110px;transform-origin:50% 100%}#hat i{position:absolute;top:-8px;width:40px;height:30px;border-radius:5px;background:var(--cream);border:1.5px solid #d9c49a}#hat i:nth-child(1){left:26px;transform:rotate(-32deg)}#hat i:nth-child(2){left:52px;transform:rotate(-16deg)}#hat i:nth-child(3){left:80px;top:-13px}#hat i:nth-child(4){left:108px;transform:rotate(16deg)}#hat i:nth-child(5){left:134px;transform:rotate(32deg)}
 .tall{flex:none;min-height:min(340px,32dvh);align-content:center}.tall blockquote{font-size:28px}.pop{animation:pop .25s ease-out}
 .step{grid-template-columns:56px 1fr 56px;align-items:center;text-align:center}.step button{background:var(--plate);color:var(--ink);font-size:26px;min-height:56px}
