@@ -3,3 +3,5 @@ node_modules/
 __pycache__/
 .DS_Store
 Thumbs.db
+# оригінали малюнків: важкі й лишаються лише в авторки
+resursy/tvaryny/

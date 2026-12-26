@@ -7,7 +7,7 @@ let cur = -1, set = 'levels', L = null, game = null, scale = 1, last = 0, over =
 try { joked = !!JSON.parse(localStorage.getItem('ti-sami') || '{}').joked; } catch {}
 const done = (k) => D[k] ??= (() => { try { return new Set((JSON.parse(localStorage.getItem(SETS[k].key || 'set-' + k) || '{}').done || []).map((x) => typeof x === 'string' ? IDS.indexOf(x) : x)); } catch { return new Set(); } })();
 const save = (k) => { try { localStorage.setItem(SETS[k].key || 'set-' + k, JSON.stringify({ done: [...done(k)], joked })); } catch {} };
-const uri = (n) => 'data:image/svg+xml,' + encodeURIComponent(SPRITES[n]);
+const uri = (n) => SPRITES[n].startsWith('data:') ? SPRITES[n] : 'data:image/svg+xml,' + encodeURIComponent(SPRITES[n]);
 // Детальні SVG один раз перетворюємо на готові картинки: так ігри малюють їх швидко
 for (const n in SPRITES) { const i = new Image(); i.onload = () => { const h = 380, v = document.createElement('canvas'); v.height = h; v.width = Math.round(h * i.naturalWidth / i.naturalHeight); v.getContext('2d').drawImage(i, 0, 0, v.width, h); v.complete = true; v.naturalWidth = v.width; v.naturalHeight = h; IMG[n] = v; }; i.src = uri(n); }
 const clear = () => { $('box').querySelectorAll('.fin').forEach((e) => e.remove()); };
