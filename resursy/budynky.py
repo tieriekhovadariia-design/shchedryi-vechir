@@ -9,7 +9,7 @@ if sys.argv[1]=='svg':
     a2.PL[0]=False
     SP=json.loads(re.search(r'const SPRITES = (.*);',open('../sprites.js',encoding='utf8').read()).group(1))
     # назва: (око або середина між очима в старому малюнку), (те саме в новому PNG), масштаб
-    M=dict(dog=((0,-32),(543,342),.133),bear=((0,-35),(543,385),.1305),hare=((0,-31),(542,567),.141),owl=((0,-22),(537,507),.118),fox=((0,-34),(518,540),.143),goat=((0,-37),(545,447),.16),goose=((24,-36),(683,314),.124),hedgehog=((41,-2),(803,747),.14))
+    M=dict(dog=((0,-32),(543,342),.133),bear=((0,-35),(543,385),.1305),hare=((0,-31),(542,567),.141),owl=((0,-22),(537,507),.118),fox=((0,-34),(518,540),.143),goat=((0,-37),(545,447),.16),goose=((24,-36),(683,314),.124),hedgehog=((41,-2),(803,747),.14),mouse=((0,-31),(537,445),.126),cat=((0,-32),(498,416),.128))
     def frame(n): # межі малюнка в оригінальному PNG, без поодиноких цяток
         a=Image.open(f'tvaryny/{n}.png').convert('RGBA').getchannel('A').point(lambda v:255 if v>24 else 0).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5)); b=a.crop((60,40,a.width-60,a.height-40)).getbbox(); return b[0]+60,b[1]+40,b[2]+60,b[3]+40
     def new(k,old):
@@ -17,7 +17,9 @@ if sys.argv[1]=='svg':
         im=f'<image href="{SP[n]}" x="{ox+(x0-nx)*z:.2f}" y="{oy+(y0-ny)*z:.2f}" width="{(x1-x0)*z:.2f}" height="{(y1-y0)*z:.2f}" preserveAspectRatio="none"/>'
         if k=='hedgehog': im+=E(ox-.6,oy-.6,9.4,8.8,'#f4cf9f')+S(f'M{ox-7} {oy-1}q7 7 14 0M{ox-7} {oy-1}l-2.500 2M{ox} {oy+2.8}v2.500M{ox+7} {oy-1}l2.500 2','#3a2018',2) # у вікні їжачок спить
         def f(x,y,s=1,*a,**kw):
-            old(x,y,s,*a,**kw) # стара функція крутить генератор випадкового, тому декор лишається тим самим
+            o=old(x,y,s,*a,**kw)
+            if k=='cat' and '#e59a55' not in a: return o # сірий і білий коти лишаються, новий малюнок є лише для рудого
+            # стара функція крутить генератор випадкового, тому декор лишається тим самим
             return G(kw.get('arms','')+im,x,y,s,sx=kw.get('sx'))
         return f
     def draw(tag):
