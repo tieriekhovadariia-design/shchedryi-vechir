@@ -20,3 +20,12 @@ const bots = {
 };
 const bad = {}; PLAN.forEach(({ m, n }, i) => { const l = LEVELS[m]; res = null; seedRNG(1000 + i); g = l.make({ win: () => { res ??= 'win'; }, lose: (t) => { res ??= t; }, goal() {} }, n); bots[l.id](); if (res !== 'win') (bad[l.id] ??= []).push(`№${i + 1} n${n}: ${res} ${g.got ?? ''}`); });
 console.log('пройдено', PLAN.length - Object.values(bad).flat().length, 'з', PLAN.length); console.log(bad);
+
+// «Стежка в снігу»: збережений шлях виграє, він єдиний, а на останнє число не можна стати завчасно
+{
+  const { SETS, TRAILS } = require('./sets.js'), fail = [];
+  const count = (n, M, last) => { const N = n * n, v = new Uint8Array(N), A = [...Array(N).keys()].map((k) => [k % n ? k - 1 : -1, k % n < n - 1 ? k + 1 : -1, k - n, k + n].filter((z) => z >= 0 && z < N)); let c = 0; const whole = (k, l) => { const s = [k], q = new Uint8Array(N); q[k] = 1; while (s.length) for (const z of A[s.pop()]) if (!v[z] && !q[z]) { q[z] = 1; l--; s.push(z); } return !l; }; const go = (k, l, need) => { if (c > 1) return; if (!l) { if (M[k] === last) c++; return; } if (!whole(k, l)) return; for (const z of A[k]) if (!v[z] && (!M[z] || (M[z] === need && (need < last || l === 1)))) { v[z] = 1; go(z, l - 1, M[z] ? need + 1 : need); v[z] = 0; } }; const f = +Object.keys(M).find((k) => M[k] === 1); v[f] = 1; go(f, N - 1, 2); return c; };
+  const play = (i, path) => { let won = 0; const g = SETS.trail.get(i).make({ win() { won++; }, goal() {} }), at = (k) => [12 + (k % g.n + .5) * g.S, 80 + (Math.floor(k / g.n) + .5) * g.S]; g.down(...at(path[0])); path.slice(1).forEach((k) => g.move(...at(k))); g.up(); return won; };
+  TRAILS.forEach(([n, M, sol], i) => { const last = Math.max(...Object.values(M)); if (play(i, sol) !== 1) fail.push(`№${i + 1}: шлях не виграє`); if (play(i, sol.slice(0, -1))) fail.push(`№${i + 1}: виграш без останньої клітинки`); const c = count(n, M, last); if (c !== 1) fail.push(`№${i + 1}: розв'язків ${c}`); });
+  console.log('стежка:', TRAILS.length - new Set(fail.map((x) => x.split(':')[0])).size, 'з', TRAILS.length, fail);
+}
