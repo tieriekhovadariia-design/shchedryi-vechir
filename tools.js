@@ -27,10 +27,12 @@ const Sound = {
 // Лампа: яскравий екран, що не гасне, і ліхтарик, де телефон дозволяє
 const Lamp = {
   lock: null, track: null, want: false,
+  phone: /Android|iPhone|iPod/.test(navigator.userAgent), // на комп'ютері ліхтарика немає, а запит камери лякає
   // Телефон знімає блокування щоразу, коли сайт згортають, тому після повернення просимо знову. Тримаємо лише одне.
   async awake() { this.want = true; if (this.lock && !this.lock.released) return true; try { const l = await navigator.wakeLock.request('screen'); if (!this.want || (this.lock && !this.lock.released)) { l.release(); return this.want; } this.lock = l; return true; } catch { return false; } },
   sleep() { this.want = false; this.lock?.release?.(); this.lock = null; },
   async torch() {
+    if (!this.phone) return 'no';
     if (this.track) { this.track.stop(); this.track = null; return 'off'; }
     let s; try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { return 'no'; }
     const t = s.getVideoTracks()[0]; try { await t.applyConstraints({ advanced: [{ torch: true }] }); if (t.getCapabilities && !t.getCapabilities().torch) throw 0; this.track = t; return 'on'; } catch { t.stop(); return 'no'; }

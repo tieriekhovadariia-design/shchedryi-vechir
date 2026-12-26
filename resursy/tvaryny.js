@@ -1,5 +1,6 @@
-// Вставляє намальованих тварин у sprites.js: node resursy/tvaryny.js
+// Вставляє намальованих тварин і предмети у sprites.js: node resursy/tvaryny.js
 // Бере всі PNG з resursy/tvaryny/ (назва файлу = назва малюнка: dog, cat, owl...), прибирає цятки на фоні,
+// snowman.png стає окремим файлом snowman.webp, tree2.png потрібна лише фонам (fony.py),
 // обрізає порожні поля, щоб лапи стояли на нижньому краї, і стискає у WebP. Потрібен пакет sharp: npm install sharp
 const fs = require('fs'), path = require('path'), sharp = require('sharp');
 const DIR = path.join(__dirname, 'tvaryny'), OUT = path.join(__dirname, '..', 'sprites.js'), H = 600, Q = 80;
@@ -14,11 +15,11 @@ function clean(d, w, h) {
 }
 (async () => {
   for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.png'))) {
-    const n = f.slice(0, -4); if (!S[n]) throw new Error(`Немає малюнка з назвою «${n}». Є: ${Object.keys(S).join(', ')}`);
+    const n = f.slice(0, -4), file = n === 'snowman'; if (n === 'tree2') continue; if (!file && !S[n]) throw new Error(`Немає малюнка з назвою «${n}». Є: ${Object.keys(S).join(', ')}`);
     const { data, info } = await sharp(path.join(DIR, f)).toColourspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true }), { cut, ...box } = clean(data, info.width, info.height);
     if (box.width === info.width && box.height === info.height) throw new Error(f + ': фон не прозорий');
-    const out = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).extract(box).resize({ height: H }).webp({ quality: Q, alphaQuality: 90, effort: 6 }).toBuffer();
-    S[n] = 'data:image/webp;base64,' + out.toString('base64'); console.log(n, `${info.width}x${info.height}`, '->', `${Math.round(H * box.width / box.height)}x${H}`, Math.round(out.length / 1024) + ' KB', cut ? `прибрано ${cut} px цяток` : '');
+    const out = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).extract(box).resize({ width: Math.round(H * 1.2), height: file ? 420 : H, fit: 'inside' }).webp({ quality: Q, alphaQuality: 90, effort: 6 }).toBuffer();
+    if (file) fs.writeFileSync(path.join(__dirname, '..', 'snowman.webp'), out); else S[n] = 'data:image/webp;base64,' + out.toString('base64'); const m = await sharp(out).metadata(); console.log(n, `${info.width}x${info.height}`, '->', `${m.width}x${m.height}`, Math.round(out.length / 1024) + ' KB', cut ? `прибрано ${cut} px цяток` : '');
   }
   fs.writeFileSync(OUT, '// Малюнки. SVG створено resursy/spr2.py, намальовані тварини вставляє resursy/tvaryny.js\nconst SPRITES = ' + JSON.stringify(S).replace(/<\//g, '<\\/') + ';\n');
 })();
