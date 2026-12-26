@@ -13,9 +13,11 @@ function clean(d, w, h) {
   for (let k = 0; k < w * h; k++) { if (size[id[k]] < min || !id[k]) { if (id[k]) cut++; d[k * 4 + 3] = 0; continue; } const x = k % w, y = Math.floor(k / w); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   return { left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1, cut };
 }
+// Малюнки, яких не було серед перших
+const NEW = ['korovai'];
 (async () => {
   for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.png'))) {
-    const n = f.slice(0, -4), file = n === 'snowman'; if (n === 'tree2') continue; if (!file && !S[n]) throw new Error(`Немає малюнка з назвою «${n}». Є: ${Object.keys(S).join(', ')}`);
+    const n = f.slice(0, -4), file = n === 'snowman'; if (n === 'tree2') continue; if (!file && !S[n] && !NEW.includes(n)) throw new Error(`Немає малюнка з назвою «${n}». Є: ${Object.keys(S).join(', ')}`);
     const { data, info } = await sharp(path.join(DIR, f)).toColourspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true }), { cut, ...box } = clean(data, info.width, info.height);
     if (box.width === info.width && box.height === info.height) throw new Error(f + ': фон не прозорий');
     const out = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).extract(box).resize({ width: Math.round(H * 1.2), height: file ? 420 : H, fit: 'inside' }).webp({ quality: Q, alphaQuality: 90, effort: 6 }).toBuffer();

@@ -22,29 +22,29 @@ const inside = (x, y, b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y +
 const fit = (c, n, x, y, h, w) => { const i = IMG[n], k = i?.naturalWidth ? Math.min(1, w * i.naturalHeight / i.naturalWidth / h) : 1; pic(c, n, x, y - h * (1 - k) / 2, h * k); };
 const level = (id, name, goal, yes, make) => LEVELS.push({ id, name, goal, yes, make });
 
-// 1. Шпильки. Вміст камер згори донизу: P пиріжок, W вода, F вогонь, . порожньо
+// 1. Шпильки. Вміст камер згори донизу: P коровай, W вода, F вогонь, . порожньо
 const PINS = /*PINS*/["PWF","FFP.","FP..","W.PWF","WPWF.","WPW.F","WPF.W","WPW..F","PWWWF.","PWF.F.","PWWWWF","PWFF.F","WPWF.F","WPW.WF"]/*END*/;
 const pinStep = (st, pins) => { // один крок падіння; повертає 'win', текст поразки, true або false
   for (let i = st.length - 1; i >= 0; i--) {
     const a = st[i]; if (a === '.' || pins[i]) continue; st[i] = '.';
-    if (i === st.length - 1) return a === 'P' ? 'win' : a === 'F' ? 'Гаряче! Спершу погаси вогонь.' : 'Ведмідь мокрий і без пиріжка.';
-    const b = st[i + 1]; if (b === '.' || b === a) st[i + 1] = a; else if (a !== 'P' && b !== 'P') st[i + 1] = '.', st.steam = i + 1; else return (a + b).includes('W') ? 'Пиріжок розмок у воді.' : 'Пиріжок згорів.';
+    if (i === st.length - 1) return a === 'P' ? 'win' : a === 'F' ? 'Гаряче! Спершу погаси вогонь.' : 'Ведмідь мокрий і без короваю.';
+    const b = st[i + 1]; if (b === '.' || b === a) st[i + 1] = a; else if (a !== 'P' && b !== 'P') st[i + 1] = '.', st.steam = i + 1; else return (a + b).includes('W') ? 'Коровай розмок у воді.' : 'Коровай згорів.';
     return true;
   }
   return false;
 };
-level('pin', 'Витягни шпильку', 'Дай ведмедеві пиріжок. Торкайся шпильок.', 'Ведмідь ситий, пиріжок цілий, нікого не обпекло.', (G, n) => {
+level('pin', 'Витягни шпильку', 'Дай ведмедеві коровай. Торкайся шпильок.', 'Ведмідь ситий, коровай цілий, нікого не обпекло.', (G, n) => {
   const st = PINS[Math.min(n, PINS.length - 1)].split(''), M = st.length, H = 372 / M, X = 125, w = 140, pins = st.map(() => 1), pull = st.map(() => 0), off = st.map(() => 0); let steam = 0, sy = 0, end = false, t = 0, wait = 0, fed = 0, yay = 0;
   return {
     st, pins, M, H, y: (i) => 58 + (i + 1) * H,
     down(x, y) { if (end || wait > 0) return; const i = Math.round((y - 58) / H) - 1; if (i >= 0 && i < M && pins[i] && Math.abs(y - 58 - (i + 1) * H) < Math.min(28, H / 2)) { pins[i] = 0; wait = .16; } },
     tick(d) { t += d; if (fed) yay += d; steam = Math.max(0, steam - d * .8); pins.forEach((p, i) => { if (!p) pull[i] = Math.min(1, pull[i] + d * 5); off[i] = Math.max(0, off[i] - d * 7); }); if (end || (wait -= d) > 0) return; const was = st.slice(), q = pinStep(st, pins); if (q === true) { wait = .15; st.forEach((k, i) => { if (k !== was[i] && k !== '.') off[i] = 1; }); if (st.steam) { steam = 1; sy = st.steam; st.steam = 0; } } else if (q === 'win') { end = true; fed = 1; G.win(1.1); } else if (q) { end = true; G.lose(q); } },
     draw(c) {
-      box(c, X - 12, 46, w + 24, 396, 14, '#4a2142', '#b8653b', 5); box(c, X, 58, w, 372, 8, '#2c1430'); pic(c, 'bear', 195, 618 - hop(yay - .45, 0, 26) - hop(yay - .95, 0, 14), 158); if (!fed) say(c, 'ням?', 290, 500, 24); else { const q = Math.min(1, yay / .4); pic(c, 'pie', 195, 452 + q * q * 126, 36); }
+      box(c, X - 12, 46, w + 24, 396, 14, '#4a2142', '#b8653b', 5); box(c, X, 58, w, 372, 8, '#2c1430'); pic(c, 'bear', 195, 618 - hop(yay - .45, 0, 26) - hop(yay - .95, 0, 14), 158); if (!fed) say(c, 'ням?', 290, 500, 24); else { const q = Math.min(1, yay / .4); pic(c, 'korovai', 195, 460 + q * q * 122, 50); }
       st.forEach((k, i) => { const top = 58 + (i - off[i]) * H, y = top + H - 8, h = Math.min(H - 14, 80);
         if (k === 'W') { box(c, X + 2, y - h, w - 4, h, 6, '#4f9ed8'); c.fillStyle = '#9fd4f5'; c.beginPath(); for (let q = 0; q <= w - 4; q += 6) c.lineTo(X + 2 + q, y - h + Math.sin(q / 14 + t * 3) * 3); c.lineTo(X + w - 2, y - h + 12); c.lineTo(X + 2, y - h + 12); c.fill(); }
         if (k === 'F') for (let q = 0; q < 6; q++) { const f = h * .8 + Math.sin(t * 7 + q * 2) * h * .16, x = X + 18 + q * 21; for (const [m, col] of [[1, '#ff7a2e'], [.55, '#ffe08a']]) { c.fillStyle = col; c.beginPath(); c.moveTo(x, y - f * m); c.quadraticCurveTo(x + 17 * m, y - 10, x, y); c.quadraticCurveTo(x - 17 * m, y - 10, x, y - f * m); c.fill(); } }
-        if (k === 'P') { const z = Math.min(40, H - 16); pic(c, 'pie', 168, y, z); pic(c, 'pie', 222, y, z); if (H > 70) pic(c, 'pie', 195, y - z * .6, z); } });
+        if (k === 'P') { pic(c, 'korovai', 195, y, Math.min(72, H - 14)); } });
       if (steam) for (let i = 0; i < 7; i++) dot(c, X + 15 + i * 18, 58 + (sy + .6) * H - (1 - steam) * 70 - (i % 3) * 14, 20, `rgba(255,255,255,${steam * .6})`);
       pins.forEach((p, i) => { if (pull[i] >= 1) return; const dx = pull[i] * 260, y = 58 + (i + 1) * H - 6; c.globalAlpha = 1 - pull[i]; box(c, X - 22 + dx, y, w + 80, 11, 5, GOLD); dot(c, X + w + 68 + dx, y + 5, Math.min(17, H * .27), null, GOLD, 7); c.globalAlpha = 1; });
     }
@@ -363,7 +363,7 @@ level('choose', 'Врятуй вечерю', 'Гості вже на пороз�
     tick(d) { t += d; md += d; if (mood === 1 && (nx -= d) <= 0) { mood = 0; if (++i === Q.length) { i--; mood = 2; md = 0; G.win(); } else { side = ri(2); G.goal(`Крок ${i + 1} з ${Q.length}`); } } },
     draw(c) { const q = Q[i], fire = q[0].includes('олія'); box(c, 25, 24, 340, 350, 22, '#f0a852', '#fff1d0', 7); box(c, 29, 290, 332, 80, [0, 0, 18, 18], '#7a3b28'); spin(c, 110 + (mood < 0 && md < .5 ? Math.sin(md * 45) * 5 : 0), 304 - (mood > 0 ? hop(md, 0, 22) + hop(md - .42, 0, 12) : 0), 0, () => pic(c, WHO[(n * 3 + i) % WHO.length], 0, 0, 132)); box(c, 190, 262, 150, 30, [6, 6, 20, 20], '#3a3f5c');
       if (fire && mood <= 0) for (let k = 0; k < 5; k++) { const h = 50 + Math.sin(t * 8 + k * 2) * 12, x = 210 + k * 27; for (const [m, f] of [[1, '#ff5a2e'], [.55, '#ffe08a']]) { c.fillStyle = f; c.beginPath(); c.moveTo(x, 264 - h * m); c.quadraticCurveTo(x + 18 * m, 250, x, 264); c.quadraticCurveTo(x - 18 * m, 250, x, 264 - h * m); c.fill(); } }
-      else if (fire) box(c, 192, 246, 146, 18, 9, '#8f97b8'); else { pic(c, 'pie', 228, 268, 32); pic(c, 'pie', 298, 268, 32); pic(c, 'pie', 263, 246, 32); for (let k = 0; k < 3; k++) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 4; c.beginPath(); for (let s = 0; s < 34; s += 4) c.lineTo(235 + k * 30 + Math.sin(s / 7 + t * 3) * 5, 216 - s); c.stroke(); } }
+      else if (fire) box(c, 192, 246, 146, 18, 9, '#8f97b8'); else { pic(c, 'korovai', 265, 272, 58); for (let k = 0; k < 3; k++) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 4; c.beginPath(); for (let s = 0; s < 34; s += 4) c.lineTo(235 + k * 30 + Math.sin(s / 7 + t * 3) * 5, 216 - s); c.stroke(); } }
       box(c, 45, 42, 300, 84, 18, CREAM); wrap(c, q[0], 195, 85, 270, 24, INK); for (const k of [0, 1]) { const b = btn(k); box(c, b.x, b.y, b.w, b.h, 18, mood && k === side ? GREEN : INK, '#e9b75a', 3); wrap(c, q[k === side ? 1 : 2], 195, b.y + 43, 300, 22, CREAM); } }
   };
 });
