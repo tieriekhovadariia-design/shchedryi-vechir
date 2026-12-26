@@ -1,0 +1,29 @@
+{
+  "name": "art",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/alice": "^6.0.0",
+    "@fontsource/bona-nova": "^6.0.0",
+    "@fontsource/commissioner": "^6.0.0",
+    "@fontsource/forum": "^6.0.0",
+    "@fontsource/gabriela": "^6.0.0",
+    "@fontsource/kurale": "^6.0.0",
+    "@fontsource/lobster": "^6.0.0",
+    "@fontsource/oi": "^6.0.0",
+    "@fontsource/oranienbaum": "^6.0.0",
+    "@fontsource/pangolin": "^6.0.0",
+    "@fontsource/philosopher": "^6.0.0",
+    "@fontsource/podkova": "^6.0.0",
+    "@fontsource/vollkorn": "^6.0.0",
+    "@fontsource/yeseva-one": "^6.0.0",
+    "@fontsource/ysabeau": "^6.0.0"
+  }
+}
