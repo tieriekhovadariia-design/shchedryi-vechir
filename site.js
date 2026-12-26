@@ -9,7 +9,8 @@ const HOUSES = [['company', 'Для компанії', [['fox', 'Хто тут �
 const PARTY = [['toasts', 'gift', 'Тости', '50 на всі настрої'], ['cards', 'flowr', 'Листівки', 'Побажання й картинка'], ['carols', 'star', 'Щедрівки', 'Слова великими літерами'], ['bingo', 'cat', 'Бінго ночі', 'Хто перший зловить лінію'], ['films', 'fox', 'Українське кіно', 'За настроєм'], ['dishes', 'pie', 'Що приготувати', '50 страв, є й без плити']];
 const USEFUL = [['dark', 'owl', 'Вечір без світла', 'Що зробити й чим зайнятися'], ['lamp', 'star', 'Світло', 'Екран-лампа й ліхтарик'], ['sounds', 'note', 'Тихі звуки', 'Камін, вітер, кіт'], ['lots', 'goose', 'Жереб', 'Хто сьогодні миє посуд'], ['apart', 'mouse', 'Разом на відстані', 'Одне слово на двох'], ['thanks', 'dog', 'Подяка захиснику', 'Теплі слова'], ['funds', 'flower', 'Добра справа', 'П’ять фондів, яким можна допомогти']];
 const tile = ([id, p, t, d]) => `<a class="tile" href="#${id}">${img(p)}<h2>${t}</h2><p>${d}</p></a>`;
-const page = (title, body, back, lead = '') => `<div class="page"><div class="top">${back ? `<a href="#${back}" aria-label="Назад">${ic('<path d="M15 5l-7 7 7 7"/>')}</a>` : ''}<h1>${title}</h1>${STEPS[route] || LEARN[route] ? '<button class="help" aria-label="Як грати">?</button>' : ''}</div>${lead ? `<p class="lead">${lead}</p>` : ''}${body}</div>`;
+const FOOT = '<footer>© 2026 Dariia Tieriekhova. Бережіть себе!</footer>';
+const page = (title, body, back, lead = '') => `<div class="page"><div class="top">${back ? `<a href="#${back}" aria-label="Назад">${ic('<path d="M15 5l-7 7 7 7"/>')}</a>` : ''}<h1>${title}</h1>${STEPS[route] || LEARN[route] ? '<button class="help" aria-label="Як грати">?</button>' : ''}</div>${lead ? `<p class="lead">${lead}</p>` : ''}${body}${back ? '' : FOOT}</div>`;
 const chips = (a, on, k) => `<div class="chips">${a.map((x) => `<button type="button" data-${k}="${esc(x)}" aria-pressed="${x === on}">${x}</button>`).join('')}</div>`;
 const press = (k, fn) => $$(`[data-${k}]`).forEach((b) => { b.onclick = () => { $$(`[data-${k}]`).forEach((q) => q.setAttribute('aria-pressed', q === b)); fn(b.dataset[k]); }; });
 async function copy(t, b) { try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { document.execCommand('copy'); } catch {} a.remove(); } const w = b.textContent; b.textContent = 'Скопійовано'; setTimeout(() => { b.textContent = w; }, 1400); }
@@ -37,15 +38,15 @@ function village() {
   Fx.snow($('#home'));
 }
 let route = 'home';
+const shelf = (h) => `<div class="grid">${HOUSES.find((x) => x[0] === h)[2].map(([p, t, d, go]) => go ? tile([go, p, t, d]) : `<div class="tile soon">${img(p)}<h2>${t}</h2><p>${d}. Готуємо</p></div>`).join('')}</div>`, tab = (k) => k === 'games' ? 'company' : HOUSES.some((x) => x[0] === k) ? k : '';
 
 const P = {
   home() {
-    V.innerHTML = `<div id="home"><header><h1>Щедрий вечір</h1><p id="left">${left()}</p></header><b id="cnt" ${found.length ? '' : 'hidden'}>${img('star')}<span> ${found.length} з 5</span></b><button id="moon" data-egg="moon" aria-label="Місяць"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 4 7 7 0 0 0 20 14.500z"/></svg></button><div id="town">${HOUSES.map(([id, n]) => `<div class="lot" data-id="${id}"><div><a href="#${id}" aria-label="${n}"><img alt="" src="h-${id}.webp"></a>${{ all: ['rooster', 5, 'Півник'], kids: ['cat', 22.5, 'Кіт у віконці'], self: ['owl', 25.5, 'Сова на горищі'] }[id] ? (([k, y, l]) => `<button data-egg="${k}" aria-label="${l}" style="top:${y}%" ${k === 'rooster' ? 'class="rst"' : ''}>${k === 'rooster' ? img('rooster') : ''}</button>`)({ all: ['rooster', 5, 'Півник'], kids: ['cat', 22.5, 'Кіт у віконці'], self: ['owl', 25.5, 'Сова на горищі'] }[id]) : ''}</div><span>${n}</span></div>`).join('')}<button id="snow" data-egg="snow" aria-label="Сніговик"><img alt="" src="snowman.webp"></button></div></div>`;
+    V.innerHTML = `<div id="home"><header><h1>Щедрий вечір</h1><p id="left">${left()}</p></header><b id="cnt" ${found.length ? '' : 'hidden'}>${img('star')}<span> ${found.length} з 5</span></b><button id="moon" data-egg="moon" aria-label="Місяць"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 4 7 7 0 0 0 20 14.500z"/></svg></button><div id="town">${HOUSES.map(([id, n]) => `<div class="lot" data-id="${id}"><div><a href="#${id}" aria-label="${n}"><img alt="" src="h-${id}.webp"></a>${{ all: ['rooster', 5, 'Півник'], kids: ['cat', 22.5, 'Кіт у віконці'], self: ['owl', 25.5, 'Сова на горищі'] }[id] ? (([k, y, l]) => `<button data-egg="${k}" aria-label="${l}" style="top:${y}%" ${k === 'rooster' ? 'class="rst"' : ''}>${k === 'rooster' ? img('rooster') : ''}</button>`)({ all: ['rooster', 5, 'Півник'], kids: ['cat', 22.5, 'Кіт у віконці'], self: ['owl', 25.5, 'Сова на горищі'] }[id]) : ''}</div><span>${n}</span></div>`).join('')}<button id="snow" data-egg="snow" aria-label="Сніговик"><img alt="" src="snowman.webp"></button></div>${FOOT}</div>`;
     $$('[data-egg]').forEach((b) => { b.onclick = () => egg(b.dataset.egg, b); }); $$('.lot a').forEach((a) => { a.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); door = true; location.hash = a.getAttribute('href'); }; }); village();
   },
   games(h = 'company') {
-    const H = HOUSES.find((x) => x[0] === h);
-    V.innerHTML = page('Ігри', `<div class="chips">${HOUSES.map(([id, n]) => `<button type="button" data-h="${id}" aria-pressed="${id === h}">${n}</button>`).join('')}</div><div class="grid">${H[2].map(([p, t, d, go]) => go ? tile([go, p, t, d]) : `<div class="tile soon">${img(p)}<h2>${t}</h2><p>${d}. Готуємо</p></div>`).join('')}</div>`);
+    V.innerHTML = page('Ігри', `<div class="chips">${HOUSES.map(([id, n]) => `<button type="button" data-h="${id}" aria-pressed="${id === h}">${n}</button>`).join('')}</div><div class="shelf">${shelf(h)}</div>`);
     $$('[data-h]').forEach((b) => { b.onclick = () => { location.hash = b.dataset.h; }; });
   },
   set(k) {
@@ -123,6 +124,8 @@ let door = false; const LV = (k) => k === 'home' ? 0 : HOUSES.some((x) => x[0] =
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 function go() {
   const h = location.hash.slice(1), k = h !== 'set' && (own(P, h) || own(PARENT, h)) ? h : 'home', root = PARENT[k] || k, was = route, first = !V.firstChild; route = k;
+  // між розділами ігор підменю стоїть на місці, їдуть лише картки
+  const a = tab(was), b = tab(k), box = $('.shelf'); if (box && a && b) { $$('[data-h]').forEach((q) => q.setAttribute('aria-pressed', q.dataset.h === b)); if (a !== b) Fx.slide(box, () => { box.innerHTML = shelf(b); }, Math.sign(IX(b) - IX(a))); return; }
   N.innerHTML = NAV.map(([id, n, d]) => `<a href="#${id}" ${id === root ? 'aria-current="page"' : ''}>${ic(d)}${n}</a>`).join('');
   const render = () => { while (off.length) off.pop()(); Tut.stop(); APP.close(); B.hidden = true; V.scrollTop = 0; HOUSES.some((x) => x[0] === k) ? P.games(k) : k === 'cards' ? (P.cards(preset), preset = '') : P[k](); if (!first) { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); } document.title = k === 'home' ? 'Щедрий вечір' : `${$('h1').textContent}, Щедрий вечір`; if (h === 'pivnich') setTimeout(() => night(true), 900); };
   const d = LV(k) - LV(was) || IX(k) - IX(was); if (first) render(); else if (door) { door = false; Fx.curtain(render); } else Fx.slide(V, render, Math.sign(d) || (k === was ? 0 : 1));
