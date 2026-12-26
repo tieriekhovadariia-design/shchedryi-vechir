@@ -14,7 +14,7 @@ const js = (_, f) => {
 // Один файл не має окремих адрес і не повинен потрапляти в пошук як копія сайту
 const plain = (s, re, v) => { if (!re.test(s)) throw new Error('Не знайдено для заміни: ' + re); return s.replace(re, v); };
 let h = plain(read('index.html'), /<!--seo-->[\s\S]*?<!--\/seo-->/, '<title>Щедрий вечір</title>\n<meta name="robots" content="noindex">');
-h = plain(h, /(<nav id="nav"[^>]*>)[\s\S]*?<\/nav>/, '$1</nav>'); h = plain(h, /(<main id="view">)[\s\S]*?<\/main>/, '$1</main>'); h = swap(h, '<script src="seo.js"></script>\n', '');
+h = plain(h, /(<nav id="nav"[^>]*>)[\s\S]*?<\/nav>/, '$1</nav>'); h = plain(h, /(<main id="view">)[\s\S]*?<\/main>/, '$1</main>'); h = swap(h, '<script src="seo.js"></script>\n', ''); h = swap(h, '<script src="stats.js"></script>\n', '');
 h = h.replace(/<link rel="(manifest|icon|apple-touch-icon)"[^>]*>/g, '');
 h = swap(h, '<link rel="stylesheet" href="site.css">', '<style>' + css + '</style>');
 h = h.replace(/<script src="([\w.-]+)"><\/script>/g, js);

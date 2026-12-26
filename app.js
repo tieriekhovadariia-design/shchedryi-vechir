@@ -12,9 +12,11 @@ const uri = (n) => SPRITES[n].startsWith('data:') ? SPRITES[n] : 'data:image/svg
 for (const n in SPRITES) { const i = new Image(); i.onload = () => { const h = 380, v = document.createElement('canvas'); v.height = h; v.width = Math.round(h * i.naturalWidth / i.naturalHeight); v.getContext('2d').drawImage(i, 0, 0, v.width, h); v.complete = true; v.naturalWidth = v.width; v.naturalHeight = h; IMG[n] = v; }; i.src = uri(n); }
 const clear = () => { $('box').querySelectorAll('.fin').forEach((e) => e.remove()); };
 
+// Події для статистики (stats.js), якщо людина її дозволила
+const stat = (name) => window.Stat?.ev(name, { game: set, level: cur + 1, level_name: L.name });
 // Поки гра відкрита, сторінка під нею недоступна для клавіатури й читача екрана
 const cover = (on) => { $('view').inert = $('nav').inert = on; };
-function menu() { cur = -1; Tut.stop(); cover(false); $('end').hidden = true; window.showLevels?.(set); Fx.a($('game'), [{ opacity: 1 }, { opacity: 0 }], 220).then(() => { if (cur < 0) { game = null; clear(); $('game').hidden = true; } }); }
+function menu() { if (cur >= 0 && !over) stat('level_quit'); cur = -1; Tut.stop(); cover(false); $('end').hidden = true; window.showLevels?.(set); Fx.a($('game'), [{ opacity: 1 }, { opacity: 0 }], 220).then(() => { if (cur < 0) { game = null; clear(); $('game').hidden = true; } }); }
 // Новий рівень заходить під сніговою завісою, повтор просто проявляється
 function open(i, k = set) { Fx.curtain(() => start(i, k)); }
 function retry() { start(cur); Fx.a(cv, [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], 240); }
@@ -24,10 +26,10 @@ function start(i, k = set) {
   const was = $('game').hidden; $('end').hidden = true; $('game').hidden = false; cover(true); if (was) $('name').focus({ preventScroll: true });
   $('name').textContent = `${i + 1}. ${l.name}`; $('goal').textContent = l.goal;
   game = l.make({ win: (w) => finish(true, null, w), lose: (t, w) => finish(false, t, w), goal: (t) => { if (!over && $('goal').textContent !== t) $('goal').textContent = t; } });
-  fit(); if (!i && !Tut.seen(k)) { const g = game; setTimeout(() => { if (game === g && !over) Tut.level(k); }, Fx.still ? 60 : 480); }
+  stat('level_start'); fit(); if (!i && !Tut.seen(k)) { const g = game; setTimeout(() => { if (game === g && !over) Tut.level(k); }, Fx.still ? 60 : 480); }
 }
 function finish(ok, text, wait) {
-  if (over) return; over = true; held = false; const mine = game; if (ok) { done(set).add(cur); save(set); }
+  if (over) return; over = true; held = false; const mine = game; stat(ok ? 'level_win' : 'level_fail'); if (ok) { done(set).add(cur); save(set); }
   setTimeout(() => { if (game === mine && cur >= 0) ok ? won() : lost(text || 'Спробуй ще раз, поспішати нікуди.'); }, (wait ?? .5) * 1000);
 }
 const add = (h) => { const e = document.createElement('template'); e.innerHTML = h.trim(); const x = e.content.firstChild; $('box').append(x); return x; };

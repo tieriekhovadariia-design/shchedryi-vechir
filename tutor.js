@@ -18,9 +18,10 @@ const Tut = {
     }; S.raf = requestAnimationFrame(loop);
   },
   // Рівень на полотні
-  level(k) { const g = APP.game, fn = STEPS[k]?.(g); if (fn) this.run((ok) => APP.game !== g || APP.over ? null : fn(ok), (done) => { if (!done || APP.over) this.mark(k); }); },
+  level(k) { const g = APP.game, fn = STEPS[k]?.(g); if (fn) this.run((ok) => APP.game !== g || APP.over ? null : fn(ok), (done) => { if (!done || APP.over) { this.mark(k); this.stat(k, done); } }); },
   // Підказки на звичайній сторінці
-  guide(k, X) { const fn = STEPS[k](X); this.run(fn, () => this.mark(k)); }
+  guide(k, X) { const fn = STEPS[k](X); this.run(fn, (done) => { this.mark(k); this.stat(k, done); }); },
+  stat(k, done) { window.Stat?.ev(done ? 'tutorial_complete' : 'tutorial_skip', { game: k }); }
 };
 const at = (x, y, w, h) => APP.rect(x, y, w, h), sameRect = (e) => e?.getBoundingClientRect();
 const STEPS = {

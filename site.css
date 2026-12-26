@@ -121,3 +121,6 @@ nav{border:0;border-bottom:1.5px solid #3a4684;height:56px;justify-content:cente
 /* текст унизу сторінки */
 .about{max-width:968px;width:calc(100% - 32px);margin:10px auto 24px;padding:18px 20px 20px;border-radius:18px;background:rgba(35,38,74,.86);display:grid;gap:10px}.about h2{font-size:24px}.about p{color:var(--soft);line-height:1.55;max-width:70ch}.about a{color:var(--gold);text-underline-offset:3px}main>footer{max-width:max-content;margin:0 auto 14px;padding:4px 14px;border-radius:12px;background:rgba(35,38,74,.86)}
 .lost{display:grid;gap:14px;place-content:center;justify-items:center;text-align:center;min-height:100%;padding:20px}.lost img{height:150px}
+/* згода на статистику: стоїть між сторінкою і меню й нічого не закриває */
+#ask{flex:none;background:var(--cream);color:var(--plate);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;font-size:15px;line-height:1.35}#ask p{flex:1 1 280px;max-width:640px}#ask .row{flex:0 1 220px;display:flex;gap:8px}#ask button{flex:1;background:var(--plate);color:var(--ink)}#stat{display:grid;gap:10px}#stat p{font-size:16px}#stat button{color:var(--ink)}
+@media (min-aspect-ratio:1/1) and (min-width:800px){#ask{order:1}}
