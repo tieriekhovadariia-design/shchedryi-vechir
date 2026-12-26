@@ -44,7 +44,7 @@ level('pin', 'Витягни шпильку', 'Дай ведмедеві пир�
       st.forEach((k, i) => { const top = 58 + (i - off[i]) * H, y = top + H - 8, h = Math.min(H - 14, 80);
         if (k === 'W') { box(c, X + 2, y - h, w - 4, h, 6, '#4f9ed8'); c.fillStyle = '#9fd4f5'; c.beginPath(); for (let q = 0; q <= w - 4; q += 6) c.lineTo(X + 2 + q, y - h + Math.sin(q / 14 + t * 3) * 3); c.lineTo(X + w - 2, y - h + 12); c.lineTo(X + 2, y - h + 12); c.fill(); }
         if (k === 'F') for (let q = 0; q < 6; q++) { const f = h * .8 + Math.sin(t * 7 + q * 2) * h * .16, x = X + 18 + q * 21; for (const [m, col] of [[1, '#ff7a2e'], [.55, '#ffe08a']]) { c.fillStyle = col; c.beginPath(); c.moveTo(x, y - f * m); c.quadraticCurveTo(x + 17 * m, y - 10, x, y); c.quadraticCurveTo(x - 17 * m, y - 10, x, y - f * m); c.fill(); } }
-        if (k === 'P') { const z = Math.min(32, H - 16); pic(c, 'pie', 168, y, z); pic(c, 'pie', 222, y, z); if (H > 70) pic(c, 'pie', 195, y - z * .6, z); } });
+        if (k === 'P') { const z = Math.min(40, H - 16); pic(c, 'pie', 168, y, z); pic(c, 'pie', 222, y, z); if (H > 70) pic(c, 'pie', 195, y - z * .6, z); } });
       if (steam) for (let i = 0; i < 7; i++) dot(c, X + 15 + i * 18, 58 + (sy + .6) * H - (1 - steam) * 70 - (i % 3) * 14, 20, `rgba(255,255,255,${steam * .6})`);
       pins.forEach((p, i) => { if (pull[i] >= 1) return; const dx = pull[i] * 260, y = 58 + (i + 1) * H - 6; c.globalAlpha = 1 - pull[i]; box(c, X - 22 + dx, y, w + 80, 11, 5, GOLD); dot(c, X + w + 68 + dx, y + 5, Math.min(17, H * .27), null, GOLD, 7); c.globalAlpha = 1; });
     }
