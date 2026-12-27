@@ -1,6 +1,6 @@
 // Адреси сторінок. Ліворуч внутрішня назва, праворуч те, що видно в адресі. Після публікації адреси краще не міняти: старі посилання перестануть працювати.
 // «Привіт, Україно!»: адреса й публічний ключ бази Supabase. Порожньо означає, що сторінки на сайті немає. Як увімкнути: resursy/pryvit/YAK-UVIMKNUTY.md
-const HELLO = { url: '', key: '', demo: false };
+const HELLO = { url: 'https://sklgydlzavwdlqdrcfto.supabase.co', key: 'sb_publishable__AfCFk4aKQXkEsqc4o5o7A_yfuPyd2I', demo: false };
 if (!HELLO.url && typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) HELLO.demo = true; // на своєму комп'ютері видно з вигаданими прикладами
 const SLUG = {
   home: '',
