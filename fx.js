@@ -13,6 +13,19 @@ const Fx = {
     const step = (now) => { if (!K.v.isConnected) return ro.disconnect(); const dt = Math.min(.05, (now - t0) / 1000 || 0); t0 = now; t += dt; const { c, w, h } = K; c.setTransform(K.d, 0, 0, K.d, 0, 0); c.clearRect(0, 0, w, h); c.fillStyle = col; for (const f of L) { f.y += f.v * dt; if (f.y > h + 8) { f.y = -8 - Math.random() * 40; f.x = Math.random(); } if (f.y < -6) continue; c.globalAlpha = f.a; c.beginPath(); c.arc(f.x * w + Math.sin(t * .7 + f.p) * f.s, f.y, f.r, 0, 7); c.fill(); } requestAnimationFrame(step); }; requestAnimationFrame(step);
   },
 
+  // Дим з комина: багато прозорих клубків накладаються, ростуть, сповільнюються і вітер зносить їх убік. x, y: верх комина у відсотках від хати
+  puff: null,
+  smoke(house, x, y) {
+    if (this.still) return; const W = house.clientWidth, top = house.closest('.hall,#home').getBoundingClientRect().top, up = Math.min(W * .95, house.getBoundingClientRect().top - top + W * 1.63 * y / 100), wd = W * 1.1, S = Math.min(W, up * 1.25); let v = null;
+    // хата змінила розмір (поворот телефона, інше вікно): дим починається заново на новому місці
+    const ro = new ResizeObserver(() => { if (!house.isConnected) return ro.disconnect(); if (Math.abs(house.clientWidth - W) < 1) return; ro.disconnect(); v?.remove(); this.smoke(house, x, y); }); ro.observe(house); if (up < 24) return;
+    if (!this.puff) this.puff = [0, 1, 2].map(() => { const v = document.createElement('canvas'), c = v.getContext('2d'); v.width = v.height = 96; for (let i = 0; i < 26; i++) { const a = Math.random() * 7, q = Math.sqrt(Math.random()) * 27, r = 9 + Math.random() * 15, X = 48 + Math.cos(a) * q, Y = 48 + Math.sin(a) * q, g = c.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, 'rgba(226,234,250,.2)'); g.addColorStop(1, 'rgba(226,234,250,0)'); c.fillStyle = g; c.fillRect(0, 0, 96, 96); } return v; });
+    const K = this.canvas(house, `position:absolute;left:${W * x / 100 - W * .2}px;top:${W * 1.63 * y / 100 - up}px;width:${wd}px;height:${up + 4}px;pointer-events:none;z-index:1`), L = []; v = K.v; let t0 = 0, t = Math.random() * 9, born = 0;
+    const step = (now) => { if (!K.v.isConnected) return; const dt = Math.min(.05, (now - t0) / 1000 || 0); t0 = now; t += dt; born += dt; if (born > .13) { born = 0; L.push({ a: 0, l: 5.2 + Math.random() * 1.6, s: Math.random() * 7, k: L.length % 3, w: .8 + Math.random() * .4, r: Math.random() * 7, g: .85 + Math.random() * .35 }); }
+      const { c } = K; c.setTransform(K.d, 0, 0, K.d, 0, 0); c.clearRect(0, 0, wd, up + 4); const wind = .5 + .16 * Math.sin(t * .23) + .08 * Math.sin(t * .61);
+      for (let i = L.length; i--;) { const p = L[i]; p.a += dt; const q = p.a / p.l; if (q >= 1) { L.splice(i, 1); continue; } const h = 1 - (1 - q) ** 1.5, r = S * (.034 + .15 * h * p.g), X = W * .2 + S * wind * p.w * q ** 1.7 + Math.sin(p.s + t * .5 + h * 5) * S * .035 * h, Y = up - h * (up - S * .16) * .96; c.globalAlpha = Math.min(1, q * 9) * (1 - q) ** 1.35 * .8; c.translate(X, Y); c.rotate(p.r + q * .9 * (p.k - 1)); c.drawImage(this.puff[p.k], -r * 1.5, -r * 1.5, r * 3, r * 3); c.setTransform(K.d, 0, 0, K.d, 0, 0); } c.globalAlpha = 1; requestAnimationFrame(step); }; requestAnimationFrame(step);
+  },
+
   // Снігова завіса: опускається, під нею міняється сцена, і сніг сходить далі донизу.
   cur: null,
   curtain(mid) {
@@ -43,8 +56,8 @@ const Fx = {
 
   // Північ: з коминів піднімаються зірки й складаються в рік
   year(home, y) {
-    const D = { 0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001010010010', 8: '111101111101111', 9: '111101111001111' }, H = home.getBoundingClientRect(), hd = home.querySelector('header'), h = hd.getBoundingClientRect(); if (home.querySelector('.yr')) return; const box = document.createElement('div'); box.className = 'yr'; box.setAttribute('role', 'img'); box.setAttribute('aria-label', String(y)); const s = Math.min((H.width - 32) / 15, h.height * .6 / 5, 34), x0 = (H.width - s * 15) / 2, y0 = 10; home.append(box); home.classList.add('ny');
-    const C = [...home.querySelectorAll('.lot > div')].map((e) => { const r = e.getBoundingClientRect(); return [r.left - H.left + r.width * .6, r.top - H.top + r.height * .16]; }); let i = 0;
+    const D = { 0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001010010010', 8: '111101111101111', 9: '111101111001111' }, H = home.getBoundingClientRect(), hd = home.querySelector('.yt'), h = hd.getBoundingClientRect(); if (home.querySelector('.yr')) return; hd.style.visibility = 'hidden'; const box = document.createElement('div'); box.className = 'yr'; box.setAttribute('role', 'img'); box.setAttribute('aria-label', String(y)); const s = Math.min((H.width - 32) / 15, h.height / 5, 34), x0 = (H.width - s * 15) / 2, y0 = h.top - H.top + (h.height - s * 5) / 2; home.append(box);
+    const C = [...home.querySelectorAll('.hs')].map((e) => { const r = e.getBoundingClientRect(); return [r.left - H.left + r.width * .6, r.top - H.top + r.height * .16]; }); let i = 0;
     [...String(y)].forEach((d, q) => [...D[d]].forEach((b, k) => { if (b !== '1') return; const X = x0 + (q * 4 + k % 3) * s, Y = y0 + Math.floor(k / 3) * s, m = new Image(), [fx, fy] = C[i % C.length]; m.src = APP.uri('star'); m.alt = ''; m.style.cssText = `left:${X}px;top:${Y}px;width:${s}px;height:${s}px`; box.append(m); this.a(m, [{ transform: `translate(${fx - X}px,${fy - Y}px) scale(.1)`, opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `translate(${(fx - X) * .4 + Math.sin(i) * 40}px,${(fy - Y) * .35}px) scale(.8) rotate(90deg)`, offset: .6 }, { transform: 'none', opacity: 1 }], 2400, { delay: i * 60, easing: 'ease-in-out', fill: 'backwards' }).then(() => this.a(m, [{ opacity: 1 }, { opacity: .8 }], 1300 + i % 7 * 260, { iterations: Infinity, direction: 'alternate' })); i++; }));
   }
 };

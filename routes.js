@@ -1,4 +1,7 @@
 // Адреси сторінок. Ліворуч внутрішня назва, праворуч те, що видно в адресі. Після публікації адреси краще не міняти: старі посилання перестануть працювати.
+// «Привіт, Україно!»: адреса й публічний ключ бази Supabase. Порожньо означає, що сторінки на сайті немає. Як увімкнути: resursy/pryvit/YAK-UVIMKNUTY.md
+const HELLO = { url: '', key: '', demo: false };
+if (!HELLO.url && typeof location !== 'undefined' && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) HELLO.demo = true; // на своєму комп'ютері видно з вигаданими прикладами
 const SLUG = {
   home: '',
   games: 'novorichni-ihry', company: 'ihry-dlia-kompanii', all: 'rozvahy-dlia-vsikh', kids: 'ihry-dlia-ditei', self: 'ihry-dlia-odnoho',
@@ -7,6 +10,7 @@ const SLUG = {
   tree: 'prykras-yalynku', pairs: 'znaidy-paru', breathe: 'dykhalna-vprava-dlia-ditei', nophone: 'ihry-bez-telefonu',
   levels: 'ti-sami-ihry', owls: 'sovy-na-horyshchi', garland: 'zasvity-hirliandu', trail: 'stezhka-v-snihu', word: 'vhadai-slovo',
   party: 'novorichne-sviato', toasts: 'tosty-na-novyi-rik', cards: 'novorichni-lystivky', carols: 'shchedrivky', bingo: 'novorichne-binho', films: 'ukrainske-kino', dishes: 'novorichni-stravy',
+  ...(HELLO.url || HELLO.demo ? { hello: 'pryvit-ukraino' } : {}),
   useful: 'korysne', dark: 'vechir-bez-svitla', lamp: 'lampa-z-telefona', sounds: 'tykhi-zvuky', lots: 'zhereb-onlain', apart: 'razom-na-vidstani', thanks: 'podiaka-zakhysnyku', funds: 'blahodiini-fondy',
   take: 'zavantazhyty-sait'
 };
