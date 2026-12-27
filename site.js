@@ -29,7 +29,7 @@ function live(k, el) {
 }
 // Відлік. До 14 січня замість нього вітання з роком, потім знову лічимо
 const word = (n, a, b, c) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : c; }, two = (n) => String(n).padStart(2, '0');
-const isNY = (d = new Date()) => !d.getMonth() && d.getDate() < 14, yearOf = (d = new Date()) => d.getMonth() > 5 ? d.getFullYear() + 1 : d.getFullYear();
+const isDay = () => { const h = new Date().getHours(); return h > 7 && h < 16; }, isNY = (d = new Date()) => !d.getMonth() && d.getDate() < 14, yearOf = (d = new Date()) => d.getMonth() > 5 ? d.getFullYear() + 1 : d.getFullYear();
 const left = () => { const d = new Date(), q = Math.max(0, Math.ceil((new Date(d.getFullYear() + 1, 0, 1) - d) / 1000)), D = Math.floor(q / 86400), h = Math.floor(q / 3600) % 24, m = Math.floor(q / 60) % 60, c = q % 60; return [[D, word(D, 'день', 'дні', 'днів')], [two(h), word(h, 'година', 'години', 'годин')], [two(m), word(m, 'хвилина', 'хвилини', 'хвилин')], [two(c), word(c, 'секунда', 'секунди', 'секунд')]]; };
 const clock = (ny) => ny ? `<h1>З Новим роком!</h1><p class="yt">${yearOf()}</p><p class="wish">Хай у цьому році буде багато тихих вечорів і рідних голосів.</p>` : `<h1>Щедрий вечір</h1><p class="cap">До Нового року лишилося</p><div id="left" role="timer">${left().map(([n, w]) => `<span><b>${n}</b><i>${w}</i></span>`).join('')}</div>`;
 // Північ: 1 січня протягом години зірки з коминів складаються в рік. Переглянути заздалегідь: #pivnich
@@ -50,7 +50,8 @@ function village() {
   Fx.snow($('#play'));
 }
 let route = 'home';
-const shelf = (h) => `<div class="grid">${HOUSES.find((x) => x[0] === h)[2].map(([p, t, d, go]) => go ? tile([go, p, t, d]) : `<div class="tile soon">${img(p)}<h2>${t}</h2><p>${d}. Готуємо</p></div>`).join('')}</div>`, tab = (k) => HOUSES.some((x) => x[0] === k) ? k : '';
+const PAINT = { company: ['#84304a', '#f0c4cc'], all: ['#8a5418', '#f8dba0'], kids: ['#1f6b61', '#bfe3d8'], self: ['#5b4684', '#ddd0f3'] }; // колір карток такий, як у хати
+const shelf = (h) => `${((id) => `<img class="ho" alt="" src="h-${id}.webp">`)(h)}<div class="grid" style="--c:${PAINT[h][0]};--s:${PAINT[h][1]}">${HOUSES.find((x) => x[0] === h)[2].map(([p, t, d, go]) => go ? tile([go, p, t, d]) : `<div class="tile soon">${img(p)}<h2>${t}</h2><p>${d}. Готуємо</p></div>`).join('')}</div>`, tab = (k) => HOUSES.some((x) => x[0] === k) ? k : '';
 
 const doors = (q) => $$(q).forEach((a) => { a.onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); door = true; Route.go(a.dataset.r); }; });
 // Гірлянда, на якій висять вивіски, і снігові пагорби під хатами
@@ -59,8 +60,8 @@ const LAND = '<svg class="land" aria-hidden="true" viewBox="0 0 400 100" preserv
 
 const P = {
   home() {
-    const ny = isNY(), hr = new Date().getHours(), egg3 = { all: ['rooster', 5, 'Півник'], kids: ['cat', 22.5, 'Кіт у віконці'], self: ['owl', 25.5, 'Сова на горищі'] };
-    V.innerHTML = `<div id="home" class="${hr > 7 && hr < 16 ? 'day' : ''} ${ny ? 'ny' : ''}">${ROPE}<nav class="signs" aria-label="Розділи">${NAV.slice(1).map(([id, n]) => `<a ${Route.to(id)}>${n}</a>`).join('')}</nav><header>${clock(ny)}</header><b id="cnt" ${found.length ? '' : 'hidden'}>${img('star')}<span> ${found.length} з 5</span></b><button id="moon" data-egg="moon" aria-label="Місяць"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 4 7 7 0 0 0 20 14.500z"/></svg></button><div id="town">${LAND}${[0, 1, 2, 3, 4].map((i) => `<img class="fir f${i}" alt="" src="${APP.uri('tree')}">`).join('')}<div class="row4">${HOUSES.map(([id, n]) => { const g = egg3[id]; return `<div class="hs" data-id="${id}"><a ${Route.to(id)} aria-label="${n}"><img alt="" src="h-${id}.webp"></a>${g ? `<button data-egg="${g[0]}" aria-label="${g[2]}" style="top:${g[1]}%" ${id === 'all' ? 'class="rst"' : ''}>${id === 'all' ? img('rooster') : ''}</button>` : ''}</div>`; }).join('')}<button id="snow" data-egg="snow" aria-label="Сніговик"><img alt="" src="snowman.webp"></button></div></div><div class="tip">${tipHTML()}</div>${FOOT}</div>`;
+    const ny = isNY(), egg3 = { all: ['rooster', 5, 'Півник'], kids: ['cat', 22.5, 'Кіт у віконці'], self: ['owl', 25.5, 'Сова на горищі'] };
+    V.innerHTML = `<div id="home" class="${isDay() ? 'day' : ''} ${ny ? 'ny' : ''}">${ROPE}<nav class="signs" aria-label="Розділи">${NAV.slice(1).map(([id, n]) => `<a ${Route.to(id)}>${n}</a>`).join('')}</nav><header>${clock(ny)}</header><b id="cnt" ${found.length ? '' : 'hidden'}>${img('star')}<span> ${found.length} з 5</span></b><button id="moon" data-egg="moon" aria-label="Місяць"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 4 7 7 0 0 0 20 14.500z"/></svg></button><div id="town">${LAND}${[0, 1, 2, 3, 4].map((i) => `<img class="fir f${i}" alt="" src="${APP.uri('tree')}">`).join('')}<div class="row4">${HOUSES.map(([id, n]) => { const g = egg3[id]; return `<div class="hs" data-id="${id}"><a ${Route.to(id)} aria-label="${n}"><img alt="" src="h-${id}.webp"></a>${g ? `<button data-egg="${g[0]}" aria-label="${g[2]}" style="top:${g[1]}%" ${id === 'all' ? 'class="rst"' : ''}>${id === 'all' ? img('rooster') : ''}</button>` : ''}</div>`; }).join('')}<button id="snow" data-egg="snow" aria-label="Сніговик"><img alt="" src="snowman.webp"></button></div></div><div class="tip">${tipHTML()}</div>${FOOT}</div>`;
     $$('[data-egg]').forEach((b) => { b.onclick = () => egg(b.dataset.egg, b); }); doors('.hs a'); $$('.hs').forEach((b) => chimney(b.dataset.id, b)); Fx.snow($('#home'));
   },
   // Дім ігор: на комп'ютері чотири хати поруч, на телефоні їх гортають убік
@@ -152,7 +153,8 @@ function go() {
   const h = Route.at(), k = h !== 'set' && (own(P, h) || own(PARENT, h)) ? h : 'home', root = PARENT[k] || k, was = route, first = !ready; ready = true; route = k;
   // між розділами ігор підменю стоїть на місці, їдуть лише картки
   const a = tab(was), b = tab(k), box = $('.shelf'); if (box && a && b) { $$('[data-h]').forEach((q) => q.setAttribute('aria-pressed', q.dataset.h === b)); $('h1').textContent = H1[k]; about(); head(); if (a !== b) Fx.slide(box, () => { box.innerHTML = shelf(b); }, Math.sign(IX(b) - IX(a))); return; }
-  N.innerHTML = NAV.map(([id, n, d]) => `<a ${Route.to(id)} ${id === root ? 'aria-current="page"' : ''}>${ic(d)}${n}</a>`).join('');
+  N.innerHTML = ROPE + NAV.map(([id, n, d]) => `<a ${Route.to(id)} ${id === root ? 'aria-current="page"' : ''}>${ic(d)}${n}</a>`).join('');
+  document.body.classList.toggle('day', isDay());
   const render = () => { while (off.length) off.pop()(); Tut.stop(); APP.close(); B.hidden = true; V.scrollTop = 0; HOUSES.some((x) => x[0] === k) ? P.games(k) : k === 'cards' ? (P.cards(preset), preset = '') : P[k](); if (!first) { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); } about(); head(); if (h === 'pivnich') setTimeout(() => night(true), 900); };
   const d = LV(k) - LV(was) || IX(k) - IX(was); if (first) render(); else if (door) { door = false; Fx.curtain(render); } else Fx.slide(V, render, Math.sign(d) || (k === was ? 0 : 1));
 }
