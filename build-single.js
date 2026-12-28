@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), at = (f) => path.join(__dirname, f), read = (f) => fs.readFileSync(at(f), 'utf8');
 const TYPE = { webp: 'image/webp', woff2: 'font/woff2', png: 'image/png' }, b64 = (f) => `data:${TYPE[f.split('.').pop()]};base64,${fs.readFileSync(at(f)).toString('base64')}`;
 const css = read('site.css').replace(/url\(([\w-]+\.(?:webp|woff2))\)/g, (_, f) => `url(${b64(f)})`);
-const pics = ['h-company.webp', 'h-all.webp', 'h-kids.webp', 'h-self.webp', 'snowman.webp', 'bg-wide.webp', 'yalynka.webp', 'kit.webp'], ASSET = '{' + pics.map((f) => `'${f}': '${b64(f)}'`).join(', ') + '}';
+const pics = ['h-company.webp', 'h-all.webp', 'h-kids.webp', 'h-self.webp', 'snowman.webp', 'bg-wide.webp', 'yalynka.webp', 'kit.webp', 'uzvar.webp'], ASSET = '{' + pics.map((f) => `'${f}': '${b64(f)}'`).join(', ') + '}';
 // Заміна, яка нічого не знайшла, означає, що код сайту змінився: краще зупинитися, ніж зібрати зламаний файл
 const swap = (s, a, b) => { if (!s.includes(a)) throw new Error('Не знайдено для заміни: ' + a); return s.split(a).join(b); };
 const js = (_, f) => {
