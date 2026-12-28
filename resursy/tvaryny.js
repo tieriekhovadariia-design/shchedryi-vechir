@@ -14,7 +14,7 @@ function clean(d, w, h) {
   return { left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1, cut };
 }
 // Малюнки, яких не було серед перших
-const NEW = ['korovai'];
+const NEW = ['korovai', 'nota'];
 (async () => {
   for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.png'))) {
     const n = f.slice(0, -4), file = n === 'snowman'; if (n === 'tree2') continue; if (!file && !S[n] && !NEW.includes(n)) throw new Error(`Немає малюнка з назвою «${n}». Є: ${Object.keys(S).join(', ')}`);

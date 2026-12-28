@@ -127,7 +127,7 @@ const Live = (() => {
   const busy = () => Fx.still || document.hidden || !$('#game').hidden || $('#tut,dialog[open]');
 
   /* Картки: нічне віконце зі снігом. Звірята стоять на снігу, зірка, нота й квітка висять, решта лежить */
-  const KIND = { star: 'vy', note: 'vy', flower: 'vy', flowr: 'vy', gift: 'le', pie: 'le', mit: 'le', korovai: 'le', tree: 'le' };
+  const KIND = { star: 'vy', note: 'vy', nota: 'vy', flower: 'vy', flowr: 'vy', gift: 'le', pie: 'le', mit: 'le', korovai: 'le', tree: 'le' };
   const card = (p) => p === 'mapa' ? '' : `<i class="sn ${KIND[p] || 'zv'}" aria-hidden="true"><i></i><i></i></i>`;
   let who = -1; function step() {
     const L = $$('#view .tile:has(>.sn)').filter((e) => e.firstElementChild.offsetWidth); if (!L.length || L.some((e) => e.matches('.out') || matchMedia('(hover:hover)').matches && e.matches(':hover'))) return;
