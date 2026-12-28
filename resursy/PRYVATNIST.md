@@ -26,7 +26,7 @@
 
 Щоб ніхто не засипав мапу листівками, база приблизно годину зберігає відбиток IP-адреси: набір символів замість самої адреси.
 
-**Музика.** Програвач YouTube завантажується, лише коли ти вмикаєш музику. Тоді YouTube отримує твою IP-адресу й дані про перегляд.
+**Музика.** Плейлисти відкриваються в YouTube Music. Коли ти переходиш туди, YouTube отримує твою IP-адресу й дані про перегляд.
 
 ## Хто ще отримує дані
 Сайт розміщено на GitHub Pages, тому GitHub записує IP-адреси відвідувачів для безпеки. Supabase отримує IP-адресу, коли ти відкриваєш мапу привітань. Google, YouTube, GitHub і Supabase можуть обробляти дані за межами України за власними правилами: [Google і YouTube](https://policies.google.com/privacy), [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Supabase](https://supabase.com/privacy).
