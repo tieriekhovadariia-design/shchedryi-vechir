@@ -17,12 +17,14 @@ const clear = () => { spot = null; cv.style.transform = cv.style.transition = ''
 const stat = (name) => window.Stat?.ev(name, { game: set, level: cur + 1, level_name: L.name });
 // Поки гра відкрита, сторінка під нею недоступна для клавіатури й читача екрана
 const cover = (on) => { $('view').inert = $('nav').inert = on; };
-function menu() { if (cur >= 0 && !over) stat('level_quit'); cur = -1; Tut.stop(); cover(false); $('end').hidden = true; window.showLevels?.(set); Fx.a($('game'), [{ opacity: 1 }, { opacity: 0 }], 220).then(() => { if (cur < 0) { game = null; clear(); $('game').hidden = true; } }); }
-// Новий рівень заходить під сніговою завісою, повтор просто проявляється
-function open(i, k = set) { Fx.curtain(() => start(i, k)); }
-function retry() { start(cur); Fx.a(cv, [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], 240); }
+function menu() { if (cur < 0) return; if (!over) stat('level_quit'); const at = cur; cur = -1; leaving = false; Tut.stop(); cover(false); $('end').hidden = true; window.showLevels?.(set, at); Fx.a($('game'), [{ opacity: 1 }, { opacity: 0 }], 220).then(() => { if (cur < 0) { game = null; clear(); $('game').hidden = true; } }); }
+// Кнопки «до рівнів» роблять те саме, що «назад» у браузері: інакше в історії лишався б зайвий крок
+let leaving = false; function quit() { if (cur < 0 || leaving) return; if (!Route.lv) return menu(); leaving = true; Route.back(); }
+// Новий рівень заходить під сніговою завісою, повтор просто проявляється. Якщо поки падав сніг, людина пішла назад, рівень не відкриваємо
+function open(i, k = set) { const from = cur; Fx.curtain(() => { if (cur === from && Route.at() === k) start(i, k); }); }
+function retry() { start(cur); $('name').focus({ preventScroll: true }); Fx.a(cv, [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], 240); }
 function start(i, k = set) {
-  clear(); Tut.stop();
+  clear(); Tut.stop(); leaving = false; Route.level([k, i]);
   set = k; cur = i; over = false; const l = L = SETS[k].get(i); if (l.seed) seedRNG(l.seed);
   const was = $('game').hidden; $('end').hidden = true; $('game').hidden = false; cover(true); if (was) $('name').focus({ preventScroll: true });
   $('name').textContent = `${i + 1}. ${l.name}`; $('goal').textContent = l.goal;
@@ -50,22 +52,22 @@ function under(hint) {
 }
 // Перемога: поле лишається відкритим, песик радіє, далі йдемо лише за дотиком
 function won() {
-  const last = cur === SETS[set].n - 1, mine = game; $('goal').textContent = L.yes;
-  const b = add(`<button id="win" class="fin" aria-label="Вийшло! ${last ? 'До рівнів' : 'Далі'}"><b>${last ? 'Усі рівні!' : 'Вийшло!'}</b><img alt="" src="${uri(L.name === 'Врятуй песика' ? 'cat' : 'dog')}"><span>${last ? 'Торкнися, щоб вийти' : 'Торкнися, щоб іти далі'}</span></button>`), dog = b.querySelector('img'), hint = b.querySelector('span'); let ready = false;
+  const last = cur === SETS[set].n - 1, all = done(set).size === SETS[set].n, mine = game; $('goal').textContent = L.yes;
+  const b = add(`<button id="win" class="fin" aria-label="Вийшло! ${last ? 'До рівнів' : 'Далі'}"><b>${last && all ? 'Усі рівні!' : 'Вийшло!'}</b><img alt="" src="${uri(L.name === 'Врятуй песика' ? 'cat' : 'dog')}"><span>${last ? 'Торкнися, щоб вийти' : 'Торкнися, щоб іти далі'}</span></button>`), dog = b.querySelector('img'), hint = b.querySelector('span'); let ready = false; Live.lace(b);
   Fx.a(b.querySelector('b'), [{ transform: 'scale(1.9)', opacity: 0 }, { transform: 'none', opacity: 1, offset: .16 }, { transform: 'none', opacity: 1, offset: .78 }, { transform: 'translateY(-30px)', opacity: 0 }], 1900, { fill: 'forwards' });
   Fx.a(dog, [{ transform: 'translateX(130%)' }, { transform: 'translate(60%,-22%) rotate(-7deg)', offset: .45 }, { transform: 'translateX(0) scale(1.06,.94)', offset: .85 }, { transform: 'none' }], 620).then(() => Fx.a(dog, [{ transform: 'none' }, { transform: 'translateY(-16%) rotate(5deg)' }, { transform: 'scale(1.05,.95)' }, { transform: 'translateY(-16%) rotate(-5deg)' }, { transform: 'none' }], 1000, { iterations: 2, easing: 'ease-in-out' }));
   setTimeout(() => { if (!b.isConnected) return; ready = true; under(hint); hint.classList.add('on'); b.focus({ preventScroll: true }); }, 1200);
-  b.onclick = () => { if (!ready || game !== mine) return; ready = false; last ? menu() : next(); };
+  b.onclick = () => { if (!ready || game !== mine) return; ready = false; last ? quit() : next(); };
 }
 // Поразка: сова визирає збоку й пояснює, поле видно
 function lost(text) {
   const b = add(`<div id="lose" class="fin" role="status"><img alt="" src="${uri('owl')}"><div><p></p><div class="row"><button class="big" disabled>Ще раз</button><button disabled>До рівнів</button></div></div></div>`), [x, y] = b.querySelectorAll('button'); b.querySelector('p').textContent = text;
   Fx.a(b.querySelector('img'), [{ transform: 'translateX(-130%) rotate(-14deg)' }, { transform: 'translateX(6%) rotate(5deg)', offset: .7 }, { transform: 'none' }], 520); Fx.a(b.querySelector('div'), [{ transform: 'scale(.5)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: .75 }, { transform: 'none' }], 320, { delay: 320, fill: 'backwards' });
-  setTimeout(() => { if (!b.isConnected) return; x.disabled = y.disabled = false; x.focus({ preventScroll: true }); }, 800); x.onclick = retry; y.onclick = menu;
+  setTimeout(() => { if (!b.isConnected) return; x.disabled = y.disabled = false; x.focus({ preventScroll: true }); }, 800); x.onclick = retry; y.onclick = quit;
 }
 function next() {
   const n = cur + 1;
-  if (set === 'levels' && n === 4 && !joked) { joked = true; save(set); return show('fox', 'Рекламна пауза', 'Тут мало бути 30 секунд реклами. Ми подумали й вирішили, що не треба.', 'Дякую, далі', () => open(n), 'До рівнів', menu); }
+  if (set === 'levels' && n === 4 && !joked) { joked = true; save(set); return show('fox', 'Рекламна пауза', 'Тут мало бути 30 секунд реклами. Ми подумали й вирішили, що не треба.', 'Дякую, далі', () => open(n), 'До рівнів', quit); }
   open(n);
 }
 function show(img, t, p, a, fa, b, fb) {
@@ -84,9 +86,9 @@ cv.addEventListener('pointerdown', (e) => { if (!game || over) return; held = tr
 cv.addEventListener('pointermove', (e) => { if (game && !over && (held || game.hover)) game.move?.(...pt(e)); });
 const up = (e) => { if (held && game && !over) game.up?.(...pt(e)); held = false; };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-$('back').onclick = menu; $('again').onclick = retry;
+$('back').onclick = quit; $('again').onclick = retry;
 addEventListener('resize', fit);
-addEventListener('keydown', (e) => { if (game?.type && !over && $('end').hidden && !e.ctrlKey && !e.metaKey) { if (e.key === 'Enter' || e.key === 'Backspace') e.preventDefault(); game.type(e.key); } });
+addEventListener('keydown', (e) => { if (game?.type && !over && $('end').hidden && !e.ctrlKey && !e.metaKey && !(e.key === 'Enter' && e.target.closest?.('button'))) { if (e.key === 'Enter' || e.key === 'Backspace') e.preventDefault(); game.type(e.key); } });
 function loop(t) {
   const dt = Math.min(.033, (t - last) / 1000 || 0); last = t;
   if (game) { if ($('end').hidden) game.tick?.(dt); c.clearRect(0, 0, W, H); c.save(); game.draw(c); c.restore(); }

@@ -33,7 +33,7 @@ const body = (k) => { const s = SEO[k]; if (k === 'home') return `<div id="home"
   return `<div class="page"><div class="top"><h1>${s.h1}</h1></div>${kids(k).length ? `<ul class="list">${kids(k).map((x) => `<li><a ${to(x)}>${SEO[x].h1}</a></li>`).join('')}</ul>` : ''}</div><section class="about">${aboutHTML(s, to)}</section>`; };
 
 const swap = (s, re, v) => re.test(s) ? s.replace(re, () => v) : fail('В index.html не знайдено ' + re);
-const src = fs.readFileSync(at('index.html'), 'utf8'), make = (k) => { let h = swap(src, /<!--seo-->[\s\S]*?<!--\/seo-->/, head(k)); h = swap(h, /<nav id="nav"[^>]*>[\s\S]*?<\/nav>/, `<nav id="nav" aria-label="Розділи">${NAV.map(([x, n]) => `<a ${to(x)}>${n}</a>`).join('')}</nav>`); return swap(h, /<main id="view">[\s\S]*?<\/main>/, `<main id="view">${body(k)}</main>`); };
+const src = fs.readFileSync(at('index.html'), 'utf8'), make = (k) => { let h = swap(src, /<!--seo-->[\s\S]*?<!--\/seo-->/, head(k)); h = swap(h, /<nav id="nav"[^>]*>[\s\S]*?<\/nav>/, `<nav id="nav" aria-label="Розділи"><a class="logo" ${to('home')} aria-label="Щедрий вечір, на головну"><img alt="" src="h-kids.webp"><span>Щедрий вечір</span></a>${NAV.slice(1).map(([x, n]) => `<a ${to(x)}>${n}</a>`).join('')}</nav>`); return swap(h, /<main id="view">[\s\S]*?<\/main>/, `<main id="view">${body(k)}</main>`); };
 for (const k of ids) { const h = make(k); if (k === 'home') fs.writeFileSync(at('index.html'), h); else { fs.mkdirSync(at(SLUG[k]), { recursive: true }); fs.writeFileSync(at(SLUG[k], 'index.html'), h); } }
 
 fs.writeFileSync(at('sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ids.map((k) => `<url><loc>${url(k)}</loc></url>`).join('\n')}\n</urlset>\n`);

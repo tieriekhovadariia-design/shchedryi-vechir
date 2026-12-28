@@ -3,7 +3,7 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 
 // Звуки створюються на льоту, файлів немає
 const Sound = {
-  ctx: null, on: {}, timer: 0,
+  ctx: null, on: {}, timer: 0, min: 0,
   list: { fire: ['Камін', 'Тріщать дрова'], wind: ['Вітер', 'Далеко за шибкою'], rain: ['Відлига', 'Краплі з даху'], cat: ['Кіт', 'Муркоче поруч'], box: ['Музична скринька', 'Тихий «Щедрик»'] },
   noise(brown) { const c = this.ctx, b = c.createBuffer(1, c.sampleRate * 6, c.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; l = (l + .02 * w) / 1.02; d[i] = brown ? l * 3.5 : w; } const f = 4000; for (let i = 0; i < f; i++) d[i] = d[i] * i / f + d[d.length - f + i] * (1 - i / f); const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = 6 - f / c.sampleRate; return s; },
   filt(type, f, q = .7) { const x = this.ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q; return x; },
@@ -21,7 +21,7 @@ const Sound = {
   },
   vol(k, v) { const o = this.on[k]; if (o) { o.out.gain.cancelScheduledValues(0); o.out.gain.setTargetAtTime(v, this.ctx.currentTime, .08); } },
   stop(k) { const o = this.on[k]; if (!o) return; o.live = false; o.out.gain.setTargetAtTime(0, this.ctx.currentTime, .25); setTimeout(() => { o.src.forEach((s) => { try { s.stop(); } catch {} }); o.out.disconnect(); }, 1200); delete this.on[k]; },
-  sleep(min, done) { clearTimeout(this.timer); if (min) this.timer = setTimeout(() => { Object.keys(this.on).forEach((k) => this.stop(k)); done(); }, min * 6e4); }
+  sleep(min, done) { clearTimeout(this.timer); this.min = min; if (min) this.timer = setTimeout(() => { this.min = 0; Object.keys(this.on).forEach((k) => this.stop(k)); done(); }, min * 6e4); }
 };
 
 // Лампа: яскравий екран, що не гасне, і ліхтарик, де телефон дозволяє

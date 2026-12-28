@@ -58,7 +58,7 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
       if (dead || !dlg.open) return; if (st !== 201) { b.disabled = false; b.textContent = 'Надіслати листівку'; return er(st === 429 ? 'Сьогодні дуже багато листівок. Текст збережено, спробуй за годину.' : st === 400 ? 'Такий текст надіслати не можна. Спробуй прибрати цифри й посилання.' : 'Немає зв’язку. Текст збережено, спробуй ще раз пізніше.'); }
       window.Stat?.ev('hello_sent'); store.set('hello-mine', row); draft = { t: '', o: '', c: '' }; store.set('hello-draft', draft); if (mine) { mine = null; $$('.h-st.me').forEach((x) => x.classList.remove('me')); } mine = { o: IX[row.o], c: row.c || '', t: v }; clearTimeout(timer); put(mine); dlg.close(); clearTimeout(timer); tell('Твоя листівка вже на мапі. Решта побачить її після перевірки.'); show(mine, 9000, () => run(2500));
     };
-    if (!dlg.open) dlg.showModal(); t.focus();
+    if (!navigator.onLine) er('Зараз немає інтернету. Можна написати, текст збережеться, а надіслати пізніше.'); if (!dlg.open) dlg.showModal(); t.focus();
   };
   back.onclick = write; $$('.h-ob').forEach((p) => { p.onclick = () => list(+p.dataset.o); p.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onclick(); } }; });
   $('#hz').onclick = (e) => { const s = e.target.closest('[data-s]'); if (s) show(L[s.dataset.s], 9000, () => run()); };
