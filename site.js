@@ -158,7 +158,7 @@ function go() {
   // між розділами ігор підменю стоїть на місці, їдуть лише картки
   const a = tab(was); if (houseOf(k)) store.set('house', houseOf(k)); const b = tab(k), box = $('.shelf'); if (box && a && b) { $$('[data-h]').forEach((q) => q.setAttribute('aria-pressed', q.dataset.h === b)); $('h1').textContent = H1[k]; about(); head(); if (a !== b) Fx.slide(box, () => { box.innerHTML = shelf(b); }, Math.sign(IX(b) - IX(a)), true); return; }
   N.innerHTML = ROPE + LOGO() + NAV.slice(1).map(([id, n, d]) => `<a ${Route.to(id)} ${id === root ? 'aria-current="page"' : ''}>${ic(d)}${n}</a>`).join('');
-  document.body.classList.toggle('day', isDay());
+  document.body.classList.toggle('day', isDay()); document.body.classList.toggle('soft', own(SETS, k));
   const render = () => { if (route !== k) return; /* поки падав сніг, людина вже пішла далі */ while (off.length) off.pop()(); Tut.stop(); APP.close(); B.hidden = true; V.scrollTop = 0; HOUSES.some((x) => x[0] === k) ? P.games(k) : k === 'cards' ? (P.cards(preset), preset = '') : P[k](); if (!first) { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); } $$('.scroll').forEach(edges); about(); head(); if (h === 'pivnich') setTimeout(() => night(true), 900); };
   const d = LV(k) - LV(was) || IX(k) - IX(was); if (first) render(); else if (door) { door = false; Fx.curtain(render); } else Fx.slide(V, render, Math.sign(d) || (k === was ? 0 : 1), k !== 'take' && LV(k) === 1 && (LV(was) < 2 || PARENT[was] !== root));
 }
