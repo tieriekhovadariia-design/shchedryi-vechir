@@ -1,5 +1,5 @@
 -- База для сторінки «Привіт, Україно!». Виконати один раз у Supabase: SQL Editor → вставити → Run.
--- Відвідувач може лише додати привітання й читати схвалені. Схвалює Дарʼя: Table Editor → hello → галочка ok.
+-- Відвідувач може лише додати привітання й читати видимі. Видиме: старше за 15 хвилин і без позначки фільтра hold, або з галочкою ok.
 
 create table public.hello (
   id bigint generated always as identity primary key,
@@ -7,15 +7,15 @@ create table public.hello (
   o text not null check (o in ('cherkasy', 'chernihiv', 'chernivtsi', 'crimea', 'dnipropetrovsk', 'donetsk', 'ivano-frankivsk', 'kharkiv', 'kherson', 'khmelnytskyi', 'kirovohrad', 'kyiv', 'kyiv-city', 'luhansk', 'lviv', 'mykolaiv', 'odessa', 'poltava', 'rivne', 'sumy', 'ternopil', 'vinnytsia', 'volyn', 'zakarpattia', 'zaporizhia', 'zhytomyr')),
   c text check (char_length(c) <= 40),
   t text not null check (char_length(t) between 5 and 140 and t !~* '(https?:|www\.|@|[a-z0-9-]+\.[a-z]{2,})' and regexp_replace(t, '[\s()+-]', '', 'g') !~ '[0-9]{7,}'),
-  ok boolean not null default false
+  ok boolean not null default false,
+  hold boolean not null default false -- фільтр засумнівався, чекає на галочку ok
 );
-create index hello_ok on public.hello (id desc) where ok;
 
 alter table public.hello enable row level security;
 revoke all on public.hello from anon, authenticated;
 grant select (id, o, c, t) on public.hello to anon;
 grant insert (o, c, t) on public.hello to anon;
-create policy "читати схвалені" on public.hello for select to anon using (ok);
+create policy "читати схвалені" on public.hello for select to anon using (ok or (not hold and created_at < now() - interval '15 minutes'));
 -- Після 31 січня 2027 (за Києвом) нові привітання не приймаються
 create policy "додавати на перевірку" on public.hello for insert to anon with check (not ok and now() < '2027-02-01 00:00+02');
 
@@ -25,11 +25,27 @@ create table public.hello_limit (h text not null, at timestamptz not null defaul
 alter table public.hello_limit enable row level security;
 revoke all on public.hello_limit from anon, authenticated;
 
-create function public.hello_guard() returns trigger language plpgsql security definer set search_path = '' as $$
+-- Слова-стопи вписати окремо в таблицю hello_stop, у репозиторій їх не класти: він відкритий.
+-- w: початок слова малими літерами, можна й регулярний вираз. Зламаний вираз база не прийме
+create table if not exists public.hello_stop (w text primary key check (char_length(w) > 1 and ('' ~ w) is not null));
+alter table public.hello_stop enable row level security;
+revoke all on public.hello_stop from anon, authenticated;
+
+-- Чи є в тексті щось сумнівне. Дивимося на текст як є і на той самий текст без хитрощів: латинські літери замість українських, повтори, крапки між літерами
+create or replace function public.hello_bad(x text) returns boolean language sql stable set search_path = '' as $$
+  with a as (select lower(x) r), b as (select r, translate(r, 'aeopcxiykmthb036', 'аеорсхіукмтнвозб') z from a),
+  c as (select r, regexp_replace(regexp_replace(z, '(?<=\m[а-яіїєґё])[^а-яіїєґё]+(?=[а-яіїєґё]\M)', '', 'g'), '(.)\1+', '\1', 'g') z, z y from b)
+  select r ~ '[а-яіїєґё][^а-яіїєґё\s''’ʼ,.!?:;()«»„“”"…—–/-]+[а-яіїєґё]' or regexp_replace(r, '\m202[67]\M', '', 'g') ~ '[0-9]{3,}'
+    or exists (select 1 from public.hello_stop s where r ~ ('\m(?:' || s.w || ')') or y ~ ('\m(?:' || s.w || ')') or z ~ ('\m(?:' || s.w || ')')) from c
+$$;
+revoke execute on function public.hello_bad(text) from public, anon, authenticated;
+
+create or replace function public.hello_guard() returns trigger language plpgsql security definer set search_path = '' as $$
 declare
   hd json := nullif(current_setting('request.headers', true), '')::json;
   me text := md5(coalesce(hd ->> 'cf-connecting-ip', split_part(coalesce(hd ->> 'x-forwarded-for', ''), ',', 1)) || current_date::text);
 begin
+  new.hold := public.hello_bad(new.t) or coalesce(public.hello_bad(new.c) or new.c !~ '^[А-ЯІЇЄҐа-яіїєґ’''ʼ -]+$', false);
   if hd is null then return new; end if; -- рядок додано вручну в панелі Supabase
   delete from public.hello_limit where at < now() - interval '1 hour';
   if (select count(*) from public.hello_limit where h = me) >= 5 or (select count(*) from public.hello_limit where at > now() - interval '1 minute') >= 60 then
