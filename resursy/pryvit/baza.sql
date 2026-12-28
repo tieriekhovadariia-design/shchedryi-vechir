@@ -16,10 +16,11 @@ revoke all on public.hello from anon, authenticated;
 grant select (id, o, c, t) on public.hello to anon;
 grant insert (o, c, t) on public.hello to anon;
 create policy "читати схвалені" on public.hello for select to anon using (ok);
-create policy "додавати на перевірку" on public.hello for insert to anon with check (not ok);
+-- Після 31 січня 2027 (за Києвом) нові привітання не приймаються
+create policy "додавати на перевірку" on public.hello for insert to anon with check (not ok and now() < '2027-02-01 00:00+02');
 
 -- Захист від засипання: з однієї мережі до 5 листівок на годину, разом до 60 на хвилину.
--- Замість адреси зберігається її відбиток, і лише годину.
+-- Замість адреси зберігається її відбиток, приблизно годину: старі стирає розклад унизу файлу.
 create table public.hello_limit (h text not null, at timestamptz not null default now());
 alter table public.hello_limit enable row level security;
 revoke all on public.hello_limit from anon, authenticated;
@@ -39,3 +40,7 @@ begin
 end $$;
 revoke execute on function public.hello_guard() from public, anon, authenticated;
 create trigger hello_guard before insert on public.hello for each row execute function public.hello_guard();
+
+-- Відбитки IP, старші за годину, стираються щодесять хвилин, навіть якщо ніхто нічого не надсилає
+create extension if not exists pg_cron;
+select cron.schedule('hello-limit-clean', '*/10 * * * *', $$delete from public.hello_limit where at < now() - interval '1 hour'$$);

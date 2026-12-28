@@ -1,7 +1,7 @@
 // Робить окрему сторінку для кожної адреси з routes.js, а також sitemap.xml і 404.html: node build-pages.js
 // Запускати після змін у routes.js, seo.js або index.html. Папки сторінок руками не правити: їх буде перезаписано.
 const fs = require('fs'), path = require('path'), at = (...f) => path.join(__dirname, ...f);
-const { SLUG } = require('./routes.js'), { SEO, fullTitle, aboutHTML } = require('./seo.js');
+const { SLUG } = require('./routes.js'), { SEO, fullTitle, aboutHTML } = require('./seo.js'), { privacyHTML } = require('./privacy.js');
 const ROOT = 'https://tieriekhovadariia-design.github.io/shchedryi-vechir/', NAME = 'Щедрий вечір';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'), dir = (k) => SLUG[k] ? SLUG[k] + '/' : './', url = (k) => ROOT + (SLUG[k] ? SLUG[k] + '/' : ''), to = (k) => `href="${dir(k)}" data-r="${k}"`;
 const ids = Object.keys(SLUG), fail = (t) => { throw new Error(t); };
@@ -30,7 +30,7 @@ ${k === 'home' ? '<meta name="claude:search" content="Новорічний са�
 const NAV = [['home', 'Головна'], ['games', 'Дім ігор'], ['party', 'Свято'], ['useful', 'Корисне'], ['take', 'З собою']];
 const kids = (k) => ids.filter((x) => SEO[x].up === k);
 const body = (k) => { const s = SEO[k]; if (k === 'home') return `<div id="home"><nav class="signs" aria-label="Розділи">${NAV.slice(1).map(([x, n]) => `<a ${to(x)}>${n}</a>`).join('')}</nav><header><h1>${s.h1}</h1></header><div id="town"><div class="row4">${kids('games').map((x) => `<div class="hs"><a ${to(x)} aria-label="${SEO[x].h1}"><img alt="" src="h-${x}.webp"></a></div>`).join('')}</div></div></div>`;
-  return `<div class="page"><div class="top"><h1>${s.h1}</h1></div>${kids(k).length ? `<ul class="list">${kids(k).map((x) => `<li><a ${to(x)}>${SEO[x].h1}</a></li>`).join('')}</ul>` : ''}</div><section class="about">${aboutHTML(s, to)}</section>`; };
+  return `<div class="page"><div class="top"><h1>${s.h1}</h1></div>${kids(k).length ? `<ul class="list">${kids(k).map((x) => `<li><a ${to(x)}>${SEO[x].h1}</a></li>`).join('')}</ul>` : ''}${k === 'privacy' ? privacyHTML() : ''}</div>${s.text ? `<section class="about">${aboutHTML(s, to)}</section>` : ''}`; };
 
 const swap = (s, re, v) => re.test(s) ? s.replace(re, () => v) : fail('В index.html не знайдено ' + re);
 const src = fs.readFileSync(at('index.html'), 'utf8'), make = (k) => { let h = swap(src, /<!--seo-->[\s\S]*?<!--\/seo-->/, head(k)); h = swap(h, /<nav id="nav"[^>]*>[\s\S]*?<\/nav>/, `<nav id="nav" aria-label="Розділи"><a class="logo" ${to('home')} aria-label="Щедрий вечір, на головну"><img alt="" src="h-kids.webp"><span>Щедрий вечір</span></a>${NAV.slice(1).map(([x, n]) => `<a ${to(x)}>${n}</a>`).join('')}</nav>`); return swap(h, /<main id="view">[\s\S]*?<\/main>/, `<main id="view">${body(k)}</main>`); };
