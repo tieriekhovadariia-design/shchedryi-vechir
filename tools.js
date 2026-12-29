@@ -1,4 +1,4 @@
-// Інструменти: звук, лампа, листівки
+// Інструменти: звук, екран, що не гасне, листівки
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 // Звуки створюються на льоту, файлів немає
@@ -24,19 +24,12 @@ const Sound = {
   sleep(min, done) { clearTimeout(this.timer); this.min = min; if (min) this.timer = setTimeout(() => { this.min = 0; Object.keys(this.on).forEach((k) => this.stop(k)); done(); }, min * 6e4); }
 };
 
-// Лампа: яскравий екран, що не гасне, і ліхтарик, де телефон дозволяє
+// Екран не гасне, поки йде гра з таймером чи дихальна вправа
 const Lamp = {
-  lock: null, track: null, want: false,
-  phone: /Android|iPhone|iPod/.test(navigator.userAgent), // на комп'ютері ліхтарика немає, а запит камери лякає
+  lock: null, want: false,
   // Телефон знімає блокування щоразу, коли сайт згортають, тому після повернення просимо знову. Тримаємо лише одне.
   async awake() { this.want = true; if (this.lock && !this.lock.released) return true; try { const l = await navigator.wakeLock.request('screen'); if (!this.want || (this.lock && !this.lock.released)) { l.release(); return this.want; } this.lock = l; return true; } catch { return false; } },
-  sleep() { this.want = false; this.lock?.release?.(); this.lock = null; },
-  async torch() {
-    if (!this.phone) return 'no';
-    if (this.track) { this.track.stop(); this.track = null; return 'off'; }
-    let s; try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { return 'no'; }
-    const t = s.getVideoTracks()[0]; try { await t.applyConstraints({ advanced: [{ torch: true }] }); if (t.getCapabilities && !t.getCapabilities().torch) throw 0; this.track = t; return 'on'; } catch { t.stop(); return 'no'; }
-  }
+  sleep() { this.want = false; this.lock?.release?.(); this.lock = null; }
 };
 
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Lamp.want) Lamp.awake(); if (Object.keys(Sound.on).length && Sound.ctx.state !== 'running') Sound.ctx.resume().catch(() => {}); });

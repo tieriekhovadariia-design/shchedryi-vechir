@@ -25,7 +25,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{font-weight:600;border:0;cursor:pointer;min-height:var(--b);border-radius:14px;touch-action:manipulation;background:var(--btn);color:var(--bt);box-shadow:var(--rim,var(--sh))}
 :is(.chips,.row,.top)>button,.top a,.signs a{-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf)}
 [aria-pressed=true]{background:var(--on);color:var(--ont)}
-.big,.good,.bad,.ok,#moon,#snow,#pie,#lamp,.hs button,#tut .skip,.tr button,#card button,#pop button{--rim:none}
+.big,.good,.bad,.ok,#moon,#snow,#pie,.hs button,#tut .skip,.tr button,#card button,#pop button{--rim:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -100,7 +100,6 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.row>*{flex:1 1 0}.row>p,.row>div,.row>span{align-self:center}.row>button{padding:4px 8px;line-height:1.15}
 .song{white-space:pre-line;font:400 calc(var(--fs,24px) + 24*(var(--u) - 1px))/1.4 Kurale,serif}
 #bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#bingo button{aspect-ratio:1;padding:3px;font-size:clamp(11.5px,3.1vw,16px);line-height:1.12;hyphens:auto;overflow-wrap:anywhere}#bingo [aria-pressed=true]{background:#1f7a5c;color:#fff}
-#lamp{position:fixed;inset:0;z-index:20;border:0;border-radius:0;width:100%;height:100%;display:grid;place-items:end center;padding:30px;color:#6b5a3a;font-size:16px}
 #levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#levels button{min-height:calc(60*var(--u));padding:4px clamp(2px,1.4vw,6px);font-size:calc(13*var(--u));line-height:1.1;letter-spacing:-.2px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#levels b{font:400 calc(23*var(--u))/1 KurD,Kurale,serif}#levels .ok{background:#1f7a5c;color:#fff}#levels .ok b{color:#fff}
 canvas#post,#shot{width:min(100%,calc(400*var(--u)));height:auto;margin:0 auto;border-radius:14px;display:block}
 #levels.five{grid-template-columns:repeat(5,minmax(0,1fr))}#levels.five button{min-height:calc(62*var(--u))}
@@ -216,8 +215,6 @@ body{flex-direction:column}
 .page>div:empty{display:none}
 /* Маланка: спершу картка, довідка нижче на аркуші */
 .page:has(#k)>.lead{order:1;background:var(--sheet);color:#565a80;border-radius:12px;padding:12px 16px;text-align:left;align-self:center}.page:has(#k)>.note{order:2;width:100%}
-/* Світло: лампи, ліхтарик і пояснення однієї ширини */
-.page:has([data-l]){--body:calc(420*var(--u))}.page:has([data-l])>.lead{align-self:center}.page:has([data-l])>.grid{max-width:var(--body);--n:2;--cap:230}
 /* Вікторина: місце під відповідь і «Далі» є завжди, сторінка не стрибає */
 .answers~#o{min-height:2.9em}.answers~#n[hidden]{display:flex!important;visibility:hidden}
 

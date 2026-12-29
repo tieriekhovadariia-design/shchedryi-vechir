@@ -11,7 +11,7 @@ const SLUG = {
   levels: 'ti-sami-ihry', owls: 'sovy-na-horyshchi', garland: 'zasvity-hirliandu', trail: 'stezhka-v-snihu', word: 'vhadai-slovo',
   party: 'novorichne-sviato', toasts: 'tosty-na-novyi-rik', cards: 'novorichni-lystivky', carols: 'shchedrivky', bingo: 'novorichne-binho', films: 'ukrainske-kino', dishes: 'novorichni-stravy',
   ...(HELLO.url || HELLO.demo ? { hello: 'pryvit-ukraino' } : {}),
-  useful: 'korysne', dark: 'vechir-bez-svitla', lamp: 'lampa-z-telefona', sounds: 'tykhi-zvuky', lots: 'zhereb-onlain', apart: 'razom-na-vidstani', date: 'pobachennia-na-vidstani', half: 'dvi-polovynky', thanks: 'podiaka-zakhysnyku', funds: 'blahodiini-fondy',
+  useful: 'korysne', dark: 'vechir-bez-svitla', sounds: 'tykhi-zvuky', lots: 'zhereb-onlain', apart: 'razom-na-vidstani', date: 'pobachennia-na-vidstani', half: 'dvi-polovynky', thanks: 'podiaka-zakhysnyku', funds: 'blahodiini-fondy',
   take: 'zavantazhyty-sait', privacy: 'pryvatnist-i-pravyla'
 };
 // На сайті кожна сторінка має справжню адресу. У файлі для Telegram і в попередньому перегляді (сайт у рамці) лишаються адреси через #.

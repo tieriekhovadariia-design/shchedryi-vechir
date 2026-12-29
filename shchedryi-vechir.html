@@ -35,7 +35,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{font-weight:600;border:0;cursor:pointer;min-height:var(--b);border-radius:14px;touch-action:manipulation;background:var(--btn);color:var(--bt);box-shadow:var(--rim,var(--sh))}
 :is(.chips,.row,.top)>button,.top a,.signs a{-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf)}
 [aria-pressed=true]{background:var(--on);color:var(--ont)}
-.big,.good,.bad,.ok,#moon,#snow,#pie,#lamp,.hs button,#tut .skip,.tr button,#card button,#pop button{--rim:none}
+.big,.good,.bad,.ok,#moon,#snow,#pie,.hs button,#tut .skip,.tr button,#card button,#pop button{--rim:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -110,7 +110,6 @@ input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.row>*{flex:1 1 0}.row>p,.row>div,.row>span{align-self:center}.row>button{padding:4px 8px;line-height:1.15}
 .song{white-space:pre-line;font:400 calc(var(--fs,24px) + 24*(var(--u) - 1px))/1.4 Kurale,serif}
 #bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#bingo button{aspect-ratio:1;padding:3px;font-size:clamp(11.5px,3.1vw,16px);line-height:1.12;hyphens:auto;overflow-wrap:anywhere}#bingo [aria-pressed=true]{background:#1f7a5c;color:#fff}
-#lamp{position:fixed;inset:0;z-index:20;border:0;border-radius:0;width:100%;height:100%;display:grid;place-items:end center;padding:30px;color:#6b5a3a;font-size:16px}
 #levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#levels button{min-height:calc(60*var(--u));padding:4px clamp(2px,1.4vw,6px);font-size:calc(13*var(--u));line-height:1.1;letter-spacing:-.2px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}#levels b{font:400 calc(23*var(--u))/1 KurD,Kurale,serif}#levels .ok{background:#1f7a5c;color:#fff}#levels .ok b{color:#fff}
 canvas#post,#shot{width:min(100%,calc(400*var(--u)));height:auto;margin:0 auto;border-radius:14px;display:block}
 #levels.five{grid-template-columns:repeat(5,minmax(0,1fr))}#levels.five button{min-height:calc(62*var(--u))}
@@ -226,8 +225,6 @@ body{flex-direction:column}
 .page>div:empty{display:none}
 /* Маланка: спершу картка, довідка нижче на аркуші */
 .page:has(#k)>.lead{order:1;background:var(--sheet);color:#565a80;border-radius:12px;padding:12px 16px;text-align:left;align-self:center}.page:has(#k)>.note{order:2;width:100%}
-/* Світло: лампи, ліхтарик і пояснення однієї ширини */
-.page:has([data-l]){--body:calc(420*var(--u))}.page:has([data-l])>.lead{align-self:center}.page:has([data-l])>.grid{max-width:var(--body);--n:2;--cap:230}
 /* Вікторина: місце під відповідь і «Далі» є завжди, сторінка не стрибає */
 .answers~#o{min-height:2.9em}.answers~#n[hidden]{display:flex!important;visibility:hidden}
 
@@ -314,7 +311,7 @@ const SLUG = {
   levels: 'ti-sami-ihry', owls: 'sovy-na-horyshchi', garland: 'zasvity-hirliandu', trail: 'stezhka-v-snihu', word: 'vhadai-slovo',
   party: 'novorichne-sviato', toasts: 'tosty-na-novyi-rik', cards: 'novorichni-lystivky', carols: 'shchedrivky', bingo: 'novorichne-binho', films: 'ukrainske-kino', dishes: 'novorichni-stravy',
   ...(HELLO.url || HELLO.demo ? { hello: 'pryvit-ukraino' } : {}),
-  useful: 'korysne', dark: 'vechir-bez-svitla', lamp: 'lampa-z-telefona', sounds: 'tykhi-zvuky', lots: 'zhereb-onlain', apart: 'razom-na-vidstani', date: 'pobachennia-na-vidstani', half: 'dvi-polovynky', thanks: 'podiaka-zakhysnyku', funds: 'blahodiini-fondy',
+  useful: 'korysne', dark: 'vechir-bez-svitla', sounds: 'tykhi-zvuky', lots: 'zhereb-onlain', apart: 'razom-na-vidstani', date: 'pobachennia-na-vidstani', half: 'dvi-polovynky', thanks: 'podiaka-zakhysnyku', funds: 'blahodiini-fondy',
   take: 'zavantazhyty-sait', privacy: 'pryvatnist-i-pravyla'
 };
 // На сайті кожна сторінка має справжню адресу. У файлі для Telegram і в попередньому перегляді (сайт у рамці) лишаються адреси через #.
@@ -1852,7 +1849,7 @@ const SETS = {
 };
 if (typeof module !== 'undefined') module.exports = { SETS, OWLS, NETS, TRAILS };
 </script>
-<script>// Інструменти: звук, лампа, листівки
+<script>// Інструменти: звук, екран, що не гасне, листівки
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 // Звуки створюються на льоту, файлів немає
@@ -1878,19 +1875,12 @@ const Sound = {
   sleep(min, done) { clearTimeout(this.timer); this.min = min; if (min) this.timer = setTimeout(() => { this.min = 0; Object.keys(this.on).forEach((k) => this.stop(k)); done(); }, min * 6e4); }
 };
 
-// Лампа: яскравий екран, що не гасне, і ліхтарик, де телефон дозволяє
+// Екран не гасне, поки йде гра з таймером чи дихальна вправа
 const Lamp = {
-  lock: null, track: null, want: false,
-  phone: /Android|iPhone|iPod/.test(navigator.userAgent), // на комп'ютері ліхтарика немає, а запит камери лякає
+  lock: null, want: false,
   // Телефон знімає блокування щоразу, коли сайт згортають, тому після повернення просимо знову. Тримаємо лише одне.
   async awake() { this.want = true; if (this.lock && !this.lock.released) return true; try { const l = await navigator.wakeLock.request('screen'); if (!this.want || (this.lock && !this.lock.released)) { l.release(); return this.want; } this.lock = l; return true; } catch { return false; } },
-  sleep() { this.want = false; this.lock?.release?.(); this.lock = null; },
-  async torch() {
-    if (!this.phone) return 'no';
-    if (this.track) { this.track.stop(); this.track = null; return 'off'; }
-    let s; try { s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }); } catch { return 'no'; }
-    const t = s.getVideoTracks()[0]; try { await t.applyConstraints({ advanced: [{ torch: true }] }); if (t.getCapabilities && !t.getCapabilities().torch) throw 0; this.track = t; return 'on'; } catch { t.stop(); return 'no'; }
-  }
+  sleep() { this.want = false; this.lock?.release?.(); this.lock = null; }
 };
 
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Lamp.want) Lamp.awake(); if (Object.keys(Sound.on).length && Sound.ctx.state !== 'running') Sound.ctx.resume().catch(() => {}); });
@@ -2518,7 +2508,7 @@ if (typeof module !== 'undefined') module.exports = PARA;
 // Рядок це абзац, масив це список. **жирне**, [слова](адреса). STAT: місце перемикача статистики, його малює stats.js
 const PRIVACY = { date: 'Оновлено 28 грудня 2026 року.', parts: [
   ['', '«Щедрий вечір» безкоштовний, без реклами й реєстрації. Сайт зробила і відповідає за нього Dariia Tieriekhova, Рівне, Україна. Пошта для запитань і прохань: [tieriekhova.dariia@gmail.com](mailto:tieriekhova.dariia@gmail.com)'],
-  ['Що лишається тільки на твоєму пристрої', 'Прогрес ігор, налаштування, імена гравців, чернетки й тексти листівок. Вони зберігаються в памʼяті браузера, мені не надсилаються. Щоб їх стерти, очисти дані цього сайту в налаштуваннях браузера.', 'Ліхтарик може попросити доступ до камери: лише так браузер вмикає спалах. Сайт нічого не знімає й не передає.'],
+  ['Що лишається тільки на твоєму пристрої', 'Прогрес ігор, налаштування, імена гравців, чернетки й тексти листівок. Вони зберігаються в памʼяті браузера, мені не надсилаються. Щоб їх стерти, очисти дані цього сайту в налаштуваннях браузера.'],
   ['Що збирається, якщо ти користуєшся цими розділами', '**Статистика, лише з твоєї згоди.** Якщо натиснути «Так», Google Analytics за допомогою cookie рахує відвідини: які сторінки відкривали, які рівні пройшли, чи завантажили сайт, на який фонд перейшли. Google також отримує технічні дані: тип пристрою, браузер, приблизне місце. Це потрібно, щоб покращувати сайт. Імен, текстів листівок і відповідей статистика не бачить. Cookie діють до 12 місяців. На дитячих сторінках і у файлі для Telegram статистики немає. Вимкнути її можна будь-коли в розділі «З собою».', 'STAT', '**«Привіт, Україно!»** Коли ти надсилаєш привітання, зберігаються його текст, область, місто, якщо ти його вкажеш, і час. Це потрібно, щоб показати привітання на мапі. Спершу його переглядає автоматичний фільтр. Приблизно за 15 хвилин текст, область і місто бачать усі, а сумнівне чекає, поки його перевірю я. Дані лежать у базі Supabase у Парижі до 31 січня 2027 року, потім я видалю всі привітання.', 'Щоб ніхто не засипав мапу листівками, база приблизно годину зберігає відбиток IP-адреси: набір символів замість самої адреси.', '**Музика.** Плейлисти відкриваються в YouTube Music. Коли ти переходиш туди, YouTube отримує твою IP-адресу й дані про перегляд.'],
   ['Хто ще отримує дані', 'Сайт розміщено на GitHub Pages, тому GitHub записує IP-адреси відвідувачів для безпеки. Supabase отримує IP-адресу, коли ти відкриваєш мапу привітань. Google, YouTube, GitHub і Supabase можуть обробляти дані за межами України за власними правилами: [Google і YouTube](https://policies.google.com/privacy), [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement), [Supabase](https://supabase.com/privacy).', 'Я не продаю дані й не використовую їх для реклами.'],
   ['Твої права', 'Ти можеш дізнатися, які твої дані є в мене, виправити їх, видалити або відкликати згоду. Напиши на [tieriekhova.dariia@gmail.com](mailto:tieriekhova.dariia@gmail.com). Щоб видалити привітання, вкажи його текст, область і приблизний час: імен відправників у базі немає, інакше я його не знайду. Відповім не пізніше ніж за 10 робочих днів. Твій лист використаю лише для відповіді.', 'Якщо вважаєш, що твої права порушено, можна звернутися до Уповноваженого Верховної Ради України з прав людини або до суду.'],
@@ -2627,7 +2617,7 @@ const img = (n) => `<img alt="" src="${n.includes('.') ? n : APP.uri(n)}">`, ic 
 const NAV = [['home', 'Головна', '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>'], ['games', 'Дім ігор', '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/>'], ['party', 'Свято', '<path d="M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v7M8 21h8"/>'], ['useful', 'Корисне', '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z"/>'], ['take', 'З собою', '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>']];
 const HOUSES = [['company', 'Для компанії', [['fox', 'Хто тут шпигун?', 'Від 3 гравців', 'spy'], ['goose', 'Поясни слово', 'Від 4 гравців', 'alias'], ['bear', 'Питання до столу', 'Для розмови', 'talk'], ['dog', 'Вікторина', 'Командами або самому', 'quiz']]], ['all', 'Для всіх', [['pie', 'Передбачення', 'Печиво із запискою', 'predict'], ['goat', 'Маланка й Василь', '50 звичаїв і жартів', 'malanka'], ['nota', 'Музика онлайн', 'Чотири плейлисти на вечір', 'music']]], ['kids', 'Дітям', [['tree', 'Прикрась ялинку', 'Від 3 років', 'tree'], ['mit', 'Знайди пару', '50 рівнів, від 4 років', 'pairs'], ['hog', 'Дихай з їжачком', 'Щоб заспокоїтися', 'breathe'], ['star', 'Ігри без телефону', '50 ідей', 'nophone']]], ['self', 'Для себе', [['cat', 'Ті самі ігри', '228 рівнів, 17 механік', 'levels'], ['owl', 'Сови на горищі', '50 рівнів', 'owls'], ['gift', 'Засвіти гірлянду', '50 рівнів', 'garland'], ['hare', 'Стежка в снігу', '50 рівнів', 'trail'], ['mouse', 'Вгадай слово', '50 слів', 'word']]]];
 const PARTY = [...(SLUG.hello ? [['hello', 'mapa', 'Привіт, Україно!', 'Надішли листівку на мапу країни й почитай чужі']] : []), ['toasts', 'gift', 'Тости', '50 на всі настрої'], ['cards', 'flowr', 'Листівки', 'Побажання й картинка'], ['carols', 'star', 'Щедрівки', 'Слова великими літерами'], ['bingo', 'cat', 'Бінго ночі', 'Хто перший зловить лінію'], ['films', 'fox', 'Українське кіно', 'За настроєм'], ['dishes', 'korovai', 'Що приготувати', '50 страв, є й без плити']];
-const USEFUL = [['dark', 'owl', 'Вечір без світла', 'Що зробити й чим зайнятися'], ['lamp', 'star', 'Світло', 'Екран-лампа й ліхтарик'], ['sounds', 'note', 'Тихі звуки', 'Камін, вітер, кіт'], ['lots', 'goose', 'Жереб', 'Хто сьогодні миє посуд'], ['apart', 'mouse', 'Для двох', 'Побачення й загадки на відстані'], ['thanks', 'dog', 'Подяка захиснику', 'Теплі слова'], ['funds', 'flower', 'Добра справа', 'П’ять фондів, яким можна допомогти']];
+const USEFUL = [['dark', 'owl', 'Вечір без світла', 'Що зробити й чим зайнятися'], ['sounds', 'note', 'Тихі звуки', 'Камін, вітер, кіт'], ['lots', 'goose', 'Жереб', 'Хто сьогодні миє посуд'], ['apart', 'mouse', 'Для двох', 'Побачення й загадки на відстані'], ['thanks', 'dog', 'Подяка захиснику', 'Теплі слова'], ['funds', 'flower', 'Добра справа', 'П’ять фондів, яким можна допомогти']];
 const PAIRS = [['date', 'bach', 'Побачення', 'Вечір, складений саме для вас'], ['half', 'polo', 'Дві половинки', 'Загадки, які можна розв’язати лише вдвох']];
 const MAPA = () => `<img alt="" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 1024 700"><g fill="#8ea5d8" stroke="#8ea5d8" stroke-width="14" transform="translate(0 14)">${UA.map((o) => `<path d="${o.d}"/>`).join('')}</g><g fill="#e6eefc" stroke="#fff" stroke-width="8" stroke-linejoin="round">${UA.map((o) => `<path d="${o.d}"/>`).join('')}</g><path fill="#d99a2b" d="M250 150l12 38 38 12-38 12-12 38-12-38-38-12 38-12zM640 250l12 38 38 12-38 12-12 38-12-38-38-12 38-12zM700 530l10 32 32 10-32 10-10 32-10-32-32-10 32-10z"/></svg>`)}">`;
 // На телефоні плитки «Свято» й «Корисне» стають кольоровими смугами: колір смуги і колір поля під малюнком
@@ -2726,11 +2716,6 @@ const P = {
   films() { const M = [...new Set(FILMS.map((f) => f[0]))]; let m = M[0]; V.innerHTML = page('Українське кіно', `${chips(M, m, 'm')}<ul class="list" id="l"></ul>`, 'party', 'Дивитися краще там, де фільм розміщено легально.'); const d = () => { $('#l').innerHTML = FILMS.filter((f) => f[0] === m).map((f) => `<li><h2>${f[1]}, ${f[2]}</h2><p class="lead">${f[3]}</p></li>`).join(''); }; press('m', (x) => { m = x; d(); }); d(); },
   dishes() { const M = [...new Set(DISHES.map((d) => d[0]))]; let m = M[0], was; V.innerHTML = page('Що приготувати', `${chips(M, m, 'm')}<button class="big" id="rn">Підібрати страву</button><div class="list" id="l"></div>`, 'party', 'Торкнися страви, щоб відкрити рецепт.'); const d = () => { $('#l').innerHTML = DISHES.filter((x) => x[0] === m).map(([, n, por, time, i, h]) => `<details><summary>${n}<small>${por}, ${time}</small></summary><h3>Що треба</h3><ul>${i.split(';').map((x) => `<li>${x}</li>`).join('')}</ul><h3>Як готувати</h3><ol>${h.split(';').map((x) => `<li>${x}</li>`).join('')}</ol></details>`).join(''); }; press('m', (x) => { m = x; d(); }); $('#rn').onclick = () => { const a = $$('#l details'); let e; do e = pick(a); while (e === was && a.length > 1); was = e; a.forEach((q) => { q.open = q === e; }); e.scrollIntoView({ block: 'start' }); }; d(); },
   dark() { const on = new Set(store.get('dark', [])); V.innerHTML = page('Вечір без світла', `<div class="two"><section style="display:grid;gap:10px"><h2>Поки світло є</h2><ul class="list">${DARK_DO.map((t, i) => `<li><label><input type="checkbox" data-i="${i}" ${on.has(i) ? 'checked' : ''}>${t}</label></li>`).join('')}</ul></section><section style="display:grid;gap:10px"><h2>Коли темно</h2><ul class="list">${DARK_PLAY.map((t) => `<li>${t}</li>`).join('')}</ul><div class="paper"><p>Свічку став подалі від фіранок і ялинки, гаси перед сном. Не грій кімнату газовою плитою, мангалом чи генератором: чадний газ не має запаху.</p></div></section></div>`, 'useful'); $$('[data-i]').forEach((c) => { c.onchange = () => { c.checked ? on.add(+c.dataset.i) : on.delete(+c.dataset.i); store.set('dark', [...on]); }; }); },
-  lamp() {
-    V.innerHTML = page('Світло', `<div class="grid" style="flex:0 1 auto"><button class="tile" data-l="#fff">${img('star')}<h2>Яскраве</h2><p>Білий екран</p></button><button class="tile" data-l="#ffc979">${img('gift')}<h2>Тепле</h2><p>Для затишку</p></button></div><button class="big" id="tr" ${Lamp.phone ? '' : 'disabled'}>${Lamp.track ? 'Вимкнути' : 'Увімкнути'} ліхтарик</button><p id="ms" class="lead">${Lamp.phone ? 'Екран не гаснутиме, поки лампа ввімкнена. Яскравість підніми на телефоні: сайтам це робити не дозволено.' : 'Ліхтарик тут недоступний, він працює лише на телефоні. Лампа на екрані працює, і екран не гаснутиме, поки вона ввімкнена.'}</p>`, 'useful');
-    $$('[data-l]').forEach((b) => { b.onclick = async () => { const d = document.createElement('button'); d.id = 'lamp'; d.style.background = b.dataset.l; d.textContent = 'Підніми яскравість екрана. Торкнися, щоб вимкнути.'; const full = () => { if (!document.fullscreenElement) stop(); }, stop = () => { if (!d.isConnected) return; d.remove(); removeEventListener('fullscreenchange', full, true); Lamp.sleep(); if (document.fullscreenElement) document.exitFullscreen(); }; d.onclick = stop; off.push(stop); document.body.append(d); d.focus(); Lamp.awake(); try { await document.documentElement.requestFullscreen?.(); } catch {} if (!d.isConnected) { if (document.fullscreenElement) document.exitFullscreen(); } else addEventListener('fullscreenchange', full, true); }; });
-    $('#tr').onclick = async () => { const r = await Lamp.torch(), t = $('#tr'); if (!t) return; t.textContent = r === 'on' ? 'Вимкнути ліхтарик' : 'Увімкнути ліхтарик'; if (r === 'no') $('#ms').textContent = 'Ліхтарик тут недоступний: потрібен дозвіл на камеру й телефон, який це вміє. Лампа на екрані працює завжди.'; };
-  },
   sounds() {
     V.innerHTML = page('Тихі звуки', `<ul class="list">${Object.entries(Sound.list).map(([k, [n, d]]) => `<li><div class="row"><button data-s="${k}" aria-pressed="${!!Sound.on[k]}" style="flex:0 0 112px" class="${Sound.on[k] ? 'big' : ''}">${Sound.on[k] ? 'Стоп' : 'Грати'}</button><div><h2 style="font-size:20px">${n}</h2><p class="lead" style="font-size:14px">${d}</p></div></div><input type="range" min="0" max="100" value="${Sound.on[k]?.pos ?? 55}" data-v="${k}" aria-label="Гучність: ${n}"></li>`).join('')}</ul>${chips(['Без таймера', '15 хв', '30 хв', '60 хв'], Sound.min ? `${Sound.min} хв` : 'Без таймера', 't')}`, 'useful', 'Можна змішувати. Працює без інтернету.');
     const vol = (k) => ($(`[data-v=${k}]`).value / 100) ** 2 * 1.6; $$('[data-s]').forEach((b) => { b.onclick = () => { const k = b.dataset.s, on = !Sound.on[k]; on ? (Sound.start(k, vol(k)), Sound.on[k].pos = $(`[data-v=${k}]`).value) : Sound.stop(k); b.textContent = on ? 'Стоп' : 'Грати'; b.className = on ? 'big' : ''; b.setAttribute('aria-pressed', on); }; }); $$('[data-v]').forEach((r) => { r.oninput = () => { Sound.vol(r.dataset.v, vol(r.dataset.v)); if (Sound.on[r.dataset.v]) Sound.on[r.dataset.v].pos = r.value; }; }); press('t', (t) => Sound.sleep(parseInt(t) || 0, () => { if (Route.at() === 'sounds') P.sounds(); }));

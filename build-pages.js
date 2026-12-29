@@ -25,7 +25,7 @@ const head = (k) => { const s = SEO[k], t = esc(fullTitle(s)), d = esc(s.desc); 
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Казкове зимове містечко з чотирьох будинків">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld(k)).replace(/</g, '\\u003c')}</script>
-${k === 'home' ? '<meta name="claude:search" content="Новорічний сайт українською: казкове зимове містечко з чотирьох будинків, ігри на 228 рівнів, тости, щедрівки, листівки, бінго, українське кіно, тихі звуки, жереб і лампа. Працює на телефоні й комп\'ютері, без реклами й реєстрації.">\n' : ''}<!--/seo-->`; };
+${k === 'home' ? '<meta name="claude:search" content="Новорічний сайт українською: казкове зимове містечко з чотирьох будинків, ігри на 228 рівнів, тости, щедрівки, листівки, бінго, українське кіно, тихі звуки й жереб. Працює на телефоні й комп\'ютері, без реклами й реєстрації.">\n' : ''}<!--/seo-->`; };
 // Поки скрипти завантажуються, видно заголовок і текст. Далі сторінку перемальовує site.js
 const NAV = [['home', 'Головна'], ['games', 'Дім ігор'], ['party', 'Свято'], ['useful', 'Корисне'], ['take', 'З собою']];
 const kids = (k) => ids.filter((x) => SEO[x].up === k);
