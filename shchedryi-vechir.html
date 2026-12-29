@@ -268,6 +268,26 @@ body{flex-direction:column}
 
 @media (min-aspect-ratio:1/1) and (min-width:800px){#yard{flex:0 0 auto;height:min(620*var(--u),100dvh - var(--hd) - 215*var(--u));max-height:none}}
 body.day.soft{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeGaussianBlur stdDeviation='4 5'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23c9d7f3' d='M-40 26L0 22Q100-14 200 16T400 6L440 6V140H-40z'/%3E%3Cpath fill='%23f3f7ff' d='M-40 46L0 42Q120 22 220 40T400 34L440 34V140H-40z'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#b9d3f5,#dfe4f6 38%,#ffd9bd 80%)}
+
+/* Для двох (para.js) */
+.p-street{display:block;width:100%;height:auto;max-height:30dvh;overflow:visible;stroke:none;fill:#000;flex:none}.p-hero{flex:none}.p-hero .p-street{max-height:26dvh}.page:has(.p-hero)>.grid{flex:none}.p-hero~.grid .tile{min-height:clamp(200px,34dvh,330px)}.p-hero~.grid .tile .sn~img{place-self:center;bottom:auto;margin:0;height:auto;width:64%;max-width:170px;max-height:62%}.p-bl{animation:p-bl 2.6s ease-in-out infinite alternate}@keyframes p-bl{from{opacity:.72}}
+.p-in~.about{display:none}.page:has(.p-street){overflow-x:clip}
+.p-two{display:grid;gap:var(--g)}.p-set .chips.p-2{display:grid}.p-set .chips.p-2 button{grid-column:auto}.p-set{align-content:start}.p-zoo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.p-zoo button{height:calc(62*var(--u));padding:5px}.p-zoo img{width:100%;height:100%;object-fit:contain;display:block}.p-zoo [aria-pressed=true]{background:var(--gold)}.p-set .chips:not(.p-2){display:flex;flex-wrap:wrap}.p-set .chips:not(.p-2) button{flex:1 1 auto;padding:4px 12px}.chips.p-2{grid-template-columns:repeat(2,minmax(0,1fr))}.p-lb{display:grid;gap:6px;font-weight:600}.p-lb input{background:#fff;box-shadow:inset 0 0 0 1.5px #c3cdea;font-weight:500}
+.p-got{text-align:center}#cnt2{align-self:center}#cnt2 b{font:400 var(--t-2)/1.2 KurD,Kurale,serif;color:var(--bar)}.p-sm{font-size:var(--t-s);color:#565a80;line-height:1.4}
+.p-prog li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}.p-prog small{color:var(--bar);font-size:var(--t-s);font-weight:600}.p-prog li>p{grid-column:1/-1;line-height:1.38;margin-top:4px}.p-ac{grid-area:1/2/3/3;display:flex;gap:5px}.p-ac button{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.p-own{grid-column:1/-1;display:grid;gap:8px;margin-top:6px}.p-own textarea{background:#fff;box-shadow:inset 0 0 0 1.5px #c3cdea;resize:none}
+.p-tick{text-align:center;justify-items:center;--m:radial-gradient(circle 13px at 0 50%,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 50%,#0000 98%,#000) 100%/51% 100% no-repeat;-webkit-mask:var(--m);mask:var(--m)}.p-tick h2{font-size:calc(30*var(--u));color:#84304a}.p-tick ol,.p-act ol{margin:0;padding:0;list-style:none;font:400 var(--t-3)/1.45 Kurale,serif}
+.p-act{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;padding:calc(20*var(--u));gap:12px}.p-act small{font-size:var(--t);color:var(--bar);font-weight:600}.p-act h2{font-size:clamp(27px,7.2vw,calc(38*var(--u)));text-wrap:balance}.p-tx{font-size:calc(18.5*var(--u));line-height:1.42;max-width:46ch;overflow-wrap:anywhere}.p-act ol{display:grid;gap:8px;width:100%}.p-act li{border-top:1.5px solid #dbe3f6;padding-top:8px;line-height:1.3}#wd{display:grid;gap:8px;justify-items:center}#wd button{padding:0 22px}.p-clk{font:400 calc(54*var(--u))/1.1 KurD,Kurale,serif;font-variant-numeric:tabular-nums;color:var(--bar)}
+.p-code{font:400 clamp(27px,8vw,calc(40*var(--u)))/1.15 Kurale,serif;color:#84304a}.p-dots{display:flex;gap:8px;justify-content:center}.p-dots i{width:34px;height:8px;border-radius:4px;background:var(--off)}.p-dots .on{background:var(--gold)}
+.p-ph{text-align:center;justify-items:center;grid-template-columns:minmax(0,1fr)}#pz{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:center;align-content:center;min-height:min(250px,34dvh)}#pz .big{width:min(100%,380px)}.p-cnt{color:#565a80;font-size:var(--t-s)}.p-half{font:400 calc(23*var(--u))/1.6 Kurale,serif}.p-half u{text-decoration:none;display:inline-block;border-bottom:3px dotted #8ea5d8;height:1em;margin:0 3px}.p-won{font:400 calc(36*var(--u))/1.1 Kurale,serif;color:var(--bar)}
+.p-lock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:400px}.p-lock button{height:104px;padding:8px 4px;display:grid;place-items:center}.p-lock img{width:52px;height:52px;object-fit:contain;max-width:100%}
+.p-clue{display:grid;gap:7px;width:100%;max-width:440px;margin:0;padding:0;list-style:none}.p-clue li{background:#eef2fd;border-radius:12px;padding:7px 12px;display:flex;align-items:center;gap:10px;text-align:left}.p-clue img{width:38px;height:42px;object-fit:contain;vertical-align:middle}.p-clue span{flex:none;display:flex}.p-clue p{line-height:1.3}
+.p-win{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:9px;background:#84304a;padding:14px;border-radius:14px;width:min(100%,280px);border-top:16px solid #dbe5fb}.p-win>*{aspect-ratio:1;min-height:0;padding:0;border-radius:9px 9px 3px 3px;background:#1b2553;border:3px solid #fff3d9;box-shadow:none}.p-win .on{background:radial-gradient(#fff0b8,#f3ab4b)}
+.p-fl{display:grid;gap:5px;width:100%;max-width:340px}.p-fl button{display:grid;grid-template-columns:28px 52px 1fr;align-items:center;gap:8px;text-align:left;height:56px;padding:0 14px;background:#23766b;color:#fff}.p-fl button:nth-child(even){background:#175a52}.p-fl img{height:50px;width:52px;object-fit:contain}.p-fl b{color:var(--gold);font-size:20px}.p-fl [aria-pressed=true]{box-shadow:0 0 0 4px var(--gold)}
+.p-trail{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px;width:min(100%,320px)}.p-trail>*{aspect-ratio:1;grid-template:100%/100%;min-height:0;padding:2px;border-radius:9px;background:#c9d6f3;box-shadow:none;display:grid;place-items:center;overflow:hidden}.p-trail .bn{background:#fff2cf}.p-trail .dr{background:#4a5da3;box-shadow:inset 0 -12px 0 #e8eefc}.p-trail img{width:88%;height:88%;object-fit:contain;grid-area:1/1}.p-trail .hit{background:#e8a0a6}.p-trail em{font:600 11px Com,sans-serif}
+.p-fk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,340px)}.p-fk.k4{grid-template-columns:repeat(2,1fr);width:min(100%,270px)}.p-fk>*{padding:6px;min-height:0;aspect-ratio:1;border-radius:14px;background:#22356f;box-shadow:none}.p-fk svg{display:block;width:100%;height:100%;stroke-width:3.4}
+#p-say{position:fixed;left:50%;bottom:calc(var(--nav) + 18px + env(safe-area-inset-bottom));translate:-50% 20px;background:#1b2352;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:20;width:max-content;max-width:calc(100% - 28px)}#p-say.on{opacity:1;translate:-50% 0}
+@media (min-aspect-ratio:1/1) and (min-width:800px){.p-two{grid-template-columns:1fr 1fr;max-width:var(--wide)}.p-street{max-height:25dvh}.page>.p-next{max-width:var(--act)}#pz:has(.p-fl){grid-template-columns:320px minmax(0,1fr);gap:12px 20px}#pz .p-fl{grid-row:1/3}#pz .p-fl~*{justify-self:stretch;align-self:center;max-width:none}#pz .p-fl~.big{width:100%}.p-prog~.row{max-width:calc(480*var(--u))!important}.p-prog{grid-template-columns:1fr 1fr;max-width:var(--wide)!important;align-items:start}#p-say{bottom:26px}}
+@media (prefers-reduced-motion:reduce){.p-bl{animation:none}}
 </style>
 </head>
 <body>
@@ -294,21 +314,22 @@ const SLUG = {
   levels: 'ti-sami-ihry', owls: 'sovy-na-horyshchi', garland: 'zasvity-hirliandu', trail: 'stezhka-v-snihu', word: 'vhadai-slovo',
   party: 'novorichne-sviato', toasts: 'tosty-na-novyi-rik', cards: 'novorichni-lystivky', carols: 'shchedrivky', bingo: 'novorichne-binho', films: 'ukrainske-kino', dishes: 'novorichni-stravy',
   ...(HELLO.url || HELLO.demo ? { hello: 'pryvit-ukraino' } : {}),
-  useful: 'korysne', dark: 'vechir-bez-svitla', lamp: 'lampa-z-telefona', sounds: 'tykhi-zvuky', lots: 'zhereb-onlain', apart: 'razom-na-vidstani', thanks: 'podiaka-zakhysnyku', funds: 'blahodiini-fondy',
+  useful: 'korysne', dark: 'vechir-bez-svitla', lamp: 'lampa-z-telefona', sounds: 'tykhi-zvuky', lots: 'zhereb-onlain', apart: 'razom-na-vidstani', date: 'pobachennia-na-vidstani', half: 'dvi-polovynky', thanks: 'podiaka-zakhysnyku', funds: 'blahodiini-fondy',
   take: 'zavantazhyty-sait', privacy: 'pryvatnist-i-pravyla'
 };
 // На сайті кожна сторінка має справжню адресу. У файлі для Telegram і в попередньому перегляді (сайт у рамці) лишаються адреси через #.
 const Route = typeof document === 'undefined' ? null : (() => {
   const base = document.querySelector('base'), hash = !base || !/^https?:$/.test(location.protocol) || top !== self, ID = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k])), has = (k) => Object.prototype.hasOwnProperty.call(SLUG, k);
   if (hash) base?.remove(); else base.href = document.baseURI; // повна адреса кореня: малюнки знаходяться з будь-якої сторінки
-  const root = hash ? '' : new URL(document.baseURI).pathname, link = (k) => hash ? '#' + k : SLUG[k] ? SLUG[k] + '/' : './'; let fn = () => {}, play = () => {}, here = '';
+  const root = hash ? '' : new URL(document.baseURI).pathname, link = (k) => hash ? '#' + k : SLUG[k] ? SLUG[k] + '/' : './'; let fn = () => {}, play = () => {}, here = '', gift = '';
   const at = () => { const h = location.hash.slice(1); if (hash || has(h) || h === 'pivnich') return h; const s = location.pathname.slice(root.length).replace(/index\.html$/, '').replace(/\/$/, ''); return ID[s] || 'home'; };
   // старі посилання на зразок #toasts переходять на нову адресу
-  const fix = () => { const h = location.hash.slice(1); if (!hash && has(h)) history.replaceState(null, '', root + (h === 'home' ? '' : link(h))); };
+  // Запрошення на побачення їде після #z=. Забираємо його з адреси одразу, щоб вписані слова не потрапили в статистику
+  const fix = () => { if (location.hash.startsWith('#z=')) { gift = location.hash.slice(3); history.replaceState(null, '', location.pathname + location.search); } const h = location.hash.slice(1); if (!hash && has(h)) history.replaceState(null, '', root + (h === 'home' ? '' : link(h))); };
   // Відкритий рівень має свій крок в історії з тією самою адресою: «назад» у браузері закриває його й показує перелік рівнів. from: звідки прийшли на сторінку
   const run = () => { fix(); here = location.href; fn(); }, state = () => { try { return history.state || {}; } catch { return {}; } }, mark = (s, add) => { try { history[add ? 'pushState' : 'replaceState'](s, ''); } catch {} };
   addEventListener('popstate', () => { if (location.href === here) play(state().lv); else if (!hash) run(); }); if (hash) addEventListener('hashchange', run); fix(); here = location.href;
-  return { at, link, to: (k) => `href="${link(k)}" data-r="${k}"`, url: (k) => new URL(link(k), document.baseURI).href, on: (f, g) => { fn = f; play = g; }, get from() { return state().from; }, get lv() { return state().lv; }, level: (lv) => mark({ ...state(), lv }, !state().lv), back: () => history.back(),
+  return { at, link, to: (k) => `href="${link(k)}" data-r="${k}"`, url: (k) => new URL(link(k), document.baseURI).href, on: (f, g) => { fn = f; play = g; }, get from() { return state().from; }, get lv() { return state().lv; }, level: (lv) => mark({ ...state(), lv }, !state().lv), back: () => history.back(), gift: () => { const g = gift; gift = ''; return g; },
     go(k) { const from = at(); if (hash) { if (k === from) return; location.hash = k; mark({ from }); return; } if (k === from) return; history.pushState({ from }, '', root + (k === 'home' ? '' : link(k))); here = location.href; fn(); },
     // стрілка на сторінці: якщо саме звідти й прийшли, це той самий крок назад, а не новий запис в історії
     up(k) { if (state().from === k) history.back(); else this.go(k); } };
@@ -549,7 +570,6 @@ const FILMS = [
 ];
 const DARK_DO = ['Зарядити телефони, павербанки й ліхтарики', 'Набрати питної води', 'Поставити чай у термос', 'Приготувати те, що смачне холодним', 'Зварити головне завчасно', 'Покласти пледи на видному місці', 'Знайти сірники й стійкі свічники', 'Завантажити цей сайт, щоб ігри були з вами', 'Домовитися, коли подзвоните рідним', 'Винести холодне на балкон, якщо там мороз'];
 const DARK_PLAY = ['Театр тіней: ліхтарик, стіна і двоє рук', 'Історія по реченню: кожен додає одне', 'Вгадай, що в мішечку, навпомацки', 'Співати щедрівки, слова є на сайті', 'Три речі, за які дякую цьому року', 'Хто довше не засміється', 'Лист собі на наступну зиму', 'Знайти на небі три сузір’я'];
-const APART = ['Яка пісня була твоєю цього року?', 'Опиши, що бачиш зі свого вікна, трьома словами.', 'Покажіть одне одному найсмішнішу річ у кімнаті.', 'Що ти зробиш першим, коли ми зустрінемося?', 'Згадай наш день, який хотілося б прожити ще раз.', 'Одночасно назвіть страву. Збіглося?', 'Що нового ти навчився чи навчилася цього року?', 'Намалюйте кота за 20 секунд і покажіть.', 'Чого я про тебе ще не знаю?', 'Заспівайте разом перший рядок «Щедрика».', 'За що ти собі вдячний чи вдячна?', 'Яка звичка зі свята має лишитися на весь рік?', 'Порахуйте разом до десяти по черзі, не змовляючись.', 'Який запах для тебе означає дім?', 'Скажи мені комплімент, якого ще не казав чи не казала.', 'Де ми зустрінемо наступний Новий рік? Мрій сміливо.', 'Покажи свою вечерю. Я вгадаю, що найсмачніше.', 'Яке слово описує твій рік?', 'Помовчіть разом десять секунд. Просто побудьте.', 'Що тебе розсмішило останнім?', 'Якби ми мали спільну кав’ярню, як би вона звалася?', 'Згадай пораду, яка справді допомогла.', 'Загадайте бажання одночасно. Вголос не кажіть.', 'Кого ми сьогодні ще маємо привітати?'];
 const FUNDS = [
   ['Військо', 'Спільнота Стерненка', 'Дрони для Сил оборони, насамперед FPV', 'https://www.sternenkofund.org/'],
   ['Військо й цивільні', 'Фонд Сергія Притули', 'Допомога захисникам і людям, які постраждали від війни', 'https://prytulafoundation.org/'],
@@ -1971,6 +1991,359 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
   load(true); poll = setInterval(() => { if (!document.hidden && navigator.onLine) load(false); }, 60000); live(() => { dead = true; clearTimeout(timer); clearInterval(poll); });
 };
 </script>
+<script>// Контент розділу «Для двох». Теми лише побутові, теплі й веселі.
+// Нові рядки в DATE дописувати тільки в кінець свого блоку: у надісланих запрошеннях записані номери рядків. Так само з SLOT, ASK, CODE і PHRASE.
+// Правило: жодне завдання не просить показати місце, краєвид чи назвати, де хто перебуває.
+
+// Побачення. Рядок: назва | завдання | зв’язок | що треба | настрій | хвилини | таймер або гра
+// Зв’язок: v відео, g голос, t повідомлення, a у різний час. Треба: 0 нічого, 1 чай чи перекус, 2 кухня.
+// Настрій: n ніжно, j жартома, p грайливо, s спокійно. У {дужках} щоразу інша підстановка.
+const PAIR = (() => {
+const SLOT = {
+  entr: ['Переможець конкурсу з лежання', 'Людина, яка знайшла другу шкарпетку', 'Найкраща усмішка цього вечора', 'Легенда нічних бутербродів', 'Володар останньої мандаринки', 'Почесний гість із сусідньої вкладки', 'Чемпіон світу з «ще п’ять хвилин»', 'Зірка, яку всі чекали'],
+  dress: ['щось смугасте', 'найтепліша річ, яку маєш', 'щось червоне', 'капелюх із чого завгодно', 'елегантно вище пояса', 'шкарпетки, які нічого не бояться', 'усе навиворіт', 'річ, яка пам’ятає щось хороше'],
+  sound: ['ложка об чашку', 'сторінка книжки', 'блискавка на одязі', 'шарудіння пакета', 'кроки навшпиньки', 'олівець по паперу', 'сірникова коробка', 'твоє найтихіше «ля»'],
+  draw: ['кота, який зустрічає гостей', 'нас двох у вигляді вареників', 'сніговика у відпустці', 'мій портрет із пам’яті', 'вечерю мрії', 'лисицю, яка запізнюється', 'ялинку, яку прикрашав ведмідь', 'наш майбутній килимок біля дверей', 'гусака на побаченні', 'те, як виглядає сміх'],
+  food: ['грінки з сиром', 'гарячий шоколад', 'млинці', 'яблука з корицею', 'яєчню у формі серця', 'картоплю зі сметаною', 'салат із трьох продуктів', 'какао з чимось несподіваним', 'бутерброд, гідний фото', 'макарони з часником і олією'],
+  film: ['комедія, де все пішло не так', 'казка для дорослих', 'детектив про зниклий вареник', 'мюзикл про прання', 'тихе кіно про дощ', 'пригоди двох на дачі', 'документальний фільм про кота', 'серіал на сто серій про ремонт'],
+  place: ['кав’ярня на два столики', 'будиночок біля озера', 'дах із ковдрами й термосом', 'потяг із великими вікнами', 'книгарня, що працює вночі', 'літня тераса після дощу', 'маленька пекарня зранку', 'лавка під старою грушею', 'човен на тихій воді', 'ковзанка з ліхтариками'],
+  thing: ['лампа', 'чайник', 'подушка', 'ковдра з рукавами', 'крісло, у якому поміщаються двоє', 'дзвоник для сніданку', 'килим', 'поличка для дрібниць', 'гойдалка', 'горщик із базиліком'],
+  word: ['мандаринка', 'ковдра', 'смішно', 'суп', 'раптом', 'хмаринка', 'обіймати', 'пиріжок', 'тихенько', 'валіза'],
+  role: ['диктори прогнозу погоди', 'ведучі кулінарного шоу', 'двоє котів на підвіконні', 'критики ресторану', 'екскурсоводи нашою історією', 'бабусі на лавці', 'коментатори чаювання', 'дуже серйозні науковці'],
+  year: ['п’ять років', 'десять років', 'один рік', 'двадцять років'],
+  season: ['весна', 'літо', 'осінь', 'зима'],
+  sense: ['запах', 'звук', 'смак', 'дотик', 'колір']
+};
+
+const DATE = [
+['Зустріч', 'Як починається вечір', `
+Урочистий вихід|Оголосіть одне одного, ніби на весь зал: «А зараз до нас виходить… {entr}!» Вихід має бути гідний.|v|0|jp|3
+Дрес-код|Сьогоднішній дрес-код: {dress}. Дві хвилини на пошуки, потім показ.|v|0|jp|4|120
+Вгадай звук|Заплющ очі й слухай. Друга людина робить один звук. Почніть із такого: {sound}. По три спроби.|vg|0|jps|4
+Без слова «привіт»|Привітайтеся так, щоб не прозвучало ані «привіт», ані «як справи». Хто скаже, з того комплімент.|vgt|0|jp|2
+Прогноз настрою|Розкажи про свій день як прогноз погоди: де було сонячно, де пройшов дощ, чого чекати ввечері.|vgta|0|njs|4
+Три дрібниці|Назвіть по три дрібниці, які щойно помітили одне в одному: у голосі, усмішці, у тому, як хтось мовчить.|vg|0|ns|3
+Перший раз|Уявіть, що ви щойно познайомилися. Представся одним реченням, у якому немає ні імені, ні роботи.|vgt|0|pj|4
+Одне світло|Приглушіть світло. Лишіть одну лампу, гірлянду або просто екран. Побудьте хвилину тихо, тоді говоріть.|vg|0|ns|2|60
+Рука до екрана|Прикладіть долоні до екранів і порахуйте разом до десяти. Кумедно, але працює.|v|0|n|1|10
+Голосове замість дверей|Запиши голосове на 20 секунд: так, ніби щойно заходиш до кімнати, а друга людина там уже чекає.|ta|0|np|2
+Лист-привіт|Напиши п’ять слів про свій сьогоднішній день. Друга людина складає з них одне речення.|ta|0|js|3
+Настрій кольором|Надішли колір, який схожий на твій настрій, і поясни його трьома словами. У відповідь отримаєш інший.|ta|0|ns|3
+Селфі-загадка|Надішли фото дуже зблизька: ґудзик, брова, край чашки. Друга людина вгадує, що це.|ta|0|jp|3
+Пароль вечора|Домовтеся про слово вечора: {word}. Щоразу, як хтось його скаже, друга людина усміхається. Навіть якщо серйозно.|vgta|0|jp|1`],
+
+['Смачне', 'Одна вечеря на двох столах', `
+Одна страва, дві кухні|Готуйте одночасно {food}. Один диктує кроки, другий вдає, що все знає. Потім порівняйте.|vg|2|jps|20
+Шеф з пам’яті|Приготуй те, що любить друга людина, і розкажи крок за кроком, ніби вона куштує.|vgta|2|ns|20
+Сліпий рецепт|Один називає три продукти, які має. Другий вигадує страву. Назва має бути ресторанною.|vgt|0|jp|6
+Чай за чергою|Заваріть чай одночасно. Поки завариться, по черзі називайте те, що вас гріє.|vg|1|ns|6|180
+Чай у різний час|Коли питимеш чай, надішли фото чашки й одну думку до неї. Друга людина зробить те саме, коли зможе.|ta|1|ns|5
+Тост на двох|Налийте будь-що, хоч воду. Тост мусить починатися словами «За те, що ти…».|vg|0|np|3
+Дегустація|З’їжте щось маленьке дуже повільно й опишіть як критики: перша нота, післясмак, оцінка за сміливість.|vgta|1|jp|5
+Меню нашого закладу|Відкриваємо заклад на два столики. Придумайте назву, одну страву й одну дивну заборону.|vgta|0|jp|6
+Смак із пам’яті|Згадайте страву, яку їли разом. Відновіть усе: що було на столі, хто що сказав, хто з’їв останнє.|vgta|0|n|6
+Обмін бажаннями|Кожен називає, що з’їв би просто зараз. Друга людина записує й обіцяє, що це колись буде.|vgta|0|nps|3
+Замов мені|Вибери страву для мене, ніби ми в ресторані. Поясни, чому саме її. Я кажу, чи вгадано.|vgt|0|npj|5
+Солодке наосліп|Заплющ очі, візьми щось солодке й спробуй описати, не називаючи. Друга людина вгадує.|vg|1|pj|4
+Рецепт любові|Напишіть рецепт одне одного: дві склянки чого, дрібка чого, скільки не чіпати зранку.|vgta|0|jn|6
+Сніданок за розкладом|Домовтеся з’їсти завтра однаковий сніданок. Визначте головну страву й чергового за настрій.|vgta|1|ns|4`],
+
+['Гра', 'Трохи азарту', `
+Дві половинки|У кожного на екрані лише половина загадки. Розв’язати її можна тільки голосом.|vg|0|jps|12|half
+Малюнок за хвилину|Обоє малюють одночасно: {draw}. Хвилина, і показуємо. Мистецтвознавці мовчать.|v|0|jp|5|60
+Малюнок поштою|Намалюй {draw}, сфотографуй і надішли без підпису. Друга людина вигадує назву картини.|ta|0|jp|5
+Правда, правда, вигадка|Розкажи про себе три речі, одна з них вигадана. Друга людина шукає вигадку. Тоді міняйтеся.|vgta|0|jps|7
+Одночасно|На рахунок три назвіть одне й те саме: {word_theme}. П’ять раундів. Рахуйте збіги.|vg|0|jp|5
+Історія по реченню|Складайте історію по одному реченню. Починається так: «Того вечора {story}».|vgta|0|jps|7
+Два голоси|Поговоріть дві хвилини як {role}. Хто засміється, починає розмову.|vg|0|jp|4|120
+Опиши без слова|Поясни річ, не називаючи її: {thing}. Потім своя загадка. Грайте до трьох вгаданих.|vgt|0|jp|6
+Хто з нас|По черзі: хто з нас швидше засне в кіно, загубить ключі, приручить гусака? Відповідайте одночасно.|vg|0|jp|5
+Пісня з одного рядка|Наспівай мелодію без слів. Друга людина вгадує. Не вгадано за хвилину, підказуй танцем.|v|0|pj|5|60
+Наспів у голосовому|Наспівай мелодію, яка про нас, без слів, у голосовому. Вгадувати можна хоч до завтра.|ta|0|np|4
+Кіно без екрана|Ми режисери. Наш фільм: {film}. Назва, перша сцена й фінальна фраза. На все п’ять хвилин.|vgta|0|jp|7|300
+Двадцять запитань|Загадай предмет, пов’язаний із нами обома. Відповідай лише «так» або «ні».|vgt|0|jps|7
+Слово за словом|Складіть речення, кажучи по одному слову по черзі. Мета: зізнання, яке вийде саме собою.|vgt|0|pnj|4`],
+
+['Розмова', 'Те, на що не вистачає часу', `
+Три запитання про побут|Відповідайте обоє, по черзі.|vgta|0|sj|10|q:побут
+Три запитання про нас|Відповідайте обоє, по черзі.|vgta|0|n|10|q:спогади
+Три запитання про мрії|Відповідайте обоє, по черзі.|vgta|0|ns|10|q:мрії
+Три дуже дивні запитання|Відповідайте серйозно. Це важливо.|vgta|0|jp|8|q:смішне
+Три сміливі запитання|Можна пропустити одне. Лише одне.|vgta|0|pn|10|q:сміливе
+Наш день із подробицями|Оберіть один спільний день і відновіть його: ранок, що було в руках, хто що сказав, {sense} того дня.|vgta|0|n|10
+Дякую за дрібницю|По три «дякую» за те, що зазвичай не помічають: за терпіння, за жарт, за вчасне «поїж».|vgta|0|ns|6
+Я й не знаю про тебе|Розкажіть одне одному те, чого ще не розповідали. Підійде й дрібниця з першого класу.|vgta|0|ns|8
+Хвилина слухання|Одна людина говорить дві хвилини про що завгодно, друга лише слухає. Потім навпаки.|vg|0|s|6|120
+Архів сміху|Згадайте три моменти, коли ви сміялися найдужче. Визначте переможця.|vgta|0|j|6
+Комплімент із доказом|Кожен комплімент має містити доказ: «Ти уважна людина, бо того разу…».|vgta|0|n|5
+Інструкція до мене|Продиктуй інструкцію до себе: як увімкнути зранку, чого не робити ввечері, що лагодить настрій.|vgta|0|jn|8
+Старе листування|Знайдіть у переписці повідомлення, яке досі гріє або смішить. Прочитайте вголос чи перешліть.|vgta|0|nj|7
+Пісня й чому|Надішли одну пісню й поясни, який рядок у ній про нас. Послухайте обидві.|vgta|0|ns|9`],
+
+['Мрія', 'Те, що будуємо вдвох', `
+Дім по черзі|Облаштуйте вигаданий дім: по одній речі за раз. Перша вже є: {thing}. Кожна наступна має з чимось сваритися.|vgta|0|jn|7
+Побачення в уяві|Заплющте очі. Ми вдвох тут: {place}. Опишіть, що бачите, по реченню.|vgta|0|ns|7
+Афіша на рік|Складіть афішу: по одній події на кожну пору року. Починає {season}.|vgta|0|ns|8
+Лист у майбутнє|Напишіть по листу собі обом через {year}. Прочитайте вголос або сховайте до наступного побачення.|vgta|0|ns|10
+Ідеальна неділя|Розпишіть неділю погодинно, від першої кави до останньої серії. Нічого корисного не планувати.|vgta|0|sj|7
+Список без дедлайнів|Десять речей, які хочеться спробувати вдвох. Від смішних до сміливих. Дедлайнів немає.|vgta|0|pn|8
+Ім’я для кота|У вас з’явився кіт. Або гусак. Назвіть його, опишіть характер і першу шкоду.|vgta|0|j|5
+Наша традиція|Придумайте традицію, якої не має більше ніхто. Дата, правила й заборонена страва.|vgta|0|jn|6
+Намалюй двері|Кожен малює двері спільного дому. Порівняйте: ручка, колір, що написано на килимку.|vta|0|ns|7|120
+Капсула|Виберіть по одній речі цього року, яку варто запам’ятати, і поясніть чому.|vgta|0|ns|6
+Подорож із трьох слів|По черзі кажіть три слова: пора року, їжа, транспорт. Із них складіть нашу мандрівку.|vgta|0|jp|6
+Музей нас|Три експонати для музею нашої історії. До кожного табличка й заборона «руками не чіпати».|vgta|0|jn|7`],
+
+['На добраніч', 'Закінчити гарно', `
+Обіцянка на завтра|Кожен дає одну маленьку обіцянку на завтра. Таку, яку легко виконати.|vgta|0|ns|2
+Одночасно бажання|Чекайте на спільний відлік. На нуль загадайте бажання. Вголос не кажіть.|vgta|0|ns|2|sync
+Останнє слово|Скажіть по одному слову про цей вечір. Лише по одному. І не сперечайтеся.|vgta|0|sj|1
+Колискова для дорослих|Прочитай другій людині щось спокійне: рецепт, інструкцію до чайника, кілька рядків улюбленої книжки.|vg|0|sj|5
+Колискова голосовим|Запиши щось спокійне перед сном: два речення про добрий день або просто дихання й «спи».|ta|0|ns|3
+Хто перший|Класична дуель «ні, ти клади слухавку». Максимум три раунди, судить годинник.|vg|0|jp|1|30
+Тиша вдвох|Помовчіть разом одну хвилину. Нічого не треба казати.|vg|0|ns|1|60
+Нагорода вечора|Вручіть одне одному нагороду: за найкращий жарт, найдовшу паузу, найхоробрішу відповідь.|vgta|0|jp|2
+Повітряний обмін|Обмін поцілунками на рахунок три. Спіймане зберігати до ранку.|v|0|np|1
+Записка під подушку|Напиши одне речення, яке друга людина прочитає лише зранку. Надішли й не пояснюй.|vgta|0|n|3
+Наступного разу|Витягніть тему наступного побачення: {place}. Призначте день, хоч приблизно.|vgta|0|sp|2
+Титри|Прочитайте титри вечора: у головних ролях, музика, костюми, жодна мандаринка не постраждала.|vgta|0|j|2`]
+];
+SLOT.word_theme = ['страву на вечерю', 'тварину', 'число від одного до п’яти', 'колір', 'місяць року', 'фільм, який бачили вдвох', 'фрукт', 'найкращу пору дня', 'звук ранку'];
+SLOT.story = ['у холодильнику засвітилося трохи інакше', 'кіт уперше заговорив і одразу поскаржився', 'сніговик постукав у двері й попросив чаю', 'всі годинники домовилися йти повільніше', 'ми випадково купили гусака', 'мандаринка покотилася аж за обрій'];
+
+const ASK = {
+  побут: ['Який звук зранку тебе тішить, а який дратує?', 'Яку хатню справу хочеться віддати комусь назавжди?', 'Що ти завжди відкладаєш, а потім робиш за п’ять хвилин?', 'Яка їжа рятує поганий день?', 'Який твій найкращий час доби?', 'Без якої дрібниці ранок не ранок?', 'Яка моя звичка вже стала твоєю?', 'Що в тебе завжди має бути під рукою?', 'Як ти розумієш, що час відпочити?', 'Яка річ служить тобі найдовше?'],
+  спогади: ['Яка твоя перша думка про мене?', 'Коли стало зрозуміло, що це серйозно?', 'Яка наша невдача тепер смішна?', 'Який мій подарунок чи вчинок ти пам’ятаєш найкраще?', 'Яку нашу розмову хочеться послухати ще раз?', 'Що ми робили, коли час минав непомітно?', 'Яка пісня одразу повертає тебе до нас?', 'Який наш жарт ніхто, крім нас, не зрозуміє?', 'Чим я тебе дивую досі?', 'Який запах нагадує тобі про мене?'],
+  мрії: ['Що тобі хочеться навчитися робити вдвох?', 'Яким буде наш ідеальний ранок?', 'Яку річ ти хочеш у спільному домі понад усе?', 'За що варто взятися, якби точно вийшло?', 'Яку традицію варто почати наступного року?', 'Куди хочеться поїхати без плану й валізи?', 'Яку справу хочеться довести до кінця?', 'Яким ти бачиш нас через десять років?', 'Що ми посадимо, якщо матимемо сад?', 'Кого б ми запросили на нашу велику вечерю?'],
+  смішне: ['Якби ми були двома меблями, то якими?', 'Хто з нас протримається довше без жартів?', 'Яке ім’я тобі пасувало б, якби довелося бути гусаком?', 'Яку безглузду річ ми б купили, якби були дуже багаті?', 'За що нас вигнали б із музею?', 'Який суп найбільше схожий на твій характер?', 'Якби кіт вів щоденник про нас, що б він написав?', 'Який у нас був би девіз на гербі?', 'Що варто сказати сніговику на прощання?', 'Яку суперздатність має твоя подушка?'],
+  сміливе: ['Що в мені тебе притягує найдужче?', 'Про що ти думаєш, коли скучаєш за мною?', 'Який наш поцілунок ти пам’ятаєш найкраще?', 'Що ти давно хочеш мені сказати, але відкладаєш?', 'У чому ми дуже різні, і тобі це подобається?', 'Коли ти мною пишаєшся?', 'Що тобі від мене зараз найпотрібніше?', 'Який мій погляд ти впізнаєш одразу?', 'Що лякало на початку, а тепер ні?', 'За що ти хочеш перепросити?']
+};
+
+// Дві половинки
+const CODE = 'кіт сніг мед чай ліс сон дім місяць ковдра пиріг лампа шарф сова груша свічка їжак вишня хмара човен зірка казка олівець мак піч санчата горіх листівка кава ялинка гусак клубок жарт'.split(' ');
+const PHRASE = ['Відстань велика, але ми з тобою все одно одна команда', 'Ніхто не пояснює дивні сніжинки так гарно, як ти', 'З тобою навіть кучугури стають частиною хорошого плану', 'Якщо загубиться друга половинка, я знаю, кому дзвонити', 'Твій голос працює краще за будь-яку мапу', 'Ми щойно відчинили замок, а могли б і гори', 'Дай п’ять через екран, і ще п’ять про запас', 'Разом ми розумніші, ніж кожен окремо, перевірено сьогодні', 'Мені подобається, як ти кажеш «ні, інше ліворуч»', 'За цю перемогу кожному належить один пиріжок і обійми'];
+return { SLOT, DATE, ASK, CODE, PHRASE };
+})();
+if (typeof module !== 'undefined') module.exports = { PAIR };
+</script>
+<script>// Розділ «Для двох»: «Побачення» і «Дві половинки». Тексти в content-para.js, вигляд у site.css (блок «Для двох»).
+// Сервера немає: програма побачення їде в самому посиланні після #z=, а загадки складаються з коду гри, тож обидва телефони бачать те саме.
+'use strict';
+const PARA = (() => {
+const { SLOT, DATE, ASK, CODE, PHRASE } = PAIR;
+const uri = (n) => typeof APP === 'undefined' ? '' : APP.uri(n);
+const WHO = { mouse: 'Мишка', cat: 'Кіт', fox: 'Лисичка', bear: 'Ведмідь', hare: 'Зайчик', owl: 'Сова', dog: 'Песик', hog: 'Їжачок', goat: 'Коза', goose: 'Гусак' }, NM = { ...WHO, star: 'Зірка', tree: 'Ялинка', flower: 'Квітка', gift: 'Подарунок', mit: 'Рукавичка', pie: 'Печиво', note: 'Нота' };
+const pic = (n) => `<img alt="${NM[n]}" src="${uri(n)}">`, esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const hash = (t) => { let h = 7; for (const c of t) h = Math.imul(h, 31) + c.codePointAt(0) | 0; return h; };
+const rng = (a) => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const pick = (a, r = Math.random) => a[Math.floor(r() * a.length)], shuf = (a, r = Math.random) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ---------- Малюнок: дві хатки й гірлянда між ними ----------
+const WALL = { Вишнева: ['#84304a', '#6b2239'], Смарагдова: ['#23766b', '#175a52'], Медова: ['#cf9443', '#b0762c'], Волошкова: ['#4568b4', '#335096'], Біла: ['#f3ead8', '#dccfb4'], Бузкова: ['#77609f', '#5d4884'] };
+const ROOF = {
+  гострий: ['M150 26L284 160H16z', 'M150 20L292 162l-14 10L150 46 22 172 8 162z', 96],
+  солома: ['M88 48H212Q256 78 288 164H12Q44 78 88 48z', 'M84 42H216Q262 72 296 166q-12 12-22 2-10 10-20 0-6 6-14-2-22-58-40-82H100q-18 24-40 82-8 8-14 2-10 10-20 0-10 10-22-2Q38 72 84 42z', 112],
+  східці: ['M36 164V132H68V102H100V72H128V44h44v28h28v30h32v30h32v32z', 'M32 136V122h36v-30h32V62h28V34h44v28h28v30h32v30h36v14h-36v-30h-32V76h-28V48h-44v28h-28v30H68v30z', 104],
+  мансарда: ['M20 164L50 96 104 44H196L250 96 280 164z', 'M12 166L44 92 100 38H200L256 92 288 166l-14 6L242 102 194 56H106L58 102 26 172z', 104]
+};
+const HEART = 'M0 10C-16-1-10-11-4-10q3 0 4 4 1-4 4-4 6-1 4 9Q6 5 0 10z', WINS = [[111, 173, 78, 84], [55, 281.5, 78, 84], [167, 281.5, 78, 84]];
+const house = ({ wall, roof, who }, id) => {
+  const [a, b] = WALL[wall], [rp, sp, ay] = ROOF[roof], light = wall === 'Біла', trim = '#fff3d9', red = '#c9303a';
+  const orn = (y) => [70, 110, 150, 190, 230].map((x, i) => `<path d="M${x - 6} ${y}l6-5 6 5-6 5z" fill="${i % 2 ? '#e9b75a' : red}"/>${i < 4 ? [11, 20, 29].map((d) => `<circle cx="${x + d}" cy="${y}" r="1.7" fill="${light ? red : trim}"/>`).join('') : ''}`).join('');
+  return `<defs><linearGradient id="${id}w" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${id}l" cy=".7" r=".9"><stop stop-color="#fff0b8"/><stop offset=".6" stop-color="#ffcf6e"/><stop offset="1" stop-color="#ee9f45"/></radialGradient><linearGradient id="${id}r" x2="0" y2="1"><stop stop-color="${light ? '#9c6a43' : a}"/><stop offset="1" stop-color="${light ? '#7b4e30' : b}"/></linearGradient><clipPath id="${id}c"><circle cx="150" cy="${ay}" r="20"/></clipPath></defs>
+  <path d="M214 40h28v62h-28z" fill="${red}"/><path d="M210 34h36v10q-9 6-18 0t-18 0z" fill="#f4f8ff"/>
+  <path d="${rp}" fill="url(#${id}r)"/><path d="M38 160H262V400H38z" fill="url(#${id}w)"/><path d="M38 160h9v240h-9zM253 160h9v240h-9z" fill="${light ? '#c9b48c' : trim}" opacity=".85"/>
+  <circle cx="150" cy="${ay}" r="25" fill="${trim}"/><circle cx="150" cy="${ay}" r="20" fill="url(#${id}l)"/><path d="M116 ${ay + 8}q-12-2-18 8 14 2 18-8zM184 ${ay + 8}q12-2 18 8-14 2-18-8z" fill="#e9b75a"/><circle cx="118" cy="${ay + 5}" r="3.6" fill="${red}"/><circle cx="182" cy="${ay + 5}" r="3.6" fill="${red}"/>
+  <image href="${uri(who)}" x="124" y="${ay - 17}" width="52" height="66" preserveAspectRatio="xMidYMin meet" clip-path="url(#${id}c)"/>
+  <path d="${sp}" fill="#f4f8ff"/><path d="M38 161.500h224v3H38z" fill="#cfdaf3"/>
+  ${WINS.map(([x, y, w, h]) => { const fr = (d) => `M${x - d} ${y + h + d}V${y + 20}Q${x - d} ${y - d} ${x + w / 2} ${y - d}T${x + w + d} ${y + 20}V${y + h + d}z`, cx = x + w / 2; return `<path d="${fr(5)}" fill="${trim}"/><path d="${fr(0)}" fill="url(#${id}l)"/><path d="M${cx - 1.7} ${y}h3.4v${h}h-3.4zM${x} ${y + h / 2 - 5.700}h${w}v3.4h-${w}z" fill="${trim}"/><path d="M${x - 9} ${y + h + 4}h${w + 18}q3 7-5 7-6 5-13 0t-15 1-14-1-14 1-12-1q-8 1-5-7z" fill="#f4f8ff"/>`; }).join('')}
+  ${orn(271)}<path d="M14 410q30-20 70-14 60-12 120 0 50-8 82 14z" fill="#f4f8ff"/>`;
+};
+// Лампочки загоряються з обох боків назустріч: lit з total
+const BUL = ['#ffcb57', '#e8504f', '#6fc7a6', '#8fb4ff', '#f3a0b8'];
+const street = (A, B, lit, total) => {
+  const n = 14, k = Math.round(n / 2 * lit / total), x0 = 158, x1 = 362, full = lit >= total; let b = '';
+  for (let i = 0; i < n; i++) { const t = (i + .5) / n, x = x0 + (x1 - x0) * t, y = 86 + 296 * t * (1 - t), q = Math.min(i, n - 1 - i), on = q < k, c = BUL[i % 5]; b += `<g transform="translate(${x} ${y})"${on ? ` class="p-bl" style="animation-delay:${q * .12}s"` : ''}>${on ? `<circle cy="9" r="17" fill="${c}" opacity=".24"/>` : ''}<path d="M-2.400 0h4.800v4h-4.800z" fill="#2d3a6e"/><path d="M0 3q7 5 5 10-2 5-5 6-3-1-5-6-2-5 5-10z" fill="${on ? c : '#5a689c'}"/></g>`; }
+  const pal = (w, x) => `<image href="${uri(w)}" x="${x}" y="${full ? 160 : 170}" width="${full ? 86 : 62}" height="${full ? 92 : 76}" preserveAspectRatio="xMidYMax meet"/>`;
+  return `<svg class="p-street" viewBox="0 0 520 262" role="img" aria-label="Гірлянда між двома хатками, засвічено ${lit} з ${total}"><defs><linearGradient id="p-sn" x2="0" y2="1"><stop stop-color="#eef3ff"/><stop offset=".45" stop-color="#dbe5fb"/><stop offset="1" stop-color="#dbe5fb" stop-opacity="0"/></linearGradient></defs><path d="M-500 275V240Q0 206 150 226T450 222 1000 240V275z" fill="url(#p-sn)"/>
+  <path d="M${x0} 86Q260 234 ${x1} 86" fill="none" stroke="#26315f" stroke-width="3"/>${b}${full ? `<g transform="translate(260 122) scale(1.7)"><circle r="24" fill="#ffcb57" opacity=".25"/><path d="${HEART}" fill="#e8504f"/></g>` : ''}
+  <g transform="translate(6 18) scale(.547)">${house(A, 'p-a')}</g><g transform="translate(350 18) scale(.547)">${house(B, 'p-b')}</g>${pal(A.who, full ? 168 : 158)}${pal(B.who, full ? 266 : 300)}</svg>`;
+};
+// Хатки складаються з обраних звірят, тому в різних пар вулиця різна
+const scene = (a, b, lit, total) => { const [A, B] = [a, b].map((w, i) => ({ who: w, wall: Object.keys(WALL)[(Object.keys(WHO).indexOf(w) + i * 3) % 6], roof: pick(Object.keys(ROOF), rng(hash(w + a + b + i))) })); if (A.wall === B.wall) B.wall = A.wall === 'Вишнева' ? 'Медова' : 'Вишнева'; return street(A, B, lit, total); };
+// Малюнки для карток розділу
+const svgUri = (s) => 'data:image/svg+xml,' + encodeURIComponent(s), ART = {
+  bach: () => svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92"><g transform="rotate(-6 60 46)"><path d="M10 14a10 10 0 0 0 10-6h80a10 10 0 0 0 10 6v64a10 10 0 0 0-10 6H20a10 10 0 0 0-10-6z" fill="#fff6e4"/><path d="M24 20h72v52H24z" fill="none" stroke="#e9b75a" stroke-width="2.500" stroke-dasharray="5 4"/><path d="${HEART}" fill="#c9303a" transform="translate(60 47) scale(2)"/></g></svg>`),
+  polo: () => svgUri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 90"><path d="M50 8H18Q8 8 8 18v54q0 10 10 10h32V58q-16 6-16-10t16-10z" fill="#e8504f"/><path d="M60 8h32q10 0 10 10v54q0 10-10 10H60V58q-16 6-16-10t16-10z" fill="#6fc7a6"/></svg>')
+};
+
+// Сніжинка з шести однакових променів. sig: чим її можна описати словами
+const flake = (seed) => {
+  const r = rng(seed), L = 40, n = 1 + Math.floor(r() * 3), q = Math.floor(r() * 3), c = ['#fff', '#ffe2a0', '#bcd3ff'][q]; let d = `M0 0V-${L}`;
+  for (let i = 0; i < n; i++) { const y = 11 + (i + r() * .6) * 26 / n, l = 6 + r() * 11, s = r() < .3 ? 1 : -1; d += `M0-${y}l${l} ${s * l * .7}M0-${y}l${-l} ${s * l * .7}`; }
+  const tip = Math.floor(r() * 4), t = ['', `<circle cy="-${L}" r="4.5" fill="${c}"/>`, `<path d="M0-${L + 6}l5 6-5 6-5-6z" fill="${c}"/>`, `<path d="M-7-${L}h14"/>`][tip], m = Math.floor(r() * 4), z = ['', '<circle r="9"/>', '<path d="M0-12L10.4-6V6L0 12-10.4 6V-6z"/>', `<circle r="6" fill="${c}"/>`][m];
+  return { sig: [n, q, tip, m].join(), svg: `<svg viewBox="-52 -52 104 104" style="stroke:${c}" aria-hidden="true">${[0, 60, 120, 180, 240, 300].map((a) => `<g transform="rotate(${a})"><path d="${d}"/>${t}</g>`).join('')}${z}</svg>` };
+};
+
+// ---------- Дві половинки: загадки ----------
+// hands робить, eyes підказує. make(r, lvl) повертає {name, tipH, tipE, hands(el, ok, no), eyes(el)}. Решта полів потрібна test-para.js
+const orders = (A, n) => { const o = []; (function go(p) { if (p.length === n) return o.push(p); for (const s of A) if (!p.includes(s)) go([...p, s]); })([]); return o; }, clues = (L) => `<ul class="p-clue">${L.map(([a, b]) => `<li><span>${a}</span><p>${b}</p></li>`).join('')}</ul>`, focus = (el, i) => el.querySelector(`[data-i="${i}"]`)?.focus({ preventScroll: true });
+const PZ = {
+  lock(r, lvl) {
+    const S = ['star', 'tree', 'flower', 'gift', 'mit', 'pie', 'note'], n = 4, ans = shuf(S, r).slice(0, n), perms = orders(S, n), C = [];
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) C.push(j === i + 1 ? [pic(ans[i]) + pic(ans[j]), 'стоять поруч, саме в такому порядку', (p) => p.indexOf(ans[i]) >= 0 && p[p.indexOf(ans[i]) + 1] === ans[j]] : [pic(ans[i]), `десь лівіше, ніж ${pic(ans[j])}`, (p) => p.indexOf(ans[i]) >= 0 && p.indexOf(ans[j]) > p.indexOf(ans[i])]);
+    for (const s of S) if (!ans.includes(s)) C.push([pic(s), 'тут немає взагалі', (p) => !p.includes(s)]);
+    C.push([pic(ans[0]), 'стоїть із краю', (p) => p[0] === ans[0] || p[3] === ans[0]], [pic(ans[2]), 'стоїть не з краю', (p) => p[1] === ans[2] || p[2] === ans[2]]);
+    const at = Math.floor(r() * n), first = [pic(ans[at]), `стоїть на місці ${at + 1}`, (p) => p[at] === ans[at]];
+    let L = perms, out = []; const add = (c) => { const m = L.filter(c[2]); if (m.length < L.length) { L = m; out.push(c); } }; if (lvl < 3) add(first); for (const c of shuf(C, r)) if (L.length > 1) add(c); if (L.length > 1) add(first); if (L.length > 1) ans.forEach((s, i) => add([pic(s), `стоїть на місці ${i + 1}`, (p) => p[i] === s]));
+    for (const c of out.slice()) { const rest = out.filter((q) => q !== c); if (perms.filter((p) => rest.every((q) => q[2](p))).length === 1) out = rest; }
+    out = shuf(out, r); const st = Array.from({ length: n }, () => Math.floor(r() * 7));
+    return { name: 'Замок на скрині', tipH: 'Гортай значки, доки замок не відчиниться. Підказки бачить друга людина.', tipE: 'Поясни, у якому порядку стоять значки. Замок бачить друга людина.', ans, fits: () => perms.filter((p) => out.every((q) => q[2](p))),
+      hands(el, ok, no) { const d = () => { el.innerHTML = `<div class="p-lock">${st.map((s, i) => `<button data-i="${i}" aria-label="Місце ${i + 1}: ${NM[S[s]]}">${pic(S[s])}<b>${i + 1}</b></button>`).join('')}</div><button class="big" data-t>Спробувати</button>`; el.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { const i = b.dataset.i; st[i] = (st[i] + 1) % 7; d(); focus(el, i); }; }); el.querySelector('[data-t]').onclick = (e) => st.every((s, i) => S[s] === ans[i]) ? ok() : no(e.currentTarget, 'Ще не так. Перепитай підказки'); }; d(); },
+      eyes(el) { el.innerHTML = clues(out); } };
+  },
+  light(r, lvl) {
+    const n = lvl > 1 ? 4 : 3, k = n === 3 ? 4 : 7, want = new Set(shuf([...Array(n * n).keys()], r).slice(0, k)), mir = lvl > 2, on = new Set(), g = (f, tag) => `<div class="p-win" style="--n:${n}">${[...Array(n * n).keys()].map((i) => `<${tag} class="${f(i) ? 'on' : ''}" ${tag === 'button' ? `data-i="${i}" aria-label="Поверх ${n - Math.floor(i / n)}, вікно ${i % n + 1}" aria-pressed="${f(i)}"` : ''}></${tag}>`).join('')}</div>`;
+    return { name: 'Де світиться', tipH: 'Увімкни світло в потрібних вікнах. Які саме, бачить друга людина.', tipE: mir ? 'Ти бачиш будинок із двору, а друга людина з вулиці. Ліворуч і праворуч поміняні!' : 'Поясни, у яких вікнах має бути світло.', want,
+      hands(el, ok) { const d = () => { el.innerHTML = g((i) => on.has(i), 'button') + `<p class="p-cnt" role="status">Світиться ${on.size} з ${k}</p>`; el.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { const i = +b.dataset.i; on.has(i) ? on.delete(i) : on.add(i); d(); focus(el, i); if (on.size === k && [...on].every((q) => want.has(q))) ok(); }; }); }; d(); },
+      eyes(el) { el.innerHTML = g((i) => want.has(mir ? Math.floor(i / n) * n + n - 1 - i % n : i), 'i'); } };
+  },
+  home(r, lvl) {
+    const n = 4, A = shuf(Object.keys(WHO), r).slice(0, n), pos = (p, a) => p.indexOf(a), perms = orders(A, n), C = [];
+    for (let i = 0; i < n; i++) { for (let j = i + 1; j < n; j++) { C.push([pic(A[j]), `живе вище, ніж ${pic(A[i])}`, (p) => pos(p, A[j]) > pos(p, A[i])]); if (j === i + 1) C.push([pic(A[j]) + pic(A[i]), 'сусіди: між ними немає нікого', (p) => Math.abs(pos(p, A[j]) - pos(p, A[i])) === 1]); else C.push([pic(A[j]) + pic(A[i]), 'не сусіди, між ними ще хтось живе', (p) => Math.abs(pos(p, A[j]) - pos(p, A[i])) > 1]); } C.push([pic(A[i]), i % 3 === 0 ? 'живе або на першому, або на останньому поверсі' : 'живе не скраю', (p) => (pos(p, A[i]) % 3 === 0) === (i % 3 === 0)]); }
+    if (lvl < 2) C.unshift([pic(A[1]), 'живе на другому поверсі', (p) => p[1] === A[1]]);
+    let L = perms, out = []; for (const c of lvl < 2 ? [C[0], ...shuf(C.slice(1), r)] : shuf(C, r)) { const m = L.filter(c[2]); if (m.length < L.length) { L = m; out.push(c); } }
+    for (const c of out.slice()) { const rest = out.filter((q) => q !== c); if (rest.length > 1 && perms.filter((p) => rest.every((q) => q[2](p))).length === 1) out = rest; }
+    const h = Math.ceil(out.length / 2), e = out.slice(0, h), m = out.slice(h); let st = shuf(A, r), sel = -1; if (st.every((x, i) => x === A[i])) st.reverse();
+    return { name: 'Хто де живе', tipH: 'Розсели звірят по поверхах. Торкнись двох, щоб поміняти місцями. Частина підказок у тебе, частина в другої людини.', tipE: 'Прочитай свої підказки вголос і подумайте разом. Будинок бачить друга людина.', ans: A, split: [e.length, m.length], fits: () => perms.filter((p) => out.every((q) => q[2](p))),
+      hands(el, ok, no) { const d = () => { el.innerHTML = `<div class="p-fl">${[3, 2, 1, 0].map((i) => `<button data-i="${i}" aria-pressed="${sel === i}" aria-label="Поверх ${i + 1}: ${WHO[st[i]]}"><b>${i + 1}</b>${pic(st[i])}<span>${WHO[st[i]]}</span></button>`).join('')}</div>${clues(m)}<button class="big" data-t>Перевірити</button>`; el.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { const i = +b.dataset.i; if (sel < 0) sel = i; else { [st[i], st[sel]] = [st[sel], st[i]]; sel = -1; } d(); focus(el, i); }; }); el.querySelector('[data-t]').onclick = (q) => st.every((x, i) => x === A[i]) ? ok() : no(q.currentTarget, 'Хтось не на своєму поверсі'); }; d(); },
+      eyes(el) { el.innerHTML = clues(e); } };
+  },
+  trail(r, lvl) {
+    const n = lvl > 1 ? 6 : 5, N = n * n, s = n * (n - 1) + Math.floor(r() * n), g = Math.floor(r() * n), nb = (i) => [i % n ? i - 1 : -1, i % n < n - 1 ? i + 1 : -1, i - n, i + n].filter((q) => q >= 0 && q < N); let path = null, tr = 0;
+    while (!path || path.length < n + 3) { const seen = new Set([s]), p = [s]; while (p.at(-1) !== g) { const o = shuf(nb(p.at(-1)).filter((q) => !seen.has(q)), r); if (!o.length) { p.pop(); if (!p.length) break; continue; } seen.add(o[0]); p.push(o[0]); } if (p.length <= n * 2 + 4 || tr > 200) path = p; if (++tr > 400) break; }
+    const bad = new Set([...Array(N).keys()].filter((i) => !path.includes(i) && r() < .72)); let at = s; const been = new Set([s]), grid = (f) => `<div class="p-trail" style="--n:${n}">${[...Array(N).keys()].map(f).join('')}</div>`;
+    return { name: 'Стежка крізь сніг', tipH: 'Веди зайчика до подарунка по одній клітинці. Кучугур ти не бачиш, їх бачить друга людина.', tipE: 'Ти бачиш мапу з кучугурами, але не бачиш, де зараз зайчик. Питай і веди.', path, bad, nb,
+      hands(el, ok) { const d = (hit) => { el.innerHTML = grid((i) => `<button data-i="${i}" class="${been.has(i) ? 'bn' : ''}${hit === i ? ' hit' : ''}" ${nb(at).includes(i) ? '' : 'tabindex="-1"'} aria-label="Ряд ${Math.floor(i / n) + 1}, клітинка ${i % n + 1}${i === at ? ', зайчик' : i === g ? ', подарунок' : ''}">${i === at ? pic('hare') : i === g ? pic('gift') : ''}</button>`) + `<p class="p-cnt" role="status">${hit != null ? 'Кучугура! Зайчик лишився на місці' : 'Торкнися сусідньої клітинки'}</p>`; el.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => { const i = +b.dataset.i; if (!nb(at).includes(i)) return; if (bad.has(i)) { d(i); return focus(el, i); } at = i; been.add(i); d(); focus(el, i); if (at === g) ok(); }; }); }; d(); },
+      eyes(el) { el.innerHTML = grid((i) => `<i class="${bad.has(i) ? 'dr' : ''}">${i === g ? pic('gift') : i === s ? '<em>старт</em>' : ''}</i>`); } };
+  },
+  flake(r, lvl) {
+    // У кожної сніжинки інший набір прикмет, тому дві різні не сплутати
+    const k = [4, 6, 9][lvl - 1], seen = new Set(); let q = Math.floor(r() * 1e9); const next = () => { let f; do f = flake(q++); while (seen.has(f.sig)); seen.add(f.sig); return f; };
+    const one = next(), side = () => shuf([one, ...Array.from({ length: k - 1 }, next)], r), a = side(), b = side(), G = (x, t) => `<div class="p-fk k${k}">${x.map((f, i) => `<${t} ${t === 'button' ? `data-i="${i}" aria-label="Сніжинка ${i + 1}"` : ''}>${f.svg}</${t}>`).join('')}</div>`;
+    return { name: 'Спільна сніжинка', tipH: `У вас по ${k === 4 ? 'чотири сніжинки' : k === 6 ? 'шість сніжинок' : 'дев’ять сніжинок'}, але однакова лише одна. Описуйте їх і торкнися спільної.`, tipE: 'Описуй свої сніжинки: на що вони схожі? Однакова у вас лише одна.', a, b, one,
+      hands(el, ok, no) { el.innerHTML = G(a, 'button'); el.querySelectorAll('[data-i]').forEach((x) => { x.onclick = () => a[x.dataset.i] === one ? ok() : no(x, 'Такої в другої людини немає'); }); }, eyes(el) { el.innerHTML = G(b, 'i'); } };
+  }
+};
+// Код із трьох слів. Рівень складності захований у коді, тож домовлятися про нього окремо не треба
+const lvlOf = (c) => (hash(c) % 3 + 3) % 3 + 1, newCode = (lvl, r = Math.random) => { let c; do c = shuf(CODE, r).slice(0, 3).join(' '); while (lvlOf(c) !== lvl); return c; };
+const gameOf = (code) => { const lvl = lvlOf(code), r = rng(hash(code)), kinds = shuf(Object.keys(PZ), r).slice(0, 3); return { lvl, P: kinds.map((k) => ({ kind: k, ...PZ[k](r, lvl) })), phrase: pick(PHRASE, r) }; };
+const readCode = (t) => { const c = t.trim().toLowerCase().split(/[\s,.-]+/); return c.length === 3 && c.every((w) => CODE.includes(w)) ? c.join(' ') : null; };
+
+// ---------- Побачення: програма вечора ----------
+// Вечір: st кроки, c зв’язок, m настрій, h що є під рукою, a і b звірята (a складає програму), k який крок зараз
+const ACT = DATE.map(([n, d, t]) => ({ n, d, L: t.trim().split('\n').map((x) => { const [a, b, c, h, m, min, w] = x.split('|'); return { a, b, c, h: +h, m, min: +min, w }; }) }));
+const FAZ = { 3: [[0, 2, 5], [0, 3, 5]], 5: [[0, 1, 2, 3, 5]], 6: [[0, 1, 2, 3, 4, 5]] };
+const pool = (p, E) => { const f = ACT[p].L.map((x, i) => [x, i]).filter(([x]) => x.c.includes(E.c) && x.h <= E.h), m = f.filter(([x]) => x.m.includes(E.m)); return (m.length >= 3 ? m : f).map(([, i]) => i); };
+const count = (len, E) => FAZ[len].reduce((s, f) => s + f.reduce((a, p) => a * pool(p, E).length, 1), 0);
+// Заміна кроку. Випадковість береться з самого кроку, тому «Щось інше» на обох телефонах дає те саме
+const swap = (x, E) => { const r = rng(x.s + 1 | 0), a = pool(x.p, E).filter((i) => i !== x.i); return { p: x.p, i: pick(a, r), s: Math.floor(r() * 1e9) }; };
+// guest: у завданнях, де вгадують, підказку бачить лише та людина, що складала вечір
+const text = (x, guest) => { if (x.own) return { a: 'Наш задум', b: x.own, min: 10 }; const A = ACT[x.p].L[x.i], r = rng(x.s); return { ...A, b: A.b.replace(/{(.+?)}/g, (_, k) => { const v = pick(SLOT[k], r); return guest && (k === 'sound' || (k === 'thing' && x.p === 2)) ? 'секрет, його бачить друга людина' : v; }), q: A.w?.startsWith('q:') ? shuf(ASK[A.w.slice(2)], r).slice(0, 3) : null }; };
+const pack = (E) => { const b = new TextEncoder().encode(JSON.stringify([1, E.c, E.m, E.h, E.a, E.b, E.st.map((x) => x.own ? [x.p, x.i, x.s, x.own] : [x.p, x.i, x.s])])); let s = ''; for (const x of b) s += String.fromCharCode(x); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+// Посилання могли обрізати або переписати, тому перевіряємо кожне значення
+const unpack = (t) => { try {
+  const [v, c, m, h, a, b, L] = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (x) => x.charCodeAt(0)))), int = (x, n) => Number.isInteger(x) && x >= 0 && x < n, has = (x) => typeof x === 'string' && Object.keys(WHO).includes(x);
+  if (v !== 1 || !['v', 'g', 't', 'a'].includes(c) || !['n', 'j', 'p', 's'].includes(m) || !int(h, 3) || !has(a) || !has(b) || !Array.isArray(L) || L.length < 1 || L.length > 6) return null;
+  const st = L.map(([p, i, s, own]) => int(p, ACT.length) && int(i, ACT[p].L.length) && int(s, 1e9) && (own === undefined || (typeof own === 'string' && own.trim() && own.length <= 200)) ? { p, i, s, ...(own ? { own } : {}) } : null);
+  return st.every(Boolean) ? { st, c, m, h, a, b, k: 0 } : null; } catch { return null; } };
+
+// ---------- Сторінки ----------
+const MOOD = [['n', 'Ніжно'], ['j', 'Жартома'], ['p', 'Грайливо'], ['s', 'Спокійно']], CONN = [['v', 'Відеодзвінок'], ['g', 'Лише голос'], ['t', 'Листування'], ['a', 'Коли в кого виходить']], HAVE = [[0, 'Нічого особливого'], [1, 'Чай або перекус'], [2, 'Кухня']], LEN = [[3, 'Короткий'], [5, 'Звичайний'], [6, 'Довгий']], LVL = [[1, 'Легко'], [2, 'Середньо'], [3, 'Хитро']];
+const HOW = { v: 'Бачите й чуєте одне одного.', g: 'Нічого не треба показувати, досить голосу.', t: 'Нічого не треба казати вголос.', a: 'Побачення на цілий день: кожен відповідає, коли має хвилину.' };
+const UP = { plan: 'date', invite: 'plan', go: 'invite', end: 'date', play: 'half' }, SITE = 'https://tieriekhovadariia-design.github.io/shchedryi-vechir/';
+let S = null, X = null, V, $, $$, root = '', shown = '', off = () => {};
+const save = () => store.set('pair', S), load = () => { S ??= { me: 'fox', you: 'bear', m: 'n', c: 'v', h: 0, len: 5, lvl: 1, E: null, G: null, g: 0, code: '', gi: 0, side: 0, from: 0, ...store.get('pair', {}) }; }, E = () => S.g ? S.G : S.E, view = (lit, total) => { const e = root === 'date' && E(); return e ? scene(e.a, e.b, lit, total) : scene(S.me, S.you, lit, total); };
+const chips = (k, o, on, cls = '') => `<div class="chips ${cls}">${o.map(([v, t]) => `<button type="button" data-${k}="${v}" aria-pressed="${v === on}">${t}</button>`).join('')}</div>`;
+const zoo = (k, on) => `<div class="p-zoo">${Object.keys(WHO).map((w) => `<button type="button" data-${k}="${w}" aria-label="${WHO[w]}" aria-pressed="${w === on}"><img alt="" src="${uri(w)}"></button>`).join('')}</div>`;
+const set = (t, h) => `<div class="paper p-set" role="group" aria-label="${t}"><h2>${t}</h2>${h}</div>`, icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+let tm = 0; const say = (t) => { let e = document.getElementById('p-say'); if (!e) { e = document.createElement('p'); e.id = 'p-say'; e.setAttribute('role', 'status'); document.body.append(e); } e.textContent = t; e.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => e.classList.remove('on'), 2400); };
+const no = (b, t) => { Fx.a(b, [{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'none' }], 240); say(t); };
+// Кроки всередині сторінки мають один спільний крок в історії: «назад» у браузері повертає на початок сторінки
+const paint = (v, dir) => { off(); off = () => {}; shown = v; const f = () => { VIEW[v](); V.scrollTop = 0; if (v === root) return X.about(); $('.page').classList.add('p-in'); $('.top a').onclick = (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); e.stopPropagation(); up(v); }; }; dir ? Fx.slide(V, f, dir) : f(); if (dir) { const h = $('h1'); h.tabIndex = -1; h.focus({ preventScroll: true }); } };
+const to = (v, dir = 1) => { save(); if (v === root && Route.lv) return Route.back(); if (v !== root) Route.level([root, v]); paint(v, dir); };
+const up = (v) => { if (v === 'play') { if (!S.from) return to('half', -1); S.from = 0; return to('go', -1); } if (v === 'invite' && S.g) return to('date', -1); to(UP[v], -1); };
+
+const VIEW = {
+date() {
+  const cur = () => ({ c: S.c, m: S.m, h: S.h });
+  V.innerHTML = X.page('Побачення', `${S.G ? `<div class="paper p-got"><h2>Запрошення від пари</h2><button class="big" id="got">Відкрити</button></div>` : ''}${S.E ? '<button id="old">Повернутися до складеного вечора</button>' : ''}<div class="p-two">${set('Хто ти', zoo('pme', S.me))}${set('Хто твоя пара', zoo('pyou', S.you))}${set('Який сьогодні настрій', chips('pm', MOOD, S.m, 'p-2'))}${set('Як зустрічаєтеся', chips('pc', CONN, S.c, 'p-2') + '<p id="how"></p>')}${set('Який завдовжки вечір', chips('plen', LEN, S.len))}${set('Що є під рукою', chips('ph', HAVE, S.h))}</div><p class="note" id="cnt2" role="status"></p><button class="big" id="mk">Скласти вечір</button>`, 'apart', 'Кілька відповідей, і програма збереться під вас. Кожен крок потім можна замінити або вписати свій.');
+  const upd = () => { const n = count(S.len, cur()), y = n % 100, z = n % 10; $('#how').textContent = HOW[S.c]; $('#cnt2').innerHTML = `<b>${n.toLocaleString('uk-UA')}</b> ${z === 1 && y !== 11 ? 'різний вечір' : z > 1 && z < 5 && (y < 12 || y > 14) ? 'різні вечори' : 'різних вечорів'} для вас за цими відповідями`; save(); }; upd();
+  for (const k of ['me', 'you', 'm', 'c']) X.press('p' + k, (x) => { S[k] = x; upd(); }); for (const k of ['len', 'h']) X.press('p' + k, (x) => { S[k] = +x; upd(); });
+  if (S.G) $('#got').onclick = () => { S.g = 1; to(S.G.k ? 'go' : 'invite'); }; if (S.E) $('#old').onclick = () => { S.g = 0; to('plan'); };
+  const make = () => { S.g = 0; S.E = { ...cur(), a: S.me, b: S.you, k: 0, st: [] }; S.E.st = X.pick(FAZ[S.len]).map((p) => fresh(p)); to('plan'); };
+  $('#mk').onclick = () => S.E?.st.some((x) => x.own) ? X.sure('Скласти новий вечір?', 'Кроки, які ти вписуєш у цей, зникнуть.', 'Скласти', make) : make();
+},
+plan() {
+  const e = E(), d = (f) => { $('#pl').innerHTML = e.st.map((x, i) => { const t = text(x); return `<li><small>${ACT[x.p].n}</small><h2>${esc(t.a)}</h2><div class="p-ac"><button data-pq="${i}" aria-label="Замінити крок">${icon('<path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/>')}</button><button data-pz="${i}" aria-pressed="${!!x.lock}" aria-label="Залишити крок">${icon(`<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V${x.lock ? '8a4 4 0 0 1 8 0v3' : '7a4 4 0 0 1 7.500-2'}"/>`)}</button><button data-po="${i}" aria-expanded="${!!x.ed}" aria-label="Вписати своє">${icon('<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>')}</button></div>${x.ed ? `<div class="p-own"><textarea id="own" rows="3" maxlength="200" aria-label="Свій крок" placeholder="Наприклад: разом дивимося перше фото з нашої поїздки">${esc(x.own || '')}</textarea><button data-ps="${i}">Готово</button></div>` : `<p>${esc(t.b)}</p>`}</li>`; }).join('');
+    $('.lead').textContent = `${e.c === 'a' ? 'Без годинника: проходьте кроки, коли зручно кожному.' : `Приблизно ${e.st.reduce((a, x) => a + text(x).min, 0)} хв, але хто рахує.`} Замок залишає крок, решту можна перемішати.`;
+    on('pq', (i) => { keep(); e.st[i] = fresh(e.st[i].p, e.st[i].i); d(`[data-pq="${i}"]`); }); on('pz', (i) => { keep(); e.st[i].lock = e.st[i].lock ? 0 : 1; d(`[data-pz="${i}"]`); }); on('po', (i) => { const was = e.st[i].ed; keep(); e.st[i].ed = was ? 0 : 1; d(was ? `[data-po="${i}"]` : '#own'); }); on('ps', (i) => { keep(); d(`[data-po="${i}"]`); }); if (f) $(f)?.focus(); save(); };
+  const on = (k, f) => $$(`[data-${k}]`).forEach((b) => { b.onclick = () => f(+b.dataset[k]); });
+  // Вписане не губиться, хоч би яку кнопку натиснули
+  const keep = () => { const x = e.st.find((q) => q.ed), v = $('#own')?.value.trim(); if (!x) return; delete x.ed; if (v) { x.own = v; x.lock = 1; } else if (x.own) { delete x.own; x.lock = 0; } save(); };
+  V.innerHTML = X.page('Програма вечора', `<ul class="list p-prog" id="pl"></ul><div class="row"><button id="mix">Перемішати решту</button><button class="big" id="inv">Запросити на побачення</button></div>`, 'date', ' '); off = keep; d();
+  $('#mix').onclick = () => { keep(); if (e.st.every((x) => x.lock)) { d(); return say('Усі кроки під замком'); } e.st = e.st.map((x) => x.lock ? x : fresh(x.p, x.i)); d(); }; $('#inv').onclick = () => { keep(); e.k = 0; to('invite'); };
+},
+invite() {
+  const e = E(), n = e.st.length, g = S.g;
+  V.innerHTML = X.page('Запрошення', `${view(0, n)}<div class="paper p-tick"><h2>${g ? 'Тебе запрошують на побачення' : 'Запрошую на побачення'}</h2><p>${e.c === 'a' ? 'Сьогодні, коли матимеш хвилину' : 'Сьогодні ввечері, на цьому самому місці'}</p><ol>${e.st.map((x) => `<li>${ACT[x.p].n}: ${x.own ? 'наш задум' : '…'}</li>`).join('')}</ol><p class="p-sm">Програма лишається сюрпризом. Видно лише, що вона є.</p></div>${g ? '<button class="big" id="st">Почати побачення</button>' : `${navigator.share ? '<button class="big" id="shr">Надіслати запрошення</button>' : ''}<div class="row"><button ${navigator.share ? '' : 'class="big"'} id="pcp">Скопіювати посилання</button><button id="st">Почати побачення</button></div>`}${g ? '' : '<p class="note">Пара відкриє посилання й матиме на екрані ту саму програму. Усе написане зберігається в самому посиланні, ми його не бачимо. Прочитати зможе кожен, хто має посилання.</p>'}`, 'date');
+  $('#st').onclick = () => { e.k = 0; to('go'); }; if (g) return;
+  const own = !window.SINGLE && top === self && /^https?:$/.test(location.protocol), link = () => (own ? Route.url('date') : SITE + SLUG.date + '/') + '#z=' + pack(e), sent = () => { e.sent = 1; save(); };
+  $('#pcp').onclick = (b) => { X.copy(link(), b.currentTarget); sent(); }; if ($('#shr')) $('#shr').onclick = () => { navigator.share({ title: 'Запрошую на побачення', url: link() }).then(sent, (x) => { if (x?.name !== 'AbortError') { X.copy(link(), $('#pcp')); sent(); } }); };
+},
+go() {
+  const e = E(), n = e.st.length, x = e.st[e.k = Math.min(e.k, n - 1)], t = text(x, S.g), clk = (s) => `<div class="p-clk" role="timer">${s}</div>`, mm = (s) => s > 59 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : s;
+  V.innerHTML = X.page('Побачення', `${view(e.k, n)}<div class="paper p-act"><small>${ACT[x.p].n}. ${ACT[x.p].d}</small><h2>${esc(t.a)}</h2><p class="p-tx">${esc(t.b)}</p>${t.q ? `<ol>${t.q.map((q) => `<li>${q}</li>`).join('')}</ol>` : ''}${t.w && !t.q ? '<div id="wd"></div>' : ''}</div><div class="row"><button id="sw">Щось інше</button><button class="big" id="nx">${e.k < n - 1 ? 'Далі' : 'Засвітити останню лампочку'}</button></div>${S.g || e.sent ? '<p class="note">Хочете «Щось інше»? Натисніть обоє, і новий крок теж буде однаковий.</p>' : ''}`, 'date');
+  $('#nx').onclick = () => { if (!x.own) store.set('pairU', [x.p + '-' + x.i, ...store.get('pairU', [])].slice(0, 40)); if (e.k < n - 1) { e.k++; to('go'); } else to('end'); }; $('#sw').onclick = () => { e.st[e.k] = swap(x, e); to('go'); };
+  const w = $('#wd'); let iv = 0; off = () => clearInterval(iv); if (!w) return; const btn = (s, f) => { w.innerHTML = `<button>${s}</button>`; w.firstChild.onclick = f; };
+  if (t.w === 'half') return btn('Відкрити загадки', () => { S.from = 1; S.code = newCode(1, rng(x.s)); S.side = S.g ? 1 : 0; S.gi = S.g || e.sent ? 0 : -1; to('play'); });
+  if (t.w === 'sync') return btn('Спільний відлік', () => { let a = 0; w.innerHTML = clk('') + '<p class="p-sm">Обидва телефони чекають на початок тієї самої хвилини, тож відлік збігається сам.</p>'; const f = () => { const s = 60 - new Date().getSeconds(), c = w.firstChild; if (a && s > a) { clearInterval(iv); c.textContent = 'Бажання загадано'; return; } a = s; c.textContent = s; }; f(); iv = setInterval(f, 250); });
+  btn(`Запустити ${mm(+t.w)}`, () => { const z = Date.now() + t.w * 1000; w.innerHTML = clk(mm(+t.w)); iv = setInterval(() => { const q = Math.max(0, Math.ceil((z - Date.now()) / 1000)); w.firstChild.textContent = q ? mm(q) : 'Час!'; if (!q) clearInterval(iv); }, 250); });
+},
+end() {
+  const e = E(); V.innerHTML = X.page('Побачення', `${view(1, 1)}<div class="paper p-act"><h2>Гірлянда засвітилася</h2><p class="p-tx">${e.st.map((x) => esc(text(x).a)).join(', ')}. Такого вечора більше ні в кого не було.</p><p class="p-sm">Пройдені завдання телефон запам’ятав, наступного разу випадуть інші.</p></div><button class="big" id="nw">Ще одне побачення</button>`, 'date');
+  $('#nw').onclick = () => { if (S.g) { S.g = 0; S.G = null; } else S.E = null; to('date', -1); };
+},
+half() {
+  V.innerHTML = X.page('Дві половинки', `${view(3, 6)}<div class="p-two">${set('Почати нову гру', chips('plvl', LVL, S.lvl) + '<p>Отримаєш код із трьох слів. Назви його парі, і гра почнеться в обох.</p><button class="big" id="nw">Отримати код</button>')}${set('Мені назвали код', '<label class="p-lb">Три слова<input type="text" id="cd" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="кіт сніг мед"></label><button id="jn">Приєднатися</button>')}</div>`, 'apart', 'У кожного на екрані лише половина загадки. П’ять видів загадок, понад 29 тисяч різних ігор. Потрібен лише голос.');
+  X.press('plvl', (x) => { S.lvl = +x; save(); }); $('#nw').onclick = () => { S.code = newCode(S.lvl); S.gi = -1; S.side = S.from = 0; to('play'); };
+  const join = () => { const c = readCode($('#cd').value); if (!c) return no($('#jn'), 'Потрібні три слова з коду, у тому самому порядку'); S.code = c; S.gi = S.from = 0; S.side = 1; to('play'); }; $('#jn').onclick = join; $('#cd').onkeydown = (e) => { if (e.key === 'Enter') join(); };
+},
+play() {
+  const G = gameOf(S.code), i = S.gi, back = root === 'date' ? 'date' : 'half';
+  if (i < 0) { V.innerHTML = X.page('Дві половинки', `${view(2, 6)}<div class="paper p-act"><p>Назви парі ці три слова</p><p class="p-code">${S.code}</p><p class="p-sm">Їх треба вписати на сторінці «Дві половинки», у полі «Мені назвали код».</p></div><button class="big" id="ok">Почати</button>`, back); $('#ok').onclick = () => { S.gi = 0; to('play'); }; return; }
+  const fin = i >= 3, p = G.P[i], W = G.phrase.split(' '), h = i % 2 === S.side;
+  V.innerHTML = X.page('Дві половинки', `<div class="p-dots" role="img" aria-label="${fin ? 'Фінал' : `Загадка ${i + 1} з 3`}">${[0, 1, 2, 3].map((k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div><div class="paper p-ph"><h2>${fin ? 'Спільна фраза' : p.name}</h2><p>${fin ? 'У тебе половина слів. Читайте по черзі, слово за словом.' : h ? p.tipH : p.tipE}</p><div id="pz"></div></div><button id="nx" class="${fin ? 'big' : 'p-next'}">${fin ? (S.from ? 'Повернутися на побачення' : 'Нова гра') : 'Наступна загадка'}</button><p class="note">Код: ${S.code}</p>`, back);
+  if (fin) { $('#pz').innerHTML = `<p class="p-half">${W.map((w, k) => k % 2 === S.side ? esc(w) : `<u style="width:${Math.max(1.6, w.length * .55)}em"></u>`).join(' ')}</p>`; $('#nx').onclick = () => up('play'); return; }
+  let done = 0, t = 0; off = () => clearTimeout(t); $('#nx').onclick = () => { S.gi++; to('play'); };
+  const ok = () => { if (done) return; done = 1; t = setTimeout(() => { $('#pz').innerHTML = '<p class="p-won" role="status">Вийшло!</p>'; const b = $('#nx'); b.className = 'big'; b.textContent = i < 2 ? 'Далі, міняємося ролями' : 'До спільної фрази'; b.focus({ preventScroll: true }); }, 350); };
+  h ? p.hands($('#pz'), ok, no) : p.eyes($('#pz'));
+}
+};
+// Новий крок: спершу те, чого ще не було на минулих побаченнях
+const fresh = (p, not) => { const U = store.get('pairU', []), all = pool(p, S.E), a = all.filter((i) => i !== not), b = a.filter((i) => !U.includes(p + '-' + i)); return { p, i: X.pick(b.length ? b : a), s: Math.floor(Math.random() * 1e9), lock: 0 }; };
+const start = (r) => (x) => { X = x; ({ V, $, $$ } = X); load(); root = r; X.live(() => { off(); off = () => {}; shown = ''; document.getElementById('p-say')?.remove(); });
+  const z = r === 'date' && Route.gift(); if (!z) return paint(r, 0);
+  const e = unpack(z); if (!e) { paint(r, 0); return say('Посилання неповне. Попроси надіслати його ще раз'); }
+  if (!S.E) { S.me = e.b; S.you = e.a; } S.G = e; S.g = 1; save(); Route.level(['date', 'invite']); paint('invite', 0); };
+
+return { WHO, ART, scene, gameOf, readCode, newCode, lvlOf, ACT, pool, count, swap, text, pack, unpack, flake, CODE,
+  pages: { date: start('date'), half: start('half') }, home: () => { load(); return scene(S.me, S.you, 4, 6); },
+  // «Назад» і «вперед» у браузері, а також перезавантаження посеред вечора
+  step(lv) { const v = lv && lv[0] === root && VIEW[lv[1]] ? lv[1] : root; if (v === shown) return; if ((v !== root && v !== 'play' && !E()) || (v === 'play' && !readCode(S.code))) return; paint(v, v === root ? -1 : 1); } };
+})();
+if (typeof module !== 'undefined') module.exports = PARA;
+</script>
 <script>// Текст сторінки «Приватність і правила». Міняєш, що сайт збирає, спершу онови цей текст і дату.
 // Рядок це абзац, масив це список. **жирне**, [слова](адреса). STAT: місце перемикача статистики, його малює stats.js
 const PRIVACY = { date: 'Оновлено 28 грудня 2026 року.', parts: [
@@ -2084,11 +2457,12 @@ const img = (n) => `<img alt="" src="${n.includes('.') ? n : APP.uri(n)}">`, ic 
 const NAV = [['home', 'Головна', '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>'], ['games', 'Дім ігор', '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01"/>'], ['party', 'Свято', '<path d="M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v7M8 21h8"/>'], ['useful', 'Корисне', '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z"/>'], ['take', 'З собою', '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>']];
 const HOUSES = [['company', 'Для компанії', [['fox', 'Хто тут шпигун?', 'Від 3 гравців', 'spy'], ['goose', 'Поясни слово', 'Від 4 гравців', 'alias'], ['bear', 'Питання до столу', 'Для розмови', 'talk'], ['dog', 'Вікторина', 'Командами або самому', 'quiz']]], ['all', 'Для всіх', [['pie', 'Передбачення', 'Печиво із запискою', 'predict'], ['goat', 'Маланка й Василь', '50 звичаїв і жартів', 'malanka'], ['nota', 'Музика онлайн', 'Чотири плейлисти на вечір', 'music']]], ['kids', 'Дітям', [['tree', 'Прикрась ялинку', 'Від 3 років', 'tree'], ['mit', 'Знайди пару', '50 рівнів, від 4 років', 'pairs'], ['hog', 'Дихай з їжачком', 'Щоб заспокоїтися', 'breathe'], ['star', 'Ігри без телефону', '50 ідей', 'nophone']]], ['self', 'Для себе', [['cat', 'Ті самі ігри', '228 рівнів, 17 механік', 'levels'], ['owl', 'Сови на горищі', '50 рівнів', 'owls'], ['gift', 'Засвіти гірлянду', '50 рівнів', 'garland'], ['hare', 'Стежка в снігу', '50 рівнів', 'trail'], ['mouse', 'Вгадай слово', '50 слів', 'word']]]];
 const PARTY = [...(SLUG.hello ? [['hello', 'mapa', 'Привіт, Україно!', 'Надішли листівку на мапу країни й почитай чужі']] : []), ['toasts', 'gift', 'Тости', '50 на всі настрої'], ['cards', 'flowr', 'Листівки', 'Побажання й картинка'], ['carols', 'star', 'Щедрівки', 'Слова великими літерами'], ['bingo', 'cat', 'Бінго ночі', 'Хто перший зловить лінію'], ['films', 'fox', 'Українське кіно', 'За настроєм'], ['dishes', 'korovai', 'Що приготувати', '50 страв, є й без плити']];
-const USEFUL = [['dark', 'owl', 'Вечір без світла', 'Що зробити й чим зайнятися'], ['lamp', 'star', 'Світло', 'Екран-лампа й ліхтарик'], ['sounds', 'note', 'Тихі звуки', 'Камін, вітер, кіт'], ['lots', 'goose', 'Жереб', 'Хто сьогодні миє посуд'], ['apart', 'mouse', 'Разом на відстані', 'Одне слово на двох'], ['thanks', 'dog', 'Подяка захиснику', 'Теплі слова'], ['funds', 'flower', 'Добра справа', 'П’ять фондів, яким можна допомогти']];
+const USEFUL = [['dark', 'owl', 'Вечір без світла', 'Що зробити й чим зайнятися'], ['lamp', 'star', 'Світло', 'Екран-лампа й ліхтарик'], ['sounds', 'note', 'Тихі звуки', 'Камін, вітер, кіт'], ['lots', 'goose', 'Жереб', 'Хто сьогодні миє посуд'], ['apart', 'mouse', 'Для двох', 'Побачення й загадки на відстані'], ['thanks', 'dog', 'Подяка захиснику', 'Теплі слова'], ['funds', 'flower', 'Добра справа', 'П’ять фондів, яким можна допомогти']];
+const PAIRS = [['date', 'bach', 'Побачення', 'Вечір, складений саме для вас'], ['half', 'polo', 'Дві половинки', 'Загадки, які можна розв’язати лише вдвох']];
 const MAPA = () => `<img alt="" src="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 1024 700"><g fill="#8ea5d8" stroke="#8ea5d8" stroke-width="14" transform="translate(0 14)">${UA.map((o) => `<path d="${o.d}"/>`).join('')}</g><g fill="#e6eefc" stroke="#fff" stroke-width="8" stroke-linejoin="round">${UA.map((o) => `<path d="${o.d}"/>`).join('')}</g><path fill="#d99a2b" d="M250 150l12 38 38 12-38 12-12 38-12-38-38-12 38-12zM640 250l12 38 38 12-38 12-12 38-12-38-38-12 38-12zM700 530l10 32 32 10-32 10-10 32-10-32-32-10 32-10z"/></svg>`)}">`;
 // На телефоні плитки «Свято» й «Корисне» стають кольоровими смугами: колір смуги і колір поля під малюнком
 const HUE = [['#84304a', '#f0c4cc'], ['#1f6b61', '#bfe3d8'], ['#33488c', '#c9d8fb'], ['#8a5418', '#f8dba0'], ['#5b4684', '#ddd0f3']];
-const tile = ([id, p, t, d], i) => `<a class="tile ${id === 'hello' ? 'wide' : ''}" ${i >= 0 ? `style="--c:${HUE[i % 5][0]};--s:${HUE[i % 5][1]}"` : ''} ${Route.to(id)}>${Live.card(p)}${p === 'mapa' ? MAPA() : img(p)}<h2>${t}</h2><p>${d}</p></a>`;
+const tile = ([id, p, t, d], i) => `<a class="tile ${id === 'hello' ? 'wide' : ''}" ${i >= 0 ? `style="--c:${HUE[i % 5][0]};--s:${HUE[i % 5][1]}"` : ''} ${Route.to(id)}>${Live.card(p)}${p === 'mapa' ? MAPA() : PARA.ART[p] ? `<img alt="" src="${PARA.ART[p]()}">` : img(p)}<h2>${t}</h2><p>${d}</p></a>`;
 const FOOT = `<footer>© 2026 Dariia Tieriekhova. Бережіть себе! <a ${Route.to('privacy')}>Приватність і правила</a></footer>`;
 const page = (title, body, back, lead = '') => `<div class="page"><div class="top">${back ? `<a ${Route.to(back)} aria-label="Назад">${ic('<path d="M15 5l-7 7 7 7"/>')}</a>` : ''}<h1>${title}</h1>${STEPS[route] || LEARN[route] ? '<button class="help" aria-label="Як грати">?</button>' : ''}</div>${lead ? `<p class="lead">${lead}</p>` : ''}${body}${back ? '' : FOOT}</div>`;
 const chips = (a, on, k) => `<div class="chips">${a.map((x) => `<button type="button" data-${k}="${esc(x)}" aria-pressed="${x === on}">${x}</button>`).join('')}</div>`;
@@ -2200,10 +2574,7 @@ const P = {
     const few = (a) => a.length < 2 && (put(q, 'Потрібно щонайменше двоє'), Fx.a($('#nt2'), [{ transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'none' }], 240), true);
     $('#go').onclick = () => { const a = names(); if (!few(a)) pull(q, `${pick(a)}!`); }; $('#or').onclick = () => { const a = names(); if (!few(a)) pull('Черга', shuf(a).map((x, i) => `${i + 1}. ${x}`).join('  ')); };
   },
-  apart() {
-    V.innerHTML = page('Разом на відстані', `<label class="f">Ваше спільне слово<input type="text" id="w" maxlength="30" autocomplete="off" placeholder="мандаринка"></label><button class="big" id="go">Почати</button><div id="o"></div>`, 'useful', 'Подзвоніть одне одному й уведіть однакове слово. Обоє побачите ті самі десять питань у тому самому порядку.');
-    $('#go').onclick = () => { const w = $('#w').value.trim().toLowerCase(); if (!w) return $('#w').focus(); let h = 7; for (const c of w) h = Math.imul(h, 31) + c.codePointAt(0) | 0; seedRNG(h); const L = shuf(APART, RNG).slice(0, 10); let i = 0; const d = () => { $('#o').innerHTML = `<div class="paper"><p>${i + 1} з 10</p><blockquote>${L[i]}</blockquote></div><div class="row" style="margin-top:10px"><button id="p" ${i ? '' : 'disabled'}>Попереднє</button><button class="big" id="n">${i < 9 ? 'Наступне' : 'Ще раз'}</button></div>`; $('#p').onclick = () => { i--; Fx.deck(() => $('#o .paper'), d, -1); }; $('#n').onclick = () => { i = (i + 1) % 10; Fx.deck(() => $('#o .paper'), d); }; }; d(); };
-  },
+  apart() { V.innerHTML = page('Для двох', `<div class="p-hero">${PARA.home()}</div><div class="grid">${PAIRS.map(tile).join('')}</div>`, 'useful', 'Між двома вікнами може бути багато кілометрів. А може бути гірлянда.'); },
   thanks() { V.innerHTML = page('Подяка захиснику', `<ul class="list">${THANKS.map((t, i) => `<li><p style="font:400 21px/1.3 Kurale,serif">${t}</p><div class="row" style="margin-top:8px"><button data-c="${i}">Скопіювати</button><button data-k="${i}">На листівку</button></div></li>`).join('')}</ul>`, 'useful', 'Скопіюй і надішли або зроби листівку.'); $$('[data-c]').forEach((b) => { b.onclick = () => copy(THANKS[b.dataset.c], b); }); $$('[data-k]').forEach((b) => { b.onclick = () => { preset = THANKS[b.dataset.k]; Route.go('cards'); }; }); },
   funds() { const L = 'tieriekhovadariia-design.github.io/shchedryi-vechir/blahodiini-fondy/'; V.innerHTML = page('Добра справа', `${window.SINGLE ? `<div class="paper"><h2>Звір посилання перед оплатою</h2><p>Цей файл пересилають, і хтось міг його змінити. Справжні адреси фондів є на сайті, набери його адресу вручну або відкрий:</p><a style="overflow-wrap:anywhere;font-weight:600" href="https://${L}" target="_blank" rel="noopener">${L}</a></div>` : ''}<ul class="list">${FUNDS.map(([g, n, d, u]) => `<li><p class="lead" style="font-size:14px">${g}</p><h2>${n}</h2><p>${d}</p><a class="big" style="margin-top:10px;min-height:46px;font-size:16px" href="${u}" target="_blank" rel="noopener">Відкрити сайт фонду</a><p class="lead" style="font-size:14px;margin-top:6px">${new URL(u).host.replace('www.', '')}</p></li>`).join('')}</ul>`, 'useful', 'Потрібен інтернет. Кошти йдуть напряму фондам, ми нічого не збираємо. Перевір адресу в браузері перед оплатою: фонди часто підробляють.'); },
   take() {
@@ -2215,19 +2586,20 @@ const P = {
   privacy() { const b = Route.from; V.innerHTML = page('Приватність і правила', privacyHTML(), b && b !== 'privacy' && own(SLUG, b) ? b : 'home'); }
 };
 let inst = null, preset = ''; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); inst = e; if (Route.at() === 'take') { P.take(); about(); window.Stat?.take(); } });
-const off = [], X = { V, $, $$, page, chips, press, pick, shuf, img, copy, sure, live: (f) => off.push(f), card: (x) => { preset = x; Route.go('cards'); } };
+const off = [], X = { V, $, $$, page, chips, press, pick, shuf, img, copy, sure, about: () => about(), live: (f) => off.push(f), card: (x) => { preset = x; Route.go('cards'); } };
 for (const k in GAMES) P[k] = () => { const play = () => GAMES[k](X); if (Tut.seen(k)) return play(); if (LEARN[k]) return LEARN[k](X, () => { Tut.mark(k); Fx.slide(V, play, 1); }); play(); if (STEPS[k]) { const n = V.firstChild; setTimeout(() => { if (V.firstChild === n) Tut.guide(k, X); }, Fx.still ? 60 : 760); } };
 // «Як грати»: повторити навчання
 V.addEventListener('click', (e) => { if (!e.target.closest('.help')) return; Tut.stop(); store.set('tut-' + route, 0); if (SETS[route]) return APP.open(0, route); Fx.slide(V, () => { while (off.length) off.pop()(); P[route](); }, 1); });
 for (const k in SETS) P[k] = () => P.set(k);
-const PARENT = { ...Object.fromEntries([...Object.keys(GAMES), ...Object.keys(SETS)].map((k) => [k, 'games'])), company: 'games', all: 'games', kids: 'games', self: 'games', ...Object.fromEntries(PARTY.map((x) => [x[0], 'party'])), ...Object.fromEntries(USEFUL.map((x) => [x[0], 'useful'])) };
+for (const k in PARA.pages) P[k] = () => PARA.pages[k](X);
+const PARENT = { ...Object.fromEntries([...Object.keys(GAMES), ...Object.keys(SETS)].map((k) => [k, 'games'])), company: 'games', all: 'games', kids: 'games', self: 'games', ...Object.fromEntries(PARTY.map((x) => [x[0], 'party'])), ...Object.fromEntries([...USEFUL, ...PAIRS].map((x) => [x[0], 'useful'])) };
 // Текст унизу сторінки, назва вкладки й основна адреса. У файлі для Telegram seo.js немає, тому й тексту немає
 const H1 = { games: 'Дім ігор', company: 'Ігри для компанії', all: 'Розваги для всіх', kids: 'Ігри для дітей', self: 'Ігри для себе' }, SEOS = typeof SEO === 'undefined' ? {} : SEO;
 function about() { $('.about')?.remove(); const s = SEOS[route]; if (!s?.text) return; const e = document.createElement('section'), f = $('footer'); e.className = 'about'; e.innerHTML = aboutHTML(s, Route.to); V.append(e); if (f) V.append(f); }
 // Рядок, що гортається вбік: клас more, доки праворуч ще щось є, і less, коли є ліворуч. Вигляд у site.css
 const edges = (e) => { const f = () => { e.classList.toggle('more', e.scrollLeft + e.clientWidth < e.scrollWidth - 4); e.classList.toggle('less', e.scrollLeft > 4); }; e.addEventListener('scroll', f, { passive: true }); const ro = new ResizeObserver(() => e.isConnected ? f() : ro.disconnect()); ro.observe(e); f(); };
 function head() { const s = SEOS[route], c = document.querySelector('link[rel=canonical]'); document.title = s ? fullTitle(s) : route === 'home' ? 'Щедрий вечір' : `${$('h1').textContent}, Щедрий вечір`; if (c && s) c.href = new URL(Route.link(route), c.href.slice(0, c.href.indexOf('/shchedryi-vechir/') + 18)).href; window.Stat?.page(route); }
-let ready = false, door = false; const LV = (k) => k === 'home' ? 0 : HOUSES.some((x) => x[0] === k) || NAV.some((x) => x[0] === k) ? 1 : 2, IX = (k) => { const h = HOUSES.findIndex((x) => x[0] === k); return h >= 0 ? 1 + h / 10 : NAV.findIndex((x) => x[0] === k); };
+let ready = false, door = false; const LV = (k) => k === 'home' ? 0 : HOUSES.some((x) => x[0] === k) || NAV.some((x) => x[0] === k) ? 1 : own(PARA.pages, k) ? 3 : 2, IX = (k) => { const h = HOUSES.findIndex((x) => x[0] === k); return h >= 0 ? 1 + h / 10 : NAV.findIndex((x) => x[0] === k); };
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 const houseOf = (k) => HOUSES.find((x) => x[0] === k || x[2].some((g) => g[3] === k))?.[0];
 function go() {
@@ -2245,7 +2617,7 @@ window.showLevels = (k, at) => { if (Route.at() === k) { P.set(k, at); about(); 
 // Звичайні посилання сайту відкриваються без перезавантаження, а Ctrl і середня кнопка, як завжди, у новій вкладці
 document.addEventListener('click', (e) => { const a = e.target.closest?.('a[data-r]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); a.closest('.top') ? Route.up(a.dataset.r) : Route.go(a.dataset.r); });
 // Кроки історії всередині сторінки: рівень закрився, відкрився знову кнопкою «вперед» або після перезавантаження
-const level = (lv) => { if (!lv) return APP.close(); if (own(SETS, lv[0]) && lv[0] === route && lv[1] < SETS[lv[0]].n) APP.start(lv[1], lv[0]); };
+const level = (lv) => { if (own(PARA.pages, route)) return PARA.step(lv); if (!lv) return APP.close(); if (own(SETS, lv[0]) && lv[0] === route && lv[1] < SETS[lv[0]].n) APP.start(lv[1], lv[0]); };
 Route.on(go, level); go(); if (Route.lv) level(Route.lv);
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.SINGLE) navigator.serviceWorker.register('sw.js').then((r) => { document.addEventListener('visibilitychange', () => { if (!document.hidden && navigator.onLine) r.update().catch(() => {}); }); }).catch(() => {}); // сайт з іконки не перезавантажується днями, тому питаємо про нову версію, коли до нього повертаються
 }
