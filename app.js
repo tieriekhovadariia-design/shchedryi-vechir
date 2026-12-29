@@ -6,7 +6,9 @@ const $ = (i) => document.getElementById(i), IDS = LEVELS.map((l) => l.id), cv =
 let cur = -1, set = 'levels', L = null, game = null, scale = 1, last = 0, over = false, joked = false; const D = {};
 try { joked = !!JSON.parse(localStorage.getItem('ti-sami') || '{}').joked; } catch {}
 const done = (k) => D[k] ??= (() => { try { return new Set((JSON.parse(localStorage.getItem(SETS[k].key || 'set-' + k) || '{}').done || []).map((x) => typeof x === 'string' ? IDS.indexOf(x) : x)); } catch { return new Set(); } })();
-const save = (k) => { try { localStorage.setItem(SETS[k].key || 'set-' + k, JSON.stringify({ done: [...done(k)], joked })); } catch {} };
+// До 29.12.2026 у «Тих самих іграх» було 200 рівнів. Нові механіки стали поміж них, тож старі позначки один раз переносимо на нові номери.
+try { const o = JSON.parse(localStorage.getItem('ti-sami') || '{}'); if (o.done?.length && o.v !== 2) { const to = {}; PLAN.forEach((p, i) => { if (p.o !== undefined) to[p.o] = i; }); localStorage.setItem('ti-sami', JSON.stringify({ ...o, v: 2, done: o.done.map((x) => to[typeof x === 'string' ? IDS.indexOf(x) : x]).filter((x) => x !== undefined) })); } } catch {}
+const save = (k) => { try { localStorage.setItem(SETS[k].key || 'set-' + k, JSON.stringify({ done: [...done(k)], joked, v: 2 })); } catch {} };
 const uri = (n) => SPRITES[n].startsWith('data:') ? SPRITES[n] : 'data:image/svg+xml,' + encodeURIComponent(SPRITES[n]);
 // Детальні SVG один раз перетворюємо на готові картинки: так ігри малюють їх швидко
 for (const n in SPRITES) { const i = new Image(); i.onload = () => { const h = 380, v = document.createElement('canvas'); v.height = h; v.width = Math.round(h * i.naturalWidth / i.naturalHeight); v.getContext('2d').drawImage(i, 0, 0, v.width, h); v.complete = true; v.naturalWidth = v.width; v.naturalHeight = h; IMG[n] = v; }; i.src = uri(n); }

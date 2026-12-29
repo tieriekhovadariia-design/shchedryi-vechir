@@ -106,7 +106,7 @@ const wordGame = (i) => (G) => {
 };
 
 const SETS = {
-  levels: { title: 'Ті самі ігри', back: 'self', lead: 'Реклама показує їх щодня, але зіграти не дає. Тут дає.', n: 200, key: 'ti-sami', get: (i) => { const p = PLAN[i], l = LEVELS[p.m]; return { name: l.name, goal: l.goal, yes: l.yes, make: (G) => l.make(G, p.n), seed: 1000 + i }; } },
+  levels: { title: 'Ті самі ігри', back: 'self', lead: 'Реклама показує їх щодня, але зіграти не дає. Тут дає.', n: 228, key: 'ti-sami', get: (i) => { const p = PLAN[i], l = LEVELS[p.m]; return { name: l.name, goal: l.goal, yes: l.yes, make: (G) => l.make(G, p.n), seed: 1000 + (p.o ?? 300 + i) }; } },
   owls: { title: 'Сови на горищі', back: 'self', lead: 'По одній сові в кожному рядку, стовпці й кімнаті. Поруч сови не сидять.', n: 50, get: (i) => ({ name: 'Сови на горищі', goal: '', yes: 'Угу! Усі сови вдома.', make: owlsGame(i) }) },
   garland: { title: 'Засвіти гірлянду', back: 'self', lead: 'Повертай дроти, доки світло від зірки не дійде до кожної лампочки.', n: 50, get: (i) => ({ name: 'Засвіти гірлянду', goal: '', yes: 'Гірлянда сяє вся, до останньої лампочки.', make: netGame(i) }) },
   trail: { title: 'Стежка в снігу', back: 'self', lead: 'Одна лінія від першого числа до останнього, крізь кожну клітинку.', n: 50, get: (i) => ({ name: 'Стежка в снігу', goal: '', yes: 'Стежку прокладено, жодної клітинки не забуто.', make: trailGame(i) }) },
