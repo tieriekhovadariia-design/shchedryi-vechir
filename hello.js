@@ -100,18 +100,27 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
   // ---------- база ----------
   const api = (q, o = {}) => fetch(`${HELLO.url}/rest/v1/hello${q}`, { ...o, headers: { apikey: HELLO.key, ...(HELLO.key.startsWith('eyJ') ? { Authorization: 'Bearer ' + HELLO.key } : {}), ...o.headers }, cache: 'no-store', signal: AbortSignal.timeout?.(12000) });
   const add = (rows) => rows.filter((r) => r.o in IX && !ids.has(r.id)).map((r) => { ids.add(r.id); return { id: r.id, o: IX[r.o], c: r.c || '', t: r.t }; }).filter((g) => !own.delete(key(g)));
-  let fail = 0, part = false, going = false, last = Date.now(), lastWide = last;
+  // Памʼять браузера: at, коли востаннє завантажували все; rows, привітання, як їх віддала база, від найдавнішого. Понад MEM не тримаємо, щоб лишилося місце для ігор: тоді зберігаємо останню тисячу, лише щоб було що показати без мережі
+  const MEM = 10000, FULL = 6 * 3600000, keepAll = () => store.set('hello-last', all.length > MEM ? { at: 0, rows: all.slice(-1000) } : { at, rows: all });
+  const count = (r) => { const n = parseInt((r.headers.get('content-range') || '').split('/')[1], 10); return n >= 0 ? n : -1; };
+  // Довантажуємо лише нові й двісті номерів із запасом. Давніші беремо з памʼяті, якщо в базі їх стільки само: прибране чи показане пізніше привітання змінює лічбу, і тоді завантажуємо все. Виправлений текст лічби не змінює, тому раз на шість годин (FULL) теж беремо все
+  const light = async (mem) => {
+    const age = Date.now() - mem.at, edge = (mem.rows.at(-1)?.id || 0) - 200, past = mem.rows.filter((x) => x.id <= edge); if (!past.length || !(age >= 0 && age < FULL)) return null;
+    try { const [a, b] = await Promise.all([api(`?select=id&id=lte.${edge}`, { method: 'HEAD', headers: { Prefer: 'count=exact' } }), api(`?select=id,o,c,t&order=id.desc&limit=1000&id=gt.${edge}`)]); if (!a.ok || !b.ok || count(a) !== past.length) return null; const rows = await b.json(); return rows.length < 1000 ? [...rows, ...past.reverse()] : null; } catch { return null; }
+  };
+  let all = [], at = 0, fail = 0, part = false, going = false, last = Date.now(), lastWide = last;
   const load = async (first, wide) => {
     if (HELLO.demo) { if (first) { const s = document.createElement('script'); s.src = 'resursy/pryvit/demo.js'; s.onload = () => { if (dead) return; fill(HELLO_DEMO); tell(); }; document.head.append(s); } return; }
     // Минулі привітання видно одразу, ще до відповіді бази
-    const old = first && !L.length ? store.get('hello-last', []) : []; if (old.length) { fill(old); tell(); }
-    const top = Math.max(0, ...ids); let rows = null;
+    let mem = first ? store.get('hello-last', null) : null; if (Array.isArray(mem)) mem = { at: 0, rows: mem }; if (!mem?.rows) mem = { at: 0, rows: [] }; if (first && !L.length && mem.rows.length) { fill(mem.rows); tell(); }
+    const top = ids.size ? [...ids].reduce((a, b) => Math.max(a, b)) : 0; let rows = first ? await light(mem) : null; const quick = !!rows; if (quick) { total = rows.length; part = false; }
     // Зазвичай питаємо лише про новіші за останнє. Зрідка (wide) беремо із запасом у сто номерів: привітання, яке чекало на перевірку, може зʼявитися пізніше за новіші
-    try { const r = await api(`?select=id,o,c,t&order=id.desc&limit=1000${first ? '' : `&id=gt.${wide ? Math.max(0, top - 100) : top}`}`, first ? { headers: { Prefer: 'count=exact' } } : {}); if (r.ok) { rows = await r.json(); total = first ? +(r.headers.get('content-range') || '').split('/')[1] || 0 : total + rows.filter((x) => !ids.has(x.id)).length; } } catch {}
+    if (!quick) try { const r = await api(`?select=id,o,c,t&order=id.desc&limit=1000${first ? '' : `&id=gt.${wide ? Math.max(0, top - 100) : top}`}`, first ? { headers: { Prefer: 'count=exact' } } : {}); if (r.ok) { rows = await r.json(); total = first ? Math.max(0, count(r)) : total + rows.filter((x) => !ids.has(x.id)).length; } } catch {}
     // База віддає щонайбільше тисячу рядків за раз, тож давніші добираємо частинами. Не добрали через збій (part): наступного разу почнемо спочатку
-    if (first) { part = !rows; while (rows && rows.length && rows.length < total && !dead) { let p = null; try { const r = await api(`?select=id,o,c,t&order=id.desc&limit=1000&id=lt.${rows.at(-1).id}`); if (r.ok) p = await r.json(); } catch {} if (!p) { part = true; break; } if (!p.length) break; rows.push(...p); } }
+    if (first && !quick) { part = !rows; while (rows && rows.length && rows.length < total && !dead) { let p = null; try { const r = await api(`?select=id,o,c,t&order=id.desc&limit=1000&id=lt.${rows.at(-1).id}`); if (r.ok) p = await r.json(); } catch {} if (!p) { part = true; break; } if (!p.length) break; rows.push(...p); } }
     fail = rows && !part ? 0 : Math.min(fail + 1, 4); if (dead) return; if (first && !rows) return tell(L.length ? 'Немає зв’язку. Показуємо привітання, збережені минулого разу.' : 'Щоб побачити привітання, потрібен інтернет.'); if (!rows) return;
-    rows.reverse(); if (first || !L.length) { store.set('hello-last', rows.slice(-1000)); fill(rows); return tell(); }
+    rows.reverse(); if (first) { all = rows; at = quick ? mem.at : part ? 0 : Date.now(); if (!part || all.length > mem.rows.length) keepAll(); fill(rows); return tell(); }
+    const fresh = rows.filter((x) => !ids.has(x.id)); if (fresh.length) { all = [...all, ...fresh].sort((a, b) => a.id - b.id); keepAll(); }
     const G = add(rows); G.forEach(put);
   };
 
