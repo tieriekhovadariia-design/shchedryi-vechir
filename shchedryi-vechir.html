@@ -2187,14 +2187,15 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
   // ---------- база ----------
   const api = (q, o = {}) => fetch(`${HELLO.url}/rest/v1/hello${q}`, { ...o, headers: { apikey: HELLO.key, ...(HELLO.key.startsWith('eyJ') ? { Authorization: 'Bearer ' + HELLO.key } : {}), ...o.headers }, cache: 'no-store', signal: AbortSignal.timeout?.(12000) });
   const add = (rows) => rows.filter((r) => r.o in IX && !ids.has(r.id)).map((r) => { ids.add(r.id); return { id: r.id, o: IX[r.o], c: r.c || '', t: r.t }; }).filter((g) => !own.delete(key(g)));
-  const load = async (first) => {
+  let fail = 0, last = Date.now(), lastWide = last;
+  const load = async (first, wide) => {
     if (HELLO.demo) { if (first) { const s = document.createElement('script'); s.src = 'resursy/pryvit/demo.js'; s.onload = () => { if (dead) return; fill(HELLO_DEMO); tell(); }; document.head.append(s); } return; }
     // Минулі привітання видно одразу, ще до відповіді бази
     const old = first ? store.get('hello-last', []) : []; if (old.length) { fill(old); tell(); }
     const top = Math.max(0, ...ids); let rows = null;
-    // Беремо із запасом у сто номерів: привітання, яке чекало на перевірку, може зʼявитися пізніше за новіші
-    try { const r = await api(`?select=id,o,c,t&order=id.desc&limit=1000${first ? '' : `&id=gt.${Math.max(0, top - 100)}`}`, first ? { headers: { Prefer: 'count=exact' } } : {}); if (r.ok) { rows = await r.json(); total = first ? +(r.headers.get('content-range') || '').split('/')[1] || 0 : total + rows.filter((x) => !ids.has(x.id)).length; } } catch {}
-    if (dead) return; if (first && !rows) return tell(L.length ? 'Немає зв’язку. Показуємо привітання, збережені минулого разу.' : 'Щоб побачити привітання, потрібен інтернет.'); if (!rows) return;
+    // Зазвичай питаємо лише про новіші за останнє. Зрідка (wide) беремо із запасом у сто номерів: привітання, яке чекало на перевірку, може зʼявитися пізніше за новіші
+    try { const r = await api(`?select=id,o,c,t&order=id.desc&limit=1000${first ? '' : `&id=gt.${wide ? Math.max(0, top - 100) : top}`}`, first ? { headers: { Prefer: 'count=exact' } } : {}); if (r.ok) { rows = await r.json(); total = first ? +(r.headers.get('content-range') || '').split('/')[1] || 0 : total + rows.filter((x) => !ids.has(x.id)).length; } } catch {}
+    fail = rows ? 0 : Math.min(fail + 1, 4); if (dead) return; if (first && !rows) return tell(L.length ? 'Немає зв’язку. Показуємо привітання, збережені минулого разу.' : 'Щоб побачити привітання, потрібен інтернет.'); if (!rows) return;
     rows.reverse(); if (first || !L.length) { store.set('hello-last', rows); fill(rows); return tell(); }
     const G = add(rows); G.forEach(put);
   };
@@ -2220,9 +2221,9 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
   };
   back.onclick = write; $$('.h-ob').forEach((p) => { p.onclick = () => list(+p.dataset.o); p.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onclick(); } }; });
   $('#hz').onclick = (e) => { const s = e.target.closest('[data-s]'); if (!s) return; const [o, i] = s.dataset.s.split(',').map(Number), z = Zs[o][i]; z.t ? list(o, town(z.G[0])) : show(z.G[0]); }; const wide = matchMedia('(min-width:800px)'); wide.addEventListener('change', redraw); live(() => wide.removeEventListener('change', redraw));
-  // Живе оновлення: щопівхвилини й одразу, коли людина повертається на вкладку
-  const pull = () => { if (!document.hidden && navigator.onLine) load(false); };
-  heads(); load(true); poll = setInterval(pull, 30000); document.addEventListener('visibilitychange', pull); live(() => { dead = true; clearTimeout(timer); clearInterval(poll); document.removeEventListener('visibilitychange', pull); });
+  // Живе оновлення: щохвилини й коли людина повертається на вкладку, але не частіше ніж раз на 45 секунд. Із запасом раз на 5 хвилин. Якщо база не відповідає, питаємо дедалі рідше, до 12 хвилин
+  const pull = () => { const t = Date.now(); if (document.hidden || !navigator.onLine || t - last < 45000 * 2 ** fail) return; const wide = t - lastWide > 285000; last = t; if (wide) lastWide = t; load(false, wide); };
+  heads(); load(true); poll = setInterval(pull, 60000); document.addEventListener('visibilitychange', pull); live(() => { dead = true; clearTimeout(timer); clearInterval(poll); document.removeEventListener('visibilitychange', pull); });
 };
 </script>
 <script>// Контент розділу «Для двох». Теми лише побутові, теплі й веселі.
