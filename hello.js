@@ -31,8 +31,9 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
   const TALL = 'not all and (min-aspect-ratio:1/1) and (min-width:800px)';
   const more = () => $('#hfa').append(...rest.splice(0, 30).map((g) => row(g)));
   const heads = () => {
-    const n = cnt.filter(Boolean).length, q = UA.map((o, i) => i).filter((i) => !cnt[i]).sort((a, b) => mix(a + 1) - mix(b + 1)).slice(0, 4), last = $('#hfn li')?.g;
-    $('#hfs').textContent = !n ? 'Тут зʼявляться привітання з усієї країни' : n === UA.length ? 'Озвалася вся Україна' : `Уже пишуть із ${n} ${n % 10 === 1 && n !== 11 ? 'області' : 'областей'}`; $('#hfl').textContent = last ? last.t : $('#hfs').textContent;
+    // Рахуємо 25: 24 області й Крим. Київ на мапі окремо, але в лічбі він разом із Київщиною
+    const reg = UA.map((o, i) => i).filter((i) => UA[i].id !== 'kyiv-city'), has = (i) => cnt[i] || (UA[i].id === 'kyiv' && cnt[IX['kyiv-city']]), n = reg.filter(has).length, q = reg.filter((i) => !has(i)).sort((a, b) => mix(a + 1) - mix(b + 1)).slice(0, 4), last = $('#hfn li')?.g;
+    $('#hfs').textContent = !n ? 'Тут зʼявляться привітання з усієї країни' : n === reg.length ? 'Озвалася вся Україна' : `Уже пишуть із ${n} ${n % 10 === 1 && n !== 11 ? 'області' : 'областей'}`; $('#hfl').textContent = last ? last.t : $('#hfs').textContent;
     $('#hfq').innerHTML = q.length ? `<h3>Звідси ще чекаємо</h3><div>${q.map((i) => `<button type="button" data-q="${i}">${UA[i].n}</button>`).join('')}</div>` : ''; $$('#hfr h3').forEach((h) => { h.hidden = !h.nextElementSibling.children.length; });
   };
   const feedAll = () => { const G = L.slice().reverse(); rest = G.slice(NEW).sort((a, b) => mix(a.id) - mix(b.id)); $('#hfn').replaceChildren(...G.slice(0, NEW).map((g) => row(g))); $('#hfa').replaceChildren(); more(); heads(); };
