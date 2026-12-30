@@ -259,7 +259,8 @@ body{flex-direction:column}
 .guest,.drape{position:absolute;pointer-events:none;z-index:1}.guest{clip-path:inset(-60% -30% 0)}.guest img{position:absolute;left:50%;top:0;translate:-50% 0;transform-origin:50% 90%}.guest img+img{scale:-1 1;left:80%;top:auto;bottom:4%;height:50%;transform-origin:50% 100%}
 .drape{overflow:hidden;border-radius:34% 34% 0 0/30% 30% 0 0}.drape i{position:absolute;inset:0 50% 0 0;transform-origin:0 0;border-right:1.5px solid #c22f45;background:repeating-linear-gradient(90deg,rgba(190,120,96,.34) 0,rgba(255,255,255,.2) 9%,rgba(190,120,96,.1) 20%),#fbeedd}.drape i+i{inset:0 0 0 50%;transform-origin:100% 0;border:0;border-left:1.5px solid #c22f45}
 /* Скло: дрібниці. Обраний розділ у нижньому меню на підкладці; прикраси й звірята лежать на білому, обрана на жовтому */
-@media not all and (min-aspect-ratio:1/1) and (min-width:800px){#nav a[aria-current] svg{box-sizing:content-box;padding:2px 13px;margin:-2px 0;border-radius:14px;background:var(--np)}}
+/* Дах будиночка виступає над меню. Без власного шару його накривали плитки сторінки */
+@media not all and (min-aspect-ratio:1/1) and (min-width:800px){#nav{position:relative;z-index:4}#nav a[aria-current] svg{box-sizing:content-box;padding:2px 13px;margin:-2px 0;border-radius:14px;background:var(--np)}}
 .scroll button{background:#fff}.scroll [aria-pressed=true]{background:var(--gold)}
 
 @media (min-aspect-ratio:1/1) and (min-width:800px){#yard{flex:0 0 auto;height:min(620*var(--u),100dvh - var(--hd) - 215*var(--u));max-height:none}}
