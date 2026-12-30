@@ -4,8 +4,8 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
   const LIM = 140, HINT = ['Україно, з Новим роком! Бажаю тобі ', 'Привіт усім із мого рідного міста! Хай ', 'Вітаю кожного, хто це читає. Нехай у вашому домі ', 'Обіймаю всіх, хто зараз ', 'Мої любі земляки, хай наступний рік ', 'Бажаю кожній родині '];
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), form = (n, a, b) => { const x = n % 10, y = n % 100; return x > 0 && x < 5 && (y < 11 || y > 14) ? a : b; };
   const IX = Object.fromEntries(UA.map((o, i) => [o.id, i])), from = (g) => !g.c || g.c === UA[g.o].n ? UA[g.o].n : `${g.c}, ${UA[g.o].n}`;
-  let dead = false, timer = 0, poll = 0, card = null, mine = null, total = 0, L = [], fresh = [], draft = store.get('hello-draft', { t: '', o: '', c: '' }); const ids = new Set();
-  V.innerHTML = page('Привіт, Україно!', `<p class="lead" id="hs" role="status">Збираємо привітання…</p><div id="hw"><div id="hm"><svg viewBox="-6 -10 1012 690" role="group" aria-label="Мапа України"><g id="hl"></g><g class="h-deco" id="hd"></g><g id="hz"></g></svg></div></div><button class="big" id="ha">Написати привітання</button><dialog id="hg"></dialog>`, 'party');
+  let dead = false, timer = 0, poll = 0, card = null, mine = null, total = 0, L = [], fresh = [], draft = store.get('hello-draft', { t: '', o: '', c: '' }); const ids = new Set(), own = new Set(), key = (g) => g.o + '|' + g.t; // own: свої листівки, яких база ще не віддала
+  V.innerHTML = page('Привіт, Україно!', `<p class="lead" id="hs" role="status">Збираємо привітання…</p><div id="hw"><div id="hm"><svg viewBox="-6 -10 1012 690" role="group" aria-label="Мапа України"><g id="hl"></g><g class="h-deco" id="hd"></g><g id="hz"></g></svg></div></div><button class="big" id="ha">Написати привітання</button><aside id="hf" aria-labelledby="hft"><div class="f-top"><h2 id="hft">Вісті з мапи</h2><p id="hfs"></p><p id="hfl"></p><button type="button" id="hfo" aria-expanded="false" aria-controls="hfb">Почитати</button></div><div id="hfb"><div id="hfr" tabindex="0" role="region" aria-label="Стрічка привітань"><h3>Щойно прилетіли</h3><ul id="hfn"></ul><h3>Усі привітання</h3><ul id="hfa"></ul></div><button type="button" id="hfu" hidden>Є нові привітання</button><div id="hfq"></div></div></aside><dialog id="hg"></dialog>`, 'party');
   $('.page').classList.add('hello'); const map = $('#hm svg'), dlg = $('#hg'), box = $('#hm');
 
   // ---------- мапа ----------
@@ -19,10 +19,29 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
   // Зірочок не більше, ніж місць в області; решта привітань є у списку
   const seat = (g) => { const n = cnt[g.o]; g.p = SP[g.o][n % SP[g.o].length]; g.k = (n + g.o) % 3 === 0; g.full = n >= SP[g.o].length; };
   const place = (g, isNew) => { seat(g); cnt[g.o]++; L.push(g); return !g.full || g === mine ? star(g, isNew) : ''; };
-  const put = (g) => { $('#hz').insertAdjacentHTML('beforeend', place(g, true)); tell(); };
+  const put = (g) => { $('#hz').insertAdjacentHTML('beforeend', place(g, true)); tell(); feedNew(g); };
   // Уже опубліковані привітання стають на мапу всі разом і без анімації, листівками показуємо лише кілька найновіших
-  const fill = (rows) => { ids.clear(); L = []; cnt.fill(0); mine = null; const G = add(rows), m = store.get('hello-mine', null); if (m && m.o in IX && !G.some((g) => g.o === IX[m.o] && g.t === m.t)) G.push(mine = { ...m, o: IX[m.o] }); $('#hz').innerHTML = G.map((g) => place(g)).join(''); fresh = G.filter((g) => g !== mine).slice(-6); if (!card) run(900); };
+  const fill = (rows) => { ids.clear(); own.clear(); L = []; cnt.fill(0); mine = null; const G = add(rows), m = store.get('hello-mine', null); if (m && m.o in IX && !G.some((g) => g.o === IX[m.o] && g.t === m.t)) { G.push(mine = { ...m, o: IX[m.o] }); own.add(key(mine)); } $('#hz').innerHTML = G.map((g) => place(g)).join(''); feedAll(); fresh = G.filter((g) => g !== mine).slice(-6); if (!card) run(900); };
   const tell = (t) => { const n = Math.max(total, L.length); $('#hs').textContent = t || (n ? `Уже ${n} ${form(n, 'привітання', 'привітань')} з усієї країни. Торкнися зірочки або області.` : 'Тут іще тихо. Напиши перше привітання!'); };
+
+  // ---------- «Вісті з мапи»: стрічка праворуч від мапи, на телефоні згорнута під кнопкою ----------
+  // Угорі найновіші, нижче решта впереміш. Порядок випадковий, але сталий, доки сторінка відкрита: стрічка не стрибає під час читання
+  const NEW = 3, NEWMAX = 6, seed = Math.floor(Math.random() * 1e9), mix = (n) => rnd(seed ^ Math.imul(n, 2654435761))(), feed = $('#hf'), roll = $('#hfr'), up = $('#hfu'); let rest = [];
+  const row = (g, isNew) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = isNew ? 'new' : ''; b.innerHTML = `<svg viewBox="-7 -7 14 14" aria-hidden="true" class="${g.k ? 'b' : ''}"><path d="M0-6.500L1.500-1.700 5-5 1.900-1.300 6.500 0 1.900 1.300 5 5 1.500 1.700 0 6.500-1.500 1.700-5 5-1.900 1.300-6.500 0-1.900-1.300-5-5-1.500-1.700z"/></svg><b>${esc(g.t)}</b><span>${esc(from(g))}${g === mine ? ', твоя листівка' : ''}</span>`; b.onclick = () => { if (matchMedia(TALL).matches) box.scrollIntoView({ block: 'center' }); show(g, 9000, () => run()); }; li.g = g; li.append(b); return li; };
+  const TALL = 'not all and (min-aspect-ratio:1/1) and (min-width:800px)';
+  const more = () => $('#hfa').append(...rest.splice(0, 30).map((g) => row(g)));
+  const heads = () => {
+    const n = cnt.filter(Boolean).length, q = UA.map((o, i) => i).filter((i) => !cnt[i]).sort((a, b) => mix(a + 1) - mix(b + 1)).slice(0, 4), last = $('#hfn li')?.g;
+    $('#hfs').textContent = !n ? 'Тут зʼявляться привітання з усієї країни' : n === UA.length ? 'Озвалася вся Україна' : `Уже пишуть із ${n} ${n % 10 === 1 && n !== 11 ? 'області' : 'областей'}`; $('#hfl').textContent = last ? last.t : $('#hfs').textContent;
+    $('#hfq').innerHTML = q.length ? `<h3>Звідси ще чекаємо</h3><div>${q.map((i) => `<button type="button" data-q="${i}">${UA[i].n}</button>`).join('')}</div>` : ''; $$('#hfr h3').forEach((h) => { h.hidden = !h.nextElementSibling.children.length; });
+  };
+  const feedAll = () => { const G = L.slice().reverse(); rest = G.slice(NEW).sort((a, b) => mix(a.id) - mix(b.id)); $('#hfn').replaceChildren(...G.slice(0, NEW).map((g) => row(g))); $('#hfa').replaceChildren(); more(); heads(); };
+  // Нове привітання стає першим. Якщо людина читає нижче, стрічку не чіпаємо, лише показуємо кнопку
+  const feedNew = (g) => { const n = $('#hfn'), far = roll.scrollTop > 40, h = roll.scrollHeight, y = roll.scrollTop; n.prepend(row(g, true)); while (n.children.length > NEWMAX) { rest.splice(Math.floor(Math.random() * (rest.length + 1)), 0, n.lastChild.g); n.lastChild.remove(); } heads(); if (far) { roll.scrollTop = y + roll.scrollHeight - h; up.hidden = g === mine; } };
+  roll.onscroll = () => { if (roll.scrollTop < 40) up.hidden = true; if (rest.length && roll.scrollTop + roll.clientHeight > roll.scrollHeight - 300) more(); };
+  up.onclick = () => { up.hidden = true; roll.scrollTo({ top: 0, behavior: Fx.still ? 'auto' : 'smooth' }); roll.focus({ preventScroll: true }); };
+  $('#hfo').onclick = (e) => { const on = feed.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', on); e.currentTarget.textContent = on ? 'Згорнути' : 'Почитати'; if (on) feed.scrollIntoView({ block: 'nearest', behavior: Fx.still ? 'auto' : 'smooth' }); };
+  $('#hfq').onclick = (e) => { const b = e.target.closest('[data-q]'); if (b) { draft.o = UA[b.dataset.q].id; draft.c = ''; write(); } };
 
   // ---------- листівки: зʼявилася, побула, лишила зірочку ----------
   const drop = () => { card?.remove(); card = null; $$('.h-ob.on').forEach((e) => e.classList.remove('on')); };
@@ -36,15 +55,16 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
 
   // ---------- база ----------
   const api = (q, o = {}) => fetch(`${HELLO.url}/rest/v1/hello${q}`, { ...o, headers: { apikey: HELLO.key, ...(HELLO.key.startsWith('eyJ') ? { Authorization: 'Bearer ' + HELLO.key } : {}), ...o.headers }, cache: 'no-store', signal: AbortSignal.timeout?.(12000) });
-  const add = (rows) => rows.filter((r) => r.o in IX && !ids.has(r.id)).map((r) => { ids.add(r.id); return { o: IX[r.o], c: r.c || '', t: r.t }; }).filter((g) => !(mine && g.o === mine.o && g.t === mine.t));
+  const add = (rows) => rows.filter((r) => r.o in IX && !ids.has(r.id)).map((r) => { ids.add(r.id); return { id: r.id, o: IX[r.o], c: r.c || '', t: r.t }; }).filter((g) => !own.delete(key(g)));
   const load = async (first) => {
     if (HELLO.demo) { if (first) { const s = document.createElement('script'); s.src = 'resursy/pryvit/demo.js'; s.onload = () => { if (dead) return; fill(HELLO_DEMO); tell(); }; document.head.append(s); } return; }
     // Минулі привітання видно одразу, ще до відповіді бази
     const old = first ? store.get('hello-last', []) : []; if (old.length) { fill(old); tell(); }
     const top = Math.max(0, ...ids); let rows = null;
-    try { const r = await api(`?select=id,o,c,t&order=id.desc&limit=300${first ? '' : `&id=gt.${top}`}`, { headers: { Prefer: 'count=exact' } }); if (r.ok) { rows = await r.json(); const n = +(r.headers.get('content-range') || '').split('/')[1]; total = first ? n || 0 : total + (n || 0); } } catch {}
+    // Беремо із запасом у сто номерів: привітання, яке чекало на перевірку, може зʼявитися пізніше за новіші
+    try { const r = await api(`?select=id,o,c,t&order=id.desc&limit=1000${first ? '' : `&id=gt.${Math.max(0, top - 100)}`}`, first ? { headers: { Prefer: 'count=exact' } } : {}); if (r.ok) { rows = await r.json(); total = first ? +(r.headers.get('content-range') || '').split('/')[1] || 0 : total + rows.filter((x) => !ids.has(x.id)).length; } } catch {}
     if (dead) return; if (first && !rows) return tell(L.length ? 'Немає зв’язку. Показуємо привітання, збережені минулого разу.' : 'Щоб побачити привітання, потрібен інтернет.'); if (!rows) return;
-    rows.reverse(); if (first) { store.set('hello-last', rows); fill(rows); return tell(); }
+    rows.reverse(); if (first || !L.length) { store.set('hello-last', rows); fill(rows); return tell(); }
     const G = add(rows); G.forEach(put); fresh = [...fresh, ...G].slice(-6);
   };
 
@@ -62,11 +82,13 @@ if (SLUG.hello) GAMES.hello = ({ V, $, $$, page, live }) => {
       e.preventDefault(); const v = t.value.trim().replace(/\s+/g, ' '), bad = check(v); if (bad) return er(bad); const b = $('#hq'), row = { o: draft.o, c: draft.c || null, t: v }; b.disabled = true; b.textContent = 'Надсилаємо…'; let st = 0;
       if (HELLO.demo) st = 201; else try { st = (await api('', { method: 'POST', body: JSON.stringify(row), headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' } })).status; } catch {}
       if (dead || !dlg.open) return; if (st !== 201) { b.disabled = false; b.textContent = 'Надіслати листівку'; return er(st === 429 ? 'Сьогодні дуже багато листівок. Текст збережено, спробуй за годину.' : st === 401 || st === 403 ? 'Збір привітань уже завершено. Дякуємо!' : st === 400 ? 'Такий текст надіслати не можна. Спробуй прибрати цифри й посилання.' : 'Немає зв’язку. Текст збережено, спробуй ще раз пізніше.'); }
-      window.Stat?.ev('hello_sent'); store.set('hello-mine', row); draft = { t: '', o: '', c: '' }; store.set('hello-draft', draft); if (mine) { mine = null; $$('.h-st.me').forEach((x) => x.classList.remove('me')); } mine = { o: IX[row.o], c: row.c || '', t: v }; clearTimeout(timer); put(mine); dlg.close(); clearTimeout(timer); tell('Твоя листівка вже на мапі. Решта побачить її приблизно за 15 хвилин або після перевірки.'); show(mine, 9000, () => run(2500));
+      window.Stat?.ev('hello_sent'); store.set('hello-mine', row); draft = { t: '', o: '', c: '' }; store.set('hello-draft', draft); if (mine) { mine = null; $$('.h-st.me').forEach((x) => x.classList.remove('me')); } mine = { o: IX[row.o], c: row.c || '', t: v }; own.add(key(mine)); clearTimeout(timer); put(mine); dlg.close(); clearTimeout(timer); tell('Твоя листівка вже на мапі. Решта побачить її приблизно за 15 хвилин або після перевірки.'); show(mine, 9000, () => run(2500));
     };
     if (!navigator.onLine) er('Зараз немає інтернету. Можна написати, текст збережеться, а надіслати пізніше.'); if (!dlg.open) dlg.showModal(); t.focus();
   };
   back.onclick = write; $$('.h-ob').forEach((p) => { p.onclick = () => list(+p.dataset.o); p.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onclick(); } }; });
   $('#hz').onclick = (e) => { const s = e.target.closest('[data-s]'); if (s) show(L[s.dataset.s], 9000, () => run()); };
-  load(true); poll = setInterval(() => { if (!document.hidden && navigator.onLine) load(false); }, 60000); live(() => { dead = true; clearTimeout(timer); clearInterval(poll); });
+  // Живе оновлення: щопівхвилини й одразу, коли людина повертається на вкладку
+  const pull = () => { if (!document.hidden && navigator.onLine) load(false); };
+  heads(); load(true); poll = setInterval(pull, 30000); document.addEventListener('visibilitychange', pull); live(() => { dead = true; clearTimeout(timer); clearInterval(poll); document.removeEventListener('visibilitychange', pull); });
 };
