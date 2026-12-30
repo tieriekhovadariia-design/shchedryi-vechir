@@ -126,9 +126,9 @@ const Live = (() => {
   const { sin, cos, PI, min, max, abs, random, hypot } = Math, rnd = (a, b) => a + random() * (b - a), sm = (a, b, v) => { v = min(1, max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const busy = () => Fx.still || document.hidden || !$('#game').hidden || $('#tut,dialog[open]');
 
-  /* Картки: нічне віконце зі снігом. Звірята стоять на снігу, зірка, нота й квітка висять, решта лежить */
+  /* Картки: нічне віконце з кучугурою, а сніг падає на тлі сторінки (sky у site.js). Звірята стоять на снігу, зірка, нота й квітка висять, решта лежить */
   const KIND = { star: 'vy', note: 'vy', nota: 'vy', flower: 'vy', flowr: 'vy', gift: 'le', pie: 'le', mit: 'le', korovai: 'le', tree: 'le' };
-  const card = (p) => p === 'mapa' ? '' : `<i class="sn ${KIND[p] || 'zv'}" aria-hidden="true"><i></i><i></i></i>`;
+  const card = (p) => p === 'mapa' ? '' : `<i class="sn ${KIND[p] || 'zv'}" aria-hidden="true"></i>`;
   let who = -1; function step() {
     const L = $$('#view .tile:has(>.sn)').filter((e) => e.firstElementChild.offsetWidth); if (!L.length || L.some((e) => e.matches('.out') || matchMedia('(hover:hover)').matches && e.matches(':hover'))) return;
     const a = L[who = (who + 1 + Math.floor(random() * max(1, L.length - 1))) % L.length]; a.classList.add('out'); setTimeout(() => a.classList.remove('out'), 1900);

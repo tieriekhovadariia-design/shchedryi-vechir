@@ -147,6 +147,8 @@ const edges = (e) => { const f = () => { e.classList.toggle('more', e.scrollLeft
 function head() { const s = SEOS[route], c = document.querySelector('link[rel=canonical]'); document.title = s ? fullTitle(s) : route === 'home' ? 'Щедрий вечір' : `${$('h1').textContent}, Щедрий вечір`; if (c && s) c.href = new URL(Route.link(route), c.href.slice(0, c.href.indexOf('/shchedryi-vechir/') + 18)).href; window.Stat?.page(route); }
 let ready = false, door = false; const LV = (k) => k === 'home' ? 0 : HOUSES.some((x) => x[0] === k) || NAV.some((x) => x[0] === k) ? 1 : own(PARA.pages, k) ? 3 : 2, IX = (k) => { const h = HOUSES.findIndex((x) => x[0] === k); return h >= 0 ? 1 + h / 10 : NAV.findIndex((x) => x[0] === k); };
 const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// Сторінки з картками: сніг падає на тлі, за картками, і не починається наново, коли переходиш між ними
+const sky = () => { const on = !!V.querySelector('.tile'), s = document.getElementById('sky'); if (!on) return s?.remove(); if (s) return; const d = document.createElement('div'); d.id = 'sky'; document.body.prepend(d); Fx.snow(d); };
 const houseOf = (k) => HOUSES.find((x) => x[0] === k || x[2].some((g) => g[3] === k))?.[0];
 function go() {
   const h = Route.at(), k = h !== 'set' && (own(P, h) || own(PARENT, h)) ? h : 'home', root = PARENT[k] || k, was = route, first = !ready; ready = true; route = k;
@@ -154,7 +156,7 @@ function go() {
   const a = tab(was); if (houseOf(k)) store.set('house', houseOf(k)); const b = tab(k), box = $('.shelf'); if (box && a && b) { $$('[data-h]').forEach((q) => q.setAttribute('aria-pressed', q.dataset.h === b)); $('h1').textContent = H1[k]; about(); head(); if (a !== b) Fx.slide(box, () => { box.innerHTML = shelf(b); }, Math.sign(IX(b) - IX(a)), true); return; }
   N.innerHTML = ROPE + LOGO() + NAV.slice(1).map(([id, n, d]) => `<a ${Route.to(id)} ${id === root ? 'aria-current="page"' : ''}>${ic(d)}${n}</a>`).join('');
   document.body.classList.toggle('day', isDay()); document.body.classList.toggle('soft', own(SETS, k));
-  const render = () => { if (route !== k) return; /* поки падав сніг, людина вже пішла далі */ while (off.length) off.pop()(); Tut.stop(); APP.close(); B.hidden = true; V.scrollTop = 0; HOUSES.some((x) => x[0] === k) ? P.games(k) : k === 'cards' ? (P.cards(preset), preset = '') : P[k](); if (!first) { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); } $$('.scroll').forEach(edges); about(); head(); if (h === 'pivnich') setTimeout(() => night(true), 900); };
+  const render = () => { if (route !== k) return; /* поки падав сніг, людина вже пішла далі */ while (off.length) off.pop()(); Tut.stop(); APP.close(); B.hidden = true; V.scrollTop = 0; HOUSES.some((x) => x[0] === k) ? P.games(k) : k === 'cards' ? (P.cards(preset), preset = '') : P[k](); if (!first) { const t = $('h1'); t.tabIndex = -1; t.focus({ preventScroll: true }); } $$('.scroll').forEach(edges); about(); head(); sky(); if (h === 'pivnich') setTimeout(() => night(true), 900); };
   const d = LV(k) - LV(was) || IX(k) - IX(was); if (first) render(); else if (door) { door = false; Fx.curtain(render); } else Fx.slide(V, render, Math.sign(d) || (k === was ? 0 : 1), k !== 'take' && LV(k) === 1 && (LV(was) < 2 || PARENT[was] !== root));
 }
 // Дотик до картки: її вікно відчиняється в нову сторінку. Смуги й широка картка віконця не мають, там сторінка заїжджає, як завжди
