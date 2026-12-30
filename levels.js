@@ -82,7 +82,7 @@ const parkGen = ([N, C, z]) => { seedRNG(z); const L = [], at = (x, y) => x < 0 
 // скільки клітинок проїде до перешкоди; Infinity, якщо виїде зовсім
 const parkRun = (L, k, N) => { const [dx, dy] = WAY[k.d]; let [x, y] = k.cells[0], n = 0; for (;;) { x += dx; y += dy; if (x < 0 || y < 0 || x >= N || y >= N) return Infinity; if (L.some((o) => o !== k && !o.go && o.cells.some(([a, b]) => a === x && b === y))) return n; n++; } };
 level('park', 'Випусти санчата', 'Санчата їдуть уперед, доки не впруться. Випусти всіх.', 'Стоянка порожня, усі поїхали кататися.', (G, n) => {
-  const P = PARK[Math.min(n, PARK.length - 1)], N = P[0], LIM = P[3] || 0, S = 360 / N, z = S / 60, ox = 15, oy = 110, D = WAY, cars = parkGen(P).map((k, i) => ({ ...k, m: 0, b: 0, o: 0, col: [RED, BLUE, GREEN, '#c07a1c', PLUM][i % 5] })); let end = false, used = 0; if (LIM) G.goal(`Санчата їдуть, доки не впруться. Випусти всіх за ${LIM} рухів.`);
+  const P = PARK[Math.min(n, PARK.length - 1)], N = P[0], LIM = P[3] || 0, S = 360 / N, z = S / 60, ox = 15, oy = 110, D = WAY, cars = parkGen(P).map((k, i) => ({ ...k, m: 0, b: 0, o: 0, col: [RED, BLUE, GREEN, '#c07a1c', PLUM][i % 5] })); let end = false, used = 0; if (LIM) G.goal(`Санчата їдуть, доки не впруться. Випусти всіх за ${LIM} ${LIM % 100 > 10 && LIM % 100 < 15 ? 'рухів' : LIM % 10 === 1 ? 'рух' : LIM % 10 > 1 && LIM % 10 < 5 ? 'рухи' : 'рухів'}.`);
   const at = (x, y) => cars.find((k) => !k.go && k.cells.some(([a, b]) => a === x && b === y)), run = (k) => parkRun(cars, k, N), clear = (k) => run(k) === Infinity;
   return {
     cars, clear, S,
