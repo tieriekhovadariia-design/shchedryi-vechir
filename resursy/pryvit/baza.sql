@@ -1,5 +1,5 @@
 -- База для сторінки «Привіт, Україно!». Виконати один раз у Supabase: SQL Editor → вставити → Run.
--- Відвідувач може лише додати привітання й читати видимі. Видиме: старше за 15 хвилин і без позначки фільтра hold, або з галочкою ok.
+-- Відвідувач може лише додати привітання й читати видимі. Видиме: старше за 5 хвилин і без позначки фільтра hold, або з галочкою ok.
 
 create table public.hello (
   id bigint generated always as identity primary key,
@@ -15,7 +15,7 @@ alter table public.hello enable row level security;
 revoke all on public.hello from anon, authenticated;
 grant select (id, o, c, t) on public.hello to anon;
 grant insert (o, c, t) on public.hello to anon;
-create policy "читати схвалені" on public.hello for select to anon using (ok or (not hold and created_at < now() - interval '15 minutes'));
+create policy "читати схвалені" on public.hello for select to anon using (ok or (not hold and created_at < now() - interval '5 minutes'));
 -- Після 31 січня 2027 (за Києвом) нові привітання не приймаються
 create policy "додавати на перевірку" on public.hello for insert to anon with check (not ok and now() < '2027-02-01 00:00+02');
 

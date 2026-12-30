@@ -1,5 +1,5 @@
 -- Автоматична поява привітань (28.12.2026). Виконано в Supabase один раз, у baza.sql те саме для нової бази.
--- Привітання видно всім за 15 хвилин. Якщо фільтр засумнівався (hold), воно чекає на галочку ok.
+-- Привітання видно всім за 5 хвилин. Якщо фільтр засумнівався (hold), воно чекає на галочку ok.
 -- Слів-стопів тут немає навмисно: репозиторій відкритий. Вони лише в базі, таблиця hello_stop.
 alter table public.hello add column if not exists hold boolean not null default false;
 
@@ -35,4 +35,4 @@ begin
 end $$;
 
 drop policy if exists "читати схвалені" on public.hello;
-create policy "читати схвалені" on public.hello for select to anon using (ok or (not hold and created_at < now() - interval '15 minutes'));
+create policy "читати схвалені" on public.hello for select to anon using (ok or (not hold and created_at < now() - interval '5 minutes'));
